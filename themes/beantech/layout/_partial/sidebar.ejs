@@ -6,8 +6,10 @@
     col-xs-12
     sidebar-container
 ">
-    <% theme.widgets.forEach(function(widget){ %>
-        <%- partial('_widget/' + widget) %>
+    <% theme.widgets.forEach(function(widget){
+        var html = partial('_widget/' + widget);
+        if (!html.trim()) return; /* widget hid itself (e.g. recent posts on home): no divider either */ %>
+        <%- html %>
         <hr>
     <% }) %>
 </div>
