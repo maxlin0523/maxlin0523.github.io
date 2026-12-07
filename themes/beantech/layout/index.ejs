@@ -40,7 +40,7 @@ layout: page
     </a>
     <% if (config.home_posts_tag){%>
         <p class="post-meta" style="margin: 10px 0;">
-            <time datetime="<%= post.date.format('YYYY-MM-DD') %>"><%= post.date.format(config.date_format) %></time>
+            <time datetime="<%= post.date.format('YYYY-MM-DD') %>"><%= post.date.format(config.date_format) %></time> · <%= reading_time(post.content) %>
         </p>
         <div class="tags">
             <% post.tags.forEach(function(tag){ %>
@@ -49,7 +49,7 @@ layout: page
         </div>
     <%} else {%>
         <p class="post-meta">
-            <time datetime="<%= post.date.format('YYYY-MM-DD') %>"><%= post.date.format(config.date_format) %></time>
+            <time datetime="<%= post.date.format('YYYY-MM-DD') %>"><%= post.date.format(config.date_format) %></time> · <%= reading_time(post.content) %>
         </p>
     <%}%>
 
