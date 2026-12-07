@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -137,9 +159,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -147,15 +166,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -218,35 +240,35 @@
 <li><code>序列化執行</code>，可當作交易使用</li>
 </ol>
 <p>要注意的是：由於 Redis 腳本是<code>序列化執行</code>，當某個腳本執行時間太久，則會引起 server 的阻塞。</p>
-<h2><span id="腳本使用方式">腳本使用方式</span></h2>
+<h2 id="腳本使用方式">腳本使用方式</h2>
 <p>Redis 腳本主要以 key-value 形式儲存在 server 端內存，其中 <code>value</code> 為 Redis 腳本並且是 Lua 語法，而 <code>key</code> 為該 Redis 腳本經 SHA1 雜湊演算出來的值。</p>
-<h4><span id="eval-ltscriptgt">EVAL <code>&lt;script&gt;</code></span></h4>
+<h4 id="EVAL-script">EVAL <code>&lt;script&gt;</code></h4>
 <p>執行腳本取得結果並同時儲存在內存，若已存在則忽略不儲存</p>
 <ul>
 <li><strong>腳本無傳入參數</strong></li>
 </ul>
 <p>若無傳入參數，指令後要補 0</p>
-<p><img src="https://i.imgur.com/3PaGPZH.png" alt></p>
+<p><img src="https://i.imgur.com/3PaGPZH.png" alt=""></p>
 <ul>
 <li><strong>腳本有帶傳入參數</strong></li>
 </ul>
 <p>其中 <code>2</code> 代表前兩個傳入參數將帶入 KEYS，而後續參數則會依序帶入 ARGV</p>
-<p><img src="https://i.imgur.com/4Jbx52O.png" alt></p>
-<h4><span id="script-load-ltscriptgt">SCRIPT LOAD <code>&lt;script&gt;</code></span></h4>
+<p><img src="https://i.imgur.com/4Jbx52O.png" alt=""></p>
+<h4 id="SCRIPT-LOAD-script">SCRIPT LOAD <code>&lt;script&gt;</code></h4>
 <p>將腳本存於內存且不會立即執行，若成功則回傳該腳本的 SHA1 雜湊值，若已存在則忽略不儲存</p>
-<p><img src="https://i.imgur.com/gPG4LfA.png" alt></p>
-<h4><span id="evalsha-lthashgt">EVALSHA <code>&lt;hash&gt;</code></span></h4>
+<p><img src="https://i.imgur.com/gPG4LfA.png" alt=""></p>
+<h4 id="EVALSHA-hash">EVALSHA <code>&lt;hash&gt;</code></h4>
 <p>執行內存中已存在的 SHA1 雜湊，並執行對應的腳本</p>
-<p><img src="https://i.imgur.com/CfT7PVM.png" alt></p>
-<h4><span id="script-exists-lthash1gt-lthash2gt">SCRIPT EXISTS <code>&lt;hash1&gt; &lt;hash2&gt; ...</code></span></h4>
+<p><img src="https://i.imgur.com/CfT7PVM.png" alt=""></p>
+<h4 id="SCRIPT-EXISTS-hash1-hash2">SCRIPT EXISTS <code>&lt;hash1&gt; &lt;hash2&gt; ...</code></h4>
 <p>可判斷多個內存腳本是否存在，存在返回 1, 不存在返回 0</p>
-<p><img src="https://i.imgur.com/05XKz3P.png" alt></p>
-<h4><span id="script-flush">SCRIPT FLUSH</span></h4>
+<p><img src="https://i.imgur.com/05XKz3P.png" alt=""></p>
+<h4 id="SCRIPT-FLUSH">SCRIPT FLUSH</h4>
 <p>清除 server 內存所有腳本</p>
-<p><img src="https://i.imgur.com/Y1RzzX3.png" alt></p>
-<h4><span id="script-kill">SCRIPT KILL</span></h4>
+<p><img src="https://i.imgur.com/Y1RzzX3.png" alt=""></p>
+<h4 id="SCRIPT-KILL">SCRIPT KILL</h4>
 <p>砍掉 server 當前運行的腳本，若無腳本運行則回 <code>NOTBUSY ...</code> 錯誤訊息</p>
-<p><img src="https://i.imgur.com/LmLDXkz.png" alt></p>
+<p><img src="https://i.imgur.com/LmLDXkz.png" alt=""></p>
 
                 
 
@@ -286,7 +308,7 @@
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">腳本使用方式</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.0.1.</span> <span class="toc-nav-text">EVAL &lt;script&gt;</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.0.2.</span> <span class="toc-nav-text">SCRIPT LOAD &lt;script&gt;</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.0.3.</span> <span class="toc-nav-text">EVALSHA &lt;hash&gt;</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.0.4.</span> <span class="toc-nav-text">SCRIPT EXISTS &lt;hash1&gt; &lt;hash2&gt; ...</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.0.5.</span> <span class="toc-nav-text">SCRIPT FLUSH</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.0.6.</span> <span class="toc-nav-text">SCRIPT KILL</span></a></li></ol></li></ol></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E8%85%B3%E6%9C%AC%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">腳本使用方式</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#EVAL-script"><span class="toc-nav-number">1.0.1.</span> <span class="toc-nav-text">EVAL &lt;script&gt;</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#SCRIPT-LOAD-script"><span class="toc-nav-number">1.0.2.</span> <span class="toc-nav-text">SCRIPT LOAD &lt;script&gt;</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#EVALSHA-hash"><span class="toc-nav-number">1.0.3.</span> <span class="toc-nav-text">EVALSHA &lt;hash&gt;</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#SCRIPT-EXISTS-hash1-hash2"><span class="toc-nav-number">1.0.4.</span> <span class="toc-nav-text">SCRIPT EXISTS &lt;hash1&gt; &lt;hash2&gt; ...</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#SCRIPT-FLUSH"><span class="toc-nav-number">1.0.5.</span> <span class="toc-nav-text">SCRIPT FLUSH</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#SCRIPT-KILL"><span class="toc-nav-number">1.0.6.</span> <span class="toc-nav-text">SCRIPT KILL</span></a></li></ol></li></ol></li></ol>
         
         </div>
       </aside>
@@ -370,7 +392,7 @@
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -448,7 +470,7 @@
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -484,10 +506,14 @@
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -516,32 +542,9 @@
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

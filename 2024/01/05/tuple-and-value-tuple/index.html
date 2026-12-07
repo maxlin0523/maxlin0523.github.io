@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -135,9 +157,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -145,15 +164,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -209,7 +231,7 @@
                 ">
                 <!-- class: post-container拔除 -->
                 <p>C# 中 Tuple &amp; ValueTuple 兩者使用方式相似，都是將多個值組合在一起的結構，避免因為需要多個變數而建立額外的類別。</p>
-<h2><span id="差異">差異</span></h2>
+<h2 id="差異">差異</h2>
 <table>
 <thead>
 <tr>
@@ -241,26 +263,9 @@
 </tr>
 </tbody>
 </table>
-<h2><span id="實作">實作</span></h2>
+<h2 id="實作">實作</h2>
 <p>使用方式</p>
-<pre><code class="language-csharp">static void Main(string[] args)
-{
-    // 創建方式
-    var valueTuple = (good: 1, Bad: &quot;2&quot;,Sad : 3.3333); // ValueTuple
-    var tuple = Tuple.Create(1, &quot;2&quot;, 3.3333);          // Tuple
-    
-    // 呼叫元素方式
-    var valueTupleItem = valueTuple.good; // ValueTuple
-    var tupleItem = tuple.Item1;          // Tuple
-
-
-    Console.WriteLine($&quot;ValueTuple：{valueTuple.GetType()}&quot;);
-    Console.WriteLine($&quot;Tuple：{tuple.GetType()}&quot;);
-    // Output：
-    // ValueTuple：System.ValueTuple`3[System.Int32,System.String,System.Double]
-    // ValueTuple：System.Tuple`3[System.Int32,System.String,System.Double]
-}
-</code></pre>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">static</span> <span class="keyword">void</span> <span class="title">Main</span>(<span class="params"><span class="built_in">string</span>[] <span class="keyword">args</span></span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// 創建方式</span></span><br><span class="line">    <span class="keyword">var</span> valueTuple = (good: <span class="number">1</span>, Bad: <span class="string">&quot;2&quot;</span>,Sad : <span class="number">3.3333</span>); <span class="comment">// ValueTuple</span></span><br><span class="line">    <span class="keyword">var</span> tuple = Tuple.Create(<span class="number">1</span>, <span class="string">&quot;2&quot;</span>, <span class="number">3.3333</span>);          <span class="comment">// Tuple</span></span><br><span class="line">    </span><br><span class="line">    <span class="comment">// 呼叫元素方式</span></span><br><span class="line">    <span class="keyword">var</span> valueTupleItem = valueTuple.good; <span class="comment">// ValueTuple</span></span><br><span class="line">    <span class="keyword">var</span> tupleItem = tuple.Item1;          <span class="comment">// Tuple</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">    Console.WriteLine(<span class="string">$&quot;ValueTuple：<span class="subst">&#123;valueTuple.GetType()&#125;</span>&quot;</span>);</span><br><span class="line">    Console.WriteLine(<span class="string">$&quot;Tuple：<span class="subst">&#123;tuple.GetType()&#125;</span>&quot;</span>);</span><br><span class="line">    <span class="comment">// Output：</span></span><br><span class="line">    <span class="comment">// ValueTuple：System.ValueTuple`3[System.Int32,System.String,System.Double]</span></span><br><span class="line">    <span class="comment">// ValueTuple：System.Tuple`3[System.Int32,System.String,System.Double]</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>如果你只是需要一個輕量的結構來組合多個值，不需進行複雜的操作，那 ValueTuple 可能更適合</p>
 
                 
@@ -301,7 +306,7 @@
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">差異</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">實作</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%B7%AE%E7%95%B0"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">差異</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%AF%A6%E4%BD%9C"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">實作</span></a></li></ol>
         
         </div>
       </aside>
@@ -383,7 +388,7 @@
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -461,7 +466,7 @@
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -497,10 +502,14 @@
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -529,32 +538,9 @@
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

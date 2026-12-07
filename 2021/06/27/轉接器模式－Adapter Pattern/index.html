@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -135,9 +157,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -145,15 +164,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -208,9 +230,9 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h1><span id="介紹">介紹</span></h1>
+                <h1>介紹</h1>
 <p>中譯為轉接器模式，是一種結構型的設計模式( Design Pattern )，而實際上就是一個轉接器概念，將兩個彼此不相容的類別藉由一個轉接器類別轉換使彼此達到相容，進而一起完成任務。</p>
-<h1><span id="現實情境">現實情境</span></h1>
+<h1>現實情境</h1>
 <p>假設你有一台 PC 主機用了 <code>DVI</code> 連接螢幕，但某天螢幕壞了無法運作，幸運的是朋友最近要換螢幕所以決定把舊螢幕送你，不幸的是那個螢幕是 <code>HDMI</code> 接口，而你的主機也只能相容 <code>DVI</code> 接口<br>
 單兵如何處置？<br>
 .<br>
@@ -223,7 +245,7 @@
 <li>使用 <code>HDMI to DVI</code> 的轉接器</li>
 </ol>
 <p>該如何選擇？</p>
-<h1><span id="把現實情境套用到軟體設計">把現實情境套用到軟體設計</span></h1>
+<h1>把現實情境套用到軟體設計</h1>
 <p>其實主機跟螢幕就是兩個不相容的類別，有發現什麼嗎？</p>
 <p>方法 1：需改動到現有主機類別內部的設計<br>
 方法 2：打掉重練，等於重新設計了一個符合 <code>DVI</code> 接口的螢幕類別<br>
@@ -231,38 +253,38 @@
 <p><code>OCP</code> 定義：對擴充開放對修改封閉，意思是我們應該在不修改既有程式的情況下去擴充新的功能。<br>
 看起來就只剩方法 3 了。<br>
 沒錯！它就是今天的主角 <strong>轉接器模式( Adapter Pattern )</strong></p>
-<h1><span id="把軟體設計情境套用到實作">把軟體設計情境套用到實作</span></h1>
+<h1>把軟體設計情境套用到實作</h1>
 <p>首先，開啟 <code>Console Application</code> 專案<br>
 建立主機類別 <code>MyHost</code> 以及螢幕類別 <code>MyScreen</code></p>
-<h6><span id="myhost只相容-dvi-接口並帶入建構式參數設有open方法">MyHost：只相容 DVI 接口並帶入建構式參數，設有Open方法</span></h6>
-<p><img src="https://i.imgur.com/ONY7iqB.png" alt></p>
-<h6><span id="myscreen螢幕為-dvi-規格設有connect方法">MyScreen：螢幕為 DVI 規格，設有Connect方法</span></h6>
-<p><img src="https://i.imgur.com/DTD2QAj.png" alt></p>
-<h6><span id="idiv">IDIV</span></h6>
-<p><img src="https://i.imgur.com/bQ6VE8B.png" alt></p>
-<h6><span id="輸出">輸出</span></h6>
-<p><img src="https://i.imgur.com/2cPUxt3.png" alt></p>
+<h6 id="MyHost：只相容-DVI-接口並帶入建構式參數，設有Open方法">MyHost：只相容 DVI 接口並帶入建構式參數，設有Open方法</h6>
+<p><img src="https://i.imgur.com/ONY7iqB.png" alt=""></p>
+<h6 id="MyScreen：螢幕為-DVI-規格，設有Connect方法">MyScreen：螢幕為 DVI 規格，設有Connect方法</h6>
+<p><img src="https://i.imgur.com/DTD2QAj.png" alt=""></p>
+<h6 id="IDIV">IDIV</h6>
+<p><img src="https://i.imgur.com/bQ6VE8B.png" alt=""></p>
+<h6 id="輸出">輸出</h6>
+<p><img src="https://i.imgur.com/2cPUxt3.png" alt=""></p>
 <p>電腦螢幕都是正常運作狀態。</p>
 <p>但在某天，螢幕壞了無法運作！</p>
-<h6><span id="myscreen-connect-實作改為">MyScreen Connect 實作改為</span></h6>
-<p><img src="https://i.imgur.com/dasOhr5.png" alt></p>
-<h6><span id="輸出">輸出</span></h6>
-<p><img src="https://i.imgur.com/IMJUpkc.png" alt></p>
+<h6 id="MyScreen-Connect-實作改為">MyScreen Connect 實作改為</h6>
+<p><img src="https://i.imgur.com/dasOhr5.png" alt=""></p>
+<h6 id="輸出-2">輸出</h6>
+<p><img src="https://i.imgur.com/IMJUpkc.png" alt=""></p>
 <p>但經過求助後<br>
 朋友剛好有汰換掉的 <code>HDMI</code> 螢幕可以給我！</p>
-<h6><span id="增加-newscreen-並且為-hdmi-規格設有方法-connect">增加 NewScreen 並且為 HDMI 規格，設有方法 Connect</span></h6>
-<p><img src="https://i.imgur.com/bLApUD8.png" alt></p>
-<h6><span id="ihdmi">IHDMI</span></h6>
-<p><img src="https://i.imgur.com/iwDdeT7.png" alt></p>
-<h6><span id="輸出">輸出</span></h6>
-<p><img src="https://i.imgur.com/fNxgtsA.png" alt></p>
+<h6 id="增加-NewScreen-並且為-HDMI-規格，設有方法-Connect">增加 NewScreen 並且為 HDMI 規格，設有方法 Connect</h6>
+<p><img src="https://i.imgur.com/bLApUD8.png" alt=""></p>
+<h6 id="IHDMI">IHDMI</h6>
+<p><img src="https://i.imgur.com/iwDdeT7.png" alt=""></p>
+<h6 id="輸出-3">輸出</h6>
+<p><img src="https://i.imgur.com/fNxgtsA.png" alt=""></p>
 <p>編譯失敗，原因為 <code>MyHost</code> 只能注入 <code>IDIV</code> 型別。</p>
 <p>這邊可能會疑惑：既然 <code>DVI</code> 跟 <code>HDMI</code> 同屬螢幕又有連接 <code>Connect</code> 的行為，為何不抽出 <code>IScreen</code> 介面再注入對應的 <code>Screen</code> 類別使用呢？</p>
 <p>這的確也是一種解決方式。</p>
 <p>但現實工作遇到的情況會這麼容易嗎？若來源是自己不可控的第三方套件，或其他不可抗因素導致無法重構既有的架構，那麼較適合的方式就是使用 <code>Adapter Pattern</code>。</p>
 <p>所以</p>
-<h6><span id="建立-adapter-類別">建立 Adapter 類別</span></h6>
-<p><img src="https://i.imgur.com/6KigYOE.png" alt></p>
+<h6 id="建立-Adapter-類別">建立 Adapter 類別</h6>
+<p><img src="https://i.imgur.com/6KigYOE.png" alt=""></p>
 <p><code>Adapter</code>類別說明：</p>
 <ul>
 <li>
@@ -272,14 +294,14 @@
 <p><code>綠底線</code>：代表被轉換的物件 – Adaptee。需求是要將 <code>HDMI</code> 的接口相容 <code>DVI</code>，所以把 <code>IHDMI</code> 設為建構式參數，而在後續實作 <code>Connect</code> 方法的內部邏輯呼叫 <code>IHDMI Connect</code> ，藉此達到轉接功能。</p>
 </li>
 </ul>
-<h6><span id="輸出">輸出</span></h6>
-<p><img src="https://i.imgur.com/Uk8Iimw.png" alt></p>
-<h3><span id="這樣就實現轉接功能囉">這樣就實現轉接功能囉！</span></h3>
-<h6><span id="範例成員">範例成員</span></h6>
-<p><img src="https://i.imgur.com/hlcbTFM.png" alt></p>
-<h1><span id="總結">總結</span></h1>
+<h6 id="輸出-4">輸出</h6>
+<p><img src="https://i.imgur.com/Uk8Iimw.png" alt=""></p>
+<h3 id="這樣就實現轉接功能囉！">這樣就實現轉接功能囉！</h3>
+<h6 id="範例成員">範例成員</h6>
+<p><img src="https://i.imgur.com/hlcbTFM.png" alt=""></p>
+<h1>總結</h1>
 <p>如此一來，我們只需建立 <code>Adapter</code> 類別即可完成轉接器功能，並不會更動到原有設計，也印證了前面說的 <code>OCP</code> 原則。</p>
-<p>範例原始碼：<a href="https://github.com/maxlin0523/AdapterPatternSample" target="_blank" rel="noopener">https://github.com/maxlin0523/AdapterPatternSample</a></p>
+<p>範例原始碼：<a href="https://github.com/maxlin0523/AdapterPatternSample">https://github.com/maxlin0523/AdapterPatternSample</a></p>
 
                 
 
@@ -319,7 +341,7 @@
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">介紹</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">現實情境</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">把現實情境套用到軟體設計</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">把軟體設計情境套用到實作</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.0.0.1.</span> <span class="toc-nav-text">MyHost：只相容 DVI 接口並帶入建構式參數，設有Open方法</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.0.0.2.</span> <span class="toc-nav-text">MyScreen：螢幕為 DVI 規格，設有Connect方法</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.0.0.3.</span> <span class="toc-nav-text">IDIV</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.0.0.4.</span> <span class="toc-nav-text">輸出</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.0.0.5.</span> <span class="toc-nav-text">MyScreen Connect 實作改為</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.0.0.6.</span> <span class="toc-nav-text">輸出</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.0.0.7.</span> <span class="toc-nav-text">增加 NewScreen 並且為 HDMI 規格，設有方法 Connect</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.0.0.8.</span> <span class="toc-nav-text">IHDMI</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.0.0.9.</span> <span class="toc-nav-text">輸出</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.0.0.10.</span> <span class="toc-nav-text">建立 Adapter 類別</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.0.0.11.</span> <span class="toc-nav-text">輸出</span></a></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.1.</span> <span class="toc-nav-text">這樣就實現轉接功能囉！</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.1.0.0.1.</span> <span class="toc-nav-text">範例成員</span></a></li></ol></li></ol></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">總結</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">介紹</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">現實情境</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">把現實情境套用到軟體設計</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">把軟體設計情境套用到實作</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#MyHost%EF%BC%9A%E5%8F%AA%E7%9B%B8%E5%AE%B9-DVI-%E6%8E%A5%E5%8F%A3%E4%B8%A6%E5%B8%B6%E5%85%A5%E5%BB%BA%E6%A7%8B%E5%BC%8F%E5%8F%83%E6%95%B8%EF%BC%8C%E8%A8%AD%E6%9C%89Open%E6%96%B9%E6%B3%95"><span class="toc-nav-number">4.0.0.0.0.1.</span> <span class="toc-nav-text">MyHost：只相容 DVI 接口並帶入建構式參數，設有Open方法</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#MyScreen%EF%BC%9A%E8%9E%A2%E5%B9%95%E7%82%BA-DVI-%E8%A6%8F%E6%A0%BC%EF%BC%8C%E8%A8%AD%E6%9C%89Connect%E6%96%B9%E6%B3%95"><span class="toc-nav-number">4.0.0.0.0.2.</span> <span class="toc-nav-text">MyScreen：螢幕為 DVI 規格，設有Connect方法</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#IDIV"><span class="toc-nav-number">4.0.0.0.0.3.</span> <span class="toc-nav-text">IDIV</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E8%BC%B8%E5%87%BA"><span class="toc-nav-number">4.0.0.0.0.4.</span> <span class="toc-nav-text">輸出</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#MyScreen-Connect-%E5%AF%A6%E4%BD%9C%E6%94%B9%E7%82%BA"><span class="toc-nav-number">4.0.0.0.0.5.</span> <span class="toc-nav-text">MyScreen Connect 實作改為</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E8%BC%B8%E5%87%BA-2"><span class="toc-nav-number">4.0.0.0.0.6.</span> <span class="toc-nav-text">輸出</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%A2%9E%E5%8A%A0-NewScreen-%E4%B8%A6%E4%B8%94%E7%82%BA-HDMI-%E8%A6%8F%E6%A0%BC%EF%BC%8C%E8%A8%AD%E6%9C%89%E6%96%B9%E6%B3%95-Connect"><span class="toc-nav-number">4.0.0.0.0.7.</span> <span class="toc-nav-text">增加 NewScreen 並且為 HDMI 規格，設有方法 Connect</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#IHDMI"><span class="toc-nav-number">4.0.0.0.0.8.</span> <span class="toc-nav-text">IHDMI</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E8%BC%B8%E5%87%BA-3"><span class="toc-nav-number">4.0.0.0.0.9.</span> <span class="toc-nav-text">輸出</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%BB%BA%E7%AB%8B-Adapter-%E9%A1%9E%E5%88%A5"><span class="toc-nav-number">4.0.0.0.0.10.</span> <span class="toc-nav-text">建立 Adapter 類別</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E8%BC%B8%E5%87%BA-4"><span class="toc-nav-number">4.0.0.0.0.11.</span> <span class="toc-nav-text">輸出</span></a></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%80%99%E6%A8%A3%E5%B0%B1%E5%AF%A6%E7%8F%BE%E8%BD%89%E6%8E%A5%E5%8A%9F%E8%83%BD%E5%9B%89%EF%BC%81"><span class="toc-nav-number">4.0.1.</span> <span class="toc-nav-text">這樣就實現轉接功能囉！</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E7%AF%84%E4%BE%8B%E6%88%90%E5%93%A1"><span class="toc-nav-number">4.0.1.0.0.1.</span> <span class="toc-nav-text">範例成員</span></a></li></ol></li></ol></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">總結</span></a></li></ol>
         
         </div>
       </aside>
@@ -401,7 +423,7 @@
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -479,7 +501,7 @@
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -515,10 +537,14 @@
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -547,32 +573,9 @@
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -137,9 +159,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -147,15 +166,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -210,24 +232,24 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h1><span id="前言">前言</span></h1>
+                <h1>前言</h1>
 <p>接續上篇（相依性注入－DI/IoC），這篇介紹實作的部分，關於 DI/IoC 再稍微帶過：也就是把兩個物件有相互依賴部分的控制權轉移到容器（稱為 IoC 容器），這樣的轉移行為叫做 <code>Inversion of Controll</code> ，之後在 IoC 容器裡註冊要執行依賴部分的邏輯供兩個物件來使用，這樣的註冊行為叫做 <code>Dependency Injection</code> ，日後若這兩個物件需要用到註冊的依賴物件時，則由 IoC 容器 <code>主動</code> 提供使用。</p>
-<h1><span id="實作使用-console-application">實作(使用 Console Application)</span></h1>
+<h1>實作(使用 Console Application)</h1>
 <p>若現在要對世界各地籃球聯賽的戰績儲存在 Excel 裡，範例以 Nba 為例，但世界各地籃球聯賽可能有上百個，就請自行想像情境。</p>
 <p>首先實作一些需要用到的物件：</p>
-<h6><span id="nba類別">Nba類別</span></h6>
-<p><img src="https://i.imgur.com/LxvtvoW.png" alt></p>
-<h6><span id="excel類別">Excel類別</span></h6>
-<p><img src="https://i.imgur.com/uMPFXg5.png" alt></p>
-<h6><span id="在-programcs-測試輸出">在 Program.cs 測試輸出</span></h6>
-<p><img src="https://i.imgur.com/TE8a0ZU.png" alt></p>
+<h6 id="Nba類別">Nba類別</h6>
+<p><img src="https://i.imgur.com/LxvtvoW.png" alt=""></p>
+<h6 id="Excel類別">Excel類別</h6>
+<p><img src="https://i.imgur.com/uMPFXg5.png" alt=""></p>
+<h6 id="在-Program-cs-測試輸出">在 Program.cs 測試輸出</h6>
+<p><img src="https://i.imgur.com/TE8a0ZU.png" alt=""></p>
 <p>可以看到 Nba 類需要依賴 Excel 類提供的實作，也就是這兩個類別是相互依賴的關係，如果今天需求需要換成儲存在資料庫呢？<br>
 很簡單啊！實作一個資料庫類別在 Nba 類別替換實作就好了！</p>
-<h6><span id="如圖">如圖</span></h6>
-<p><img src="https://i.imgur.com/v9n0hEd.png" alt><br>
-<img src="https://i.imgur.com/9TOr21X.png" alt></p>
-<h6><span id="執行後結果">執行後結果</span></h6>
-<p><img src="https://i.imgur.com/cSs3vwr.png" alt></p>
+<h6 id="如圖">如圖</h6>
+<p><img src="https://i.imgur.com/v9n0hEd.png" alt=""><br>
+<img src="https://i.imgur.com/9TOr21X.png" alt=""></p>
+<h6 id="執行後結果">執行後結果</h6>
+<p><img src="https://i.imgur.com/cSs3vwr.png" alt=""></p>
 <p>理所當然為：NBA is saving in the database.<br>
 但幾勒！但情境是世界各地的籃球聯賽欸！會有上百個類別要改<br>
 不就會改到中風？</p>
@@ -235,28 +257,28 @@
 這時就是使用相依性注入的時機！<br>
 不知道各位有沒有發現，Excel 類別和 Database 類別都在做 DoSave 的行為，這時候請把它們萃取出介面，待會依賴注入時會用到。</p>
 <p>如下:</p>
-<h6><span id="萃取介面">萃取介面</span></h6>
-<p><img src="https://i.imgur.com/ZPWTQJi.png" alt></p>
-<h6><span id="繼承">繼承</span></h6>
-<p><img src="https://i.imgur.com/9JLlCk8.png" alt><br>
-<img src="https://i.imgur.com/ieqHDWc.png" alt></p>
+<h6 id="萃取介面">萃取介面</h6>
+<p><img src="https://i.imgur.com/ZPWTQJi.png" alt=""></p>
+<h6 id="繼承">繼承</h6>
+<p><img src="https://i.imgur.com/9JLlCk8.png" alt=""><br>
+<img src="https://i.imgur.com/ieqHDWc.png" alt=""></p>
 <p>將 Nba 類別的建構式改為外部宣告傳入<br>
-<img src="https://i.imgur.com/JGMrIMH.png" alt></p>
+<img src="https://i.imgur.com/JGMrIMH.png" alt=""></p>
 <p>這時可以來建立 IoC 容器了<br>
 請先載好以下 Nuget 套件：</p>
 <ul>
 <li>Unity</li>
 <li>Unity.Container</li>
 </ul>
-<h6><span id="在-programcs-實作diioc-的動作">在 Program.cs 實作DI/IoC 的動作</span></h6>
-<p><img src="https://i.imgur.com/IZn81ii.png" alt></p>
+<h6 id="在-Program-cs-實作DI-IoC-的動作">在 Program.cs 實作DI/IoC 的動作</h6>
+<p><img src="https://i.imgur.com/IZn81ii.png" alt=""></p>
 <p>Done.</p>
-<h1><span id="總結">總結</span></h1>
+<h1>總結</h1>
 <p>如此一來，ISave 就會由注入所對應的類別取代，日後替換也相當容易，但相依性注入的功能還不只如此，若是只想要幾個籃球聯賽用 Excel 其他都用 Database 呢？那就要用 RegisterTypeFactory。</p>
 <p>想表達的是<br>
 相依性注入的變化以及應用情境非常多，像範例的情境為建構式注入，當然還有方法注入、屬性注入、分層架構的分層隔離也要用到、還有各式擴充套件的注入．．．等，不是幾篇文就能完全理解的，這邊只是<br>
 提供一個入門的小小範例供大家參考。</p>
-<p>範例原始碼： <a href="https://github.com/maxlin0523/DependencyInjectionSample" target="_blank" rel="noopener">https://github.com/maxlin0523/DependencyInjectionSample</a></p>
+<p>範例原始碼： <a href="https://github.com/maxlin0523/DependencyInjectionSample">https://github.com/maxlin0523/DependencyInjectionSample</a></p>
 
                 
 
@@ -296,7 +318,7 @@
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">前言</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">實作(使用 Console Application)</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.0.0.0.0.1.</span> <span class="toc-nav-text">Nba類別</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.0.0.0.0.2.</span> <span class="toc-nav-text">Excel類別</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.0.0.0.0.3.</span> <span class="toc-nav-text">在 Program.cs 測試輸出</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.0.0.0.0.4.</span> <span class="toc-nav-text">如圖</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.0.0.0.0.5.</span> <span class="toc-nav-text">執行後結果</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.0.0.0.0.6.</span> <span class="toc-nav-text">萃取介面</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.0.0.0.0.7.</span> <span class="toc-nav-text">繼承</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.0.0.0.0.8.</span> <span class="toc-nav-text">在 Program.cs 實作DI/IoC 的動作</span></a></li></ol></li></ol></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">總結</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">前言</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">實作(使用 Console Application)</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#Nba%E9%A1%9E%E5%88%A5"><span class="toc-nav-number">2.0.0.0.0.1.</span> <span class="toc-nav-text">Nba類別</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#Excel%E9%A1%9E%E5%88%A5"><span class="toc-nav-number">2.0.0.0.0.2.</span> <span class="toc-nav-text">Excel類別</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%9C%A8-Program-cs-%E6%B8%AC%E8%A9%A6%E8%BC%B8%E5%87%BA"><span class="toc-nav-number">2.0.0.0.0.3.</span> <span class="toc-nav-text">在 Program.cs 測試輸出</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%A6%82%E5%9C%96"><span class="toc-nav-number">2.0.0.0.0.4.</span> <span class="toc-nav-text">如圖</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%9F%B7%E8%A1%8C%E5%BE%8C%E7%B5%90%E6%9E%9C"><span class="toc-nav-number">2.0.0.0.0.5.</span> <span class="toc-nav-text">執行後結果</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E8%90%83%E5%8F%96%E4%BB%8B%E9%9D%A2"><span class="toc-nav-number">2.0.0.0.0.6.</span> <span class="toc-nav-text">萃取介面</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E7%B9%BC%E6%89%BF"><span class="toc-nav-number">2.0.0.0.0.7.</span> <span class="toc-nav-text">繼承</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%9C%A8-Program-cs-%E5%AF%A6%E4%BD%9CDI-IoC-%E7%9A%84%E5%8B%95%E4%BD%9C"><span class="toc-nav-number">2.0.0.0.0.8.</span> <span class="toc-nav-text">在 Program.cs 實作DI&#x2F;IoC 的動作</span></a></li></ol></li></ol></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">總結</span></a></li></ol>
         
         </div>
       </aside>
@@ -380,7 +402,7 @@
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -458,7 +480,7 @@
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -494,10 +516,14 @@
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -526,32 +552,9 @@
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

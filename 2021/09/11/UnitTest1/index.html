@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -137,9 +159,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -147,15 +166,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -210,21 +232,10 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h1><span id="單元測試">單元測試</span></h1>
+                <h1>單元測試</h1>
 <p>單元測試（Unit Test）就是將模組（dll）裡的最小單位分成若干個測試案例來進行測試，最小單位為一個方法，透過將方法的每個行為都拆分成一個個測試情境，並依情境進行單元測試撰寫確保所有行為的運行結果都符合開發者預期。</p>
 <p>如：</p>
-<pre><code class="language-c#=">public class Test
-    public string Greet(string name)
-    {
-        if (string.IsNullOrEmpty(name))
-        {
-            return &quot;who are you? &quot;;
-        }
-            
-        return $&quot;Hi {name}, nice to meet you.&quot;;
-   }
-}
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">class</span> Test</span></span><br><span class="line"><span class="function">    <span class="keyword">public</span> <span class="built_in">string</span> <span class="title">Greet</span>(<span class="params"><span class="built_in">string</span> name</span>)</span></span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">if</span> (<span class="built_in">string</span>.IsNullOrEmpty(name))</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="keyword">return</span> <span class="string">&quot;who are you? &quot;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">            </span><br><span class="line">        <span class="keyword">return</span> <span class="string">$&quot;Hi <span class="subst">&#123;name&#125;</span>, nice to meet you.&quot;</span>;</span><br><span class="line">   &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>我們可以將 <code>Greet</code> 方法可以分成三種情境，分別是：</p>
 <ol>
 <li>當參數 name 為 null 時，應回傳 who are you?</li>
@@ -232,7 +243,7 @@
 <li>當參數 name 符合格式時，應回傳 Hi xxx, nice to meet you.</li>
 </ol>
 <p>後續範例會以此方法示範</p>
-<h1><span id="單元測試的特性">單元測試的特性</span></h1>
+<h1>單元測試的特性</h1>
 <ul>
 <li>快速</li>
 </ul>
@@ -263,16 +274,16 @@
 <blockquote>
 <p>寫完程式馬上就能進行測試</p>
 </blockquote>
-<h1><span id="建立單元測試專案">建立單元測試專案</span></h1>
+<h1>建立單元測試專案</h1>
 <p>首先，方法右鍵點擊 <code>建立單元測試</code>，或是由方案自行加入 <code>單元測試專案</code>　皆行</p>
-<p><img src="https://i.imgur.com/uRB1nPa.jpg" alt></p>
+<p><img src="https://i.imgur.com/uRB1nPa.jpg" alt=""></p>
 <p>預設框架為 MSTest 2，這邊按 <code>確定</code></p>
-<p><img src="https://i.imgur.com/ereUtMP.png" alt></p>
-<p>接下來就可以看到測試類別的內容，而測試主要都是用 Assert 這個類別提供的方法進行驗證 (<a href="https://docs.microsoft.com/zh-tw/previous-versions/visualstudio/visual-studio-2010/ms245302(v=vs.100)?redirectedfrom=MSDN" target="_blank" rel="noopener">詳細用法</a>)，之後右鍵方法點選 <code>執行測試</code> 查看結果</p>
-<p><img src="https://i.imgur.com/nNNAfTt.jpg" alt></p>
+<p><img src="https://i.imgur.com/ereUtMP.png" alt=""></p>
+<p>接下來就可以看到測試類別的內容，而測試主要都是用 Assert 這個類別提供的方法進行驗證 (<a href="https://docs.microsoft.com/zh-tw/previous-versions/visualstudio/visual-studio-2010/ms245302(v=vs.100)?redirectedfrom=MSDN">詳細用法</a>)，之後右鍵方法點選 <code>執行測試</code> 查看結果</p>
+<p><img src="https://i.imgur.com/nNNAfTt.jpg" alt=""></p>
 <p>執行測試後會失敗，因為預設為 <code>Assert.Fail</code>，可以從測試總管 Test Explorer 檢視測試訊息</p>
-<p><img src="https://i.imgur.com/T8dzRr6.jpg" alt></p>
-<h1><span id="如何撰寫單元測試">如何撰寫單元測試？</span></h1>
+<p><img src="https://i.imgur.com/T8dzRr6.jpg" alt=""></p>
+<h1>如何撰寫單元測試？</h1>
 <p>撰寫方式遵循 <code>3A原則</code> 分別是 <code>Arrange</code>、<code>Act</code>、<code>Assert</code></p>
 <p>定義如下：</p>
 <ul>
@@ -293,62 +304,19 @@
 <blockquote>
 <p>驗證測試與預期結果。</p>
 </blockquote>
-<h1><span id="實作">實作</span></h1>
+<h1>實作</h1>
 <p>測試方法名稱以 <code>測試方法_行為的情境_行為反應的結果</code> 去命名。</p>
 <p>寫法如下：</p>
-<pre><code class="language-c#=">[TestClass()]
-public class TestTests
-{
-    [TestMethod()]
-    public void Greet_當參數name為Null_應回傳Who_are_you()
-    {
-        // Arrange
-        var sut = new Test();
-        var expected = &quot;who are you? &quot;;
-
-        // Act
-        var actual = sut.Greet(null);
-
-        // Assert
-        Assert.AreEqual(expected, actual);
-    }
-}
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line">[<span class="meta">TestClass()</span>]</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title">TestTests</span></span><br><span class="line">&#123;</span><br><span class="line">    [<span class="meta">TestMethod()</span>]</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> Greet_當參數name為Null_應回傳Who_are_you()</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// Arrange</span></span><br><span class="line">        <span class="keyword">var</span> sut = <span class="keyword">new</span> Test();</span><br><span class="line">        <span class="keyword">var</span> expected = <span class="string">&quot;who are you? &quot;</span>;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// Act</span></span><br><span class="line">        <span class="keyword">var</span> actual = sut.Greet(<span class="literal">null</span>);</span><br><span class="line"></span><br><span class="line">        <span class="comment">// Assert</span></span><br><span class="line">        Assert.AreEqual(expected, actual);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>接續把其他兩個情境補上</p>
-<pre><code class="language-c#=">[TestMethod()]
-public void Greet_當參數name為Empty_應回傳Who_are_you()
-{
-    // Arrange
-    var sut = new Test();
-    var expected = &quot;who are you? &quot;;
-
-    // Act
-    var actual = sut.Greet(string.Empty);
-
-    // Assert
-    Assert.AreEqual(expected, actual);
-}
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line">[<span class="meta">TestMethod()</span>]</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">void</span> Greet_當參數name為Empty_應回傳Who_are_you()</span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// Arrange</span></span><br><span class="line">    <span class="keyword">var</span> sut = <span class="keyword">new</span> Test();</span><br><span class="line">    <span class="keyword">var</span> expected = <span class="string">&quot;who are you? &quot;</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Act</span></span><br><span class="line">    <span class="keyword">var</span> actual = sut.Greet(<span class="built_in">string</span>.Empty);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Assert</span></span><br><span class="line">    Assert.AreEqual(expected, actual);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>以及</p>
-<pre><code class="language-c#=">[TestMethod()]
-public void Greet_當參數name符合格式_應回傳正確訊息()
-{
-    // Arrange
-    var sut = new Test();
-    var expected = &quot;Hi Max, nice to meet you.&quot;;
-
-    // Act
-    var actual = sut.Greet(&quot;Max&quot;);
-
-    // Assert
-    Assert.AreEqual(expected, actual);
-}
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line">[<span class="meta">TestMethod()</span>]</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">void</span> Greet_當參數name符合格式_應回傳正確訊息()</span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// Arrange</span></span><br><span class="line">    <span class="keyword">var</span> sut = <span class="keyword">new</span> Test();</span><br><span class="line">    <span class="keyword">var</span> expected = <span class="string">&quot;Hi Max, nice to meet you.&quot;</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Act</span></span><br><span class="line">    <span class="keyword">var</span> actual = sut.Greet(<span class="string">&quot;Max&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Assert</span></span><br><span class="line">    Assert.AreEqual(expected, actual);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>這樣就完成 <code>Greet</code> 功能的測試了，之後點選上方 <code>測試</code> -&gt; <code>執行所有測試</code> 就可查看結果</p>
-<p><img src="https://i.imgur.com/IkrNSFw.png" alt></p>
-<h1><span id="參考">參考</span></h1>
-<p><a href="https://dotblogs.com.tw/hatelove/2011/12/18/meaning-of-unit-test" target="_blank" rel="noopener">[測試]單元測試的意義</a><br>
-<a href="https://progressbar.tw/posts/11" target="_blank" rel="noopener">[C#][Unit Test] 01. 軟體上線就等於今晚不用回家? 學&quot;單元測試&quot;可能有辦法挽救您的婚姻。</a></p>
+<p><img src="https://i.imgur.com/IkrNSFw.png" alt=""></p>
+<h1>參考</h1>
+<p><a href="https://dotblogs.com.tw/hatelove/2011/12/18/meaning-of-unit-test">[測試]單元測試的意義</a><br>
+<a href="https://progressbar.tw/posts/11">[C#][Unit Test] 01. 軟體上線就等於今晚不用回家? 學&quot;單元測試&quot;可能有辦法挽救您的婚姻。</a></p>
 
                 
 
@@ -388,7 +356,7 @@ public void Greet_當參數name符合格式_應回傳正確訊息()
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">單元測試</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">單元測試的特性</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">建立單元測試專案</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">如何撰寫單元測試？</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">實作</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">參考</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">單元測試</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">單元測試的特性</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">建立單元測試專案</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">如何撰寫單元測試？</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">實作</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">參考</span></a></li></ol>
         
         </div>
       </aside>
@@ -472,7 +440,7 @@ public void Greet_當參數name符合格式_應回傳正確訊息()
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -550,7 +518,7 @@ public void Greet_當參數name符合格式_應回傳正確訊息()
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -586,10 +554,14 @@ public void Greet_當參數name符合格式_應回傳正確訊息()
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -618,32 +590,9 @@ public void Greet_當參數name符合格式_應回傳正確訊息()
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

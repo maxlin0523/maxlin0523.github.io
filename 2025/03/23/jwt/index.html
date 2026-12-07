@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -135,9 +157,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -145,15 +164,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -208,9 +230,9 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h1><span id="jwt">JWT</span></h1>
-<p>全名為 JSON Web Token (JWT)，是一種基於 JSON 的開放標準(<a href="https://www.rfc-editor.org/rfc/rfc7519.html" target="_blank" rel="noopener">RFC 7519</a>)，主要用於服務間傳遞信息，並可透過 HMAC、RSA、ECDS 等演算法進行加密驗證，以確保信息完整性與來源的可信度。</p>
-<h3><span id="結構">結構</span></h3>
+                <h1>JWT</h1>
+<p>全名為 JSON Web Token (JWT)，是一種基於 JSON 的開放標準(<a href="https://www.rfc-editor.org/rfc/rfc7519.html">RFC 7519</a>)，主要用於服務間傳遞信息，並可透過 HMAC、RSA、ECDS 等演算法進行加密驗證，以確保信息完整性與來源的可信度。</p>
+<h3 id="結構">結構</h3>
 <p>主要由這三個部分組成：</p>
 <ol>
 <li>Header</li>
@@ -218,142 +240,31 @@
 <li>Signature</li>
 </ol>
 <p>組合後的格式會像： <code>&lt;Header&gt;.&lt;Payload&gt;.&lt;Signature&gt;</code></p>
-<p><img src="../jwt/jwt1.png" alt></p>
-<h4><span id="header">Header</span></h4>
+<p><img src="../jwt/jwt1.png" alt=""></p>
+<h4 id="Header">Header</h4>
 <p>Header 通常由兩部分組成， <code>alg</code> 爲 Signature 用的加密演算法，<code>typ</code> 基本上是 JWT：</p>
-<pre><code>{
-  &quot;alg&quot;: &quot;RS256&quot;,
-  &quot;typ&quot;: &quot;JWT&quot;
-}
-</code></pre>
-<h4><span id="payload">Payload</span></h4>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  &quot;alg&quot;: &quot;RS256&quot;,</span><br><span class="line">  &quot;typ&quot;: &quot;JWT&quot;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h4 id="Payload">Payload</h4>
 <p>Payload 內容通常就是 Claims 的部分，而 Claims 又分三個種類：</p>
 <ul>
-<li><code>Registered claims</code>： 儲存一些標準公認的訊息，像是：<code>iss</code>、<code>sub</code>、<code>exp</code>…，詳見 <a href="https://www.rfc-editor.org/rfc/rfc7519.html#section-4.1" target="_blank" rel="noopener">RFC-7591-section-4.1 </a></li>
-<li><code>Public claims</code>：可以向官方申請註冊的 claims ( <a href="https://www.iana.org/assignments/jwt/jwt.xhtml" target="_blank" rel="noopener">IANA JSON Web Token</a> )</li>
+<li><code>Registered claims</code>： 儲存一些標準公認的訊息，像是：<code>iss</code>、<code>sub</code>、<code>exp</code>…，詳見 <a href="https://www.rfc-editor.org/rfc/rfc7519.html#section-4.1">RFC-7591-section-4.1 </a></li>
+<li><code>Public claims</code>：可以向官方申請註冊的 claims ( <a href="https://www.iana.org/assignments/jwt/jwt.xhtml">IANA JSON Web Token</a> )</li>
 <li><code>Private claims</code>：自定義的資訊，但要避免與上述的 claims 衝突</li>
 </ul>
-<h4><span id="signature">Signature</span></h4>
+<h4 id="Signature">Signature</h4>
 <p>主要就是由 Header(Base64) + Payload(Base64) + secret 組合加密出來的一串文字</p>
-<h3><span id="實作">實作</span></h3>
+<h3 id="實作">實作</h3>
 <p>首先產生出一對 RSA key pair 並放置於 cert 資料夾</p>
-<pre><code># 生成 private key
-openssl genpkey -algorithm RSA -out cert/test -pkeyopt rsa_keygen_bits:4096
-# 生成 public key
-openssl rsa -pubout -in cert/test -out cert/test.pub
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line"># 生成 private key</span><br><span class="line">openssl genpkey -algorithm RSA -out cert/test -pkeyopt rsa_keygen_bits:4096</span><br><span class="line"># 生成 public key</span><br><span class="line">openssl rsa -pubout -in cert/test -out cert/test.pub</span><br></pre></td></tr></table></figure>
 <p>main.go</p>
-<pre><code class="language-go=">package main
-
-import (
-	&quot;fmt&quot;
-	&quot;os&quot;
-	&quot;time&quot;
-
-	&quot;test/token&quot;
-
-	&quot;github.com/golang-jwt/jwt/v4&quot;
-)
-
-func main() {
-	privateKey, err := os.ReadFile(&quot;cert/test&quot;)
-	if err != nil {
-		fmt.Printf(&quot;Error reading private key file: %v\n&quot;, err)
-		return
-	}
-
-	publicKey, err := os.ReadFile(&quot;cert/test.pub&quot;)
-	if err != nil {
-		fmt.Printf(&quot;Error reading public key file: %v\n&quot;, err)
-		return
-	}
-	claims := jwt.MapClaims{
-		&quot;name&quot;: &quot;John Doe&quot;,
-		&quot;role&quot;: &quot;admin&quot;,
-		&quot;exp&quot;:  time.Now().Add(time.Hour * 24).Unix(),
-	}
-
-	jwtToken := token.NewJWT(privateKey, publicKey)
-
-	token, err := jwtToken.Generate(claims)
-	if err != nil {
-		fmt.Printf(&quot;Error generating JWT: %v\n&quot;, err)
-		return
-	}
-	fmt.Println(&quot;Token: &quot;, token)
-
-	claims, err = jwtToken.Validate(token)
-	if err != nil {
-		fmt.Printf(&quot;Error validating JWT: %v\n&quot;, err)
-		return
-	}
-
-	fmt.Printf(&quot;Verified JWT claims: %v\n&quot;, claims)
-}
-</code></pre>
+<figure class="highlight go"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> main</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> (</span><br><span class="line">	<span class="string">&quot;fmt&quot;</span></span><br><span class="line">	<span class="string">&quot;os&quot;</span></span><br><span class="line">	<span class="string">&quot;time&quot;</span></span><br><span class="line"></span><br><span class="line">	<span class="string">&quot;test/token&quot;</span></span><br><span class="line"></span><br><span class="line">	<span class="string">&quot;github.com/golang-jwt/jwt/v4&quot;</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">main</span><span class="params">()</span></span> &#123;</span><br><span class="line">	privateKey, err := os.ReadFile(<span class="string">&quot;cert/test&quot;</span>)</span><br><span class="line">	<span class="keyword">if</span> err != <span class="literal">nil</span> &#123;</span><br><span class="line">		fmt.Printf(<span class="string">&quot;Error reading private key file: %v\n&quot;</span>, err)</span><br><span class="line">		<span class="keyword">return</span></span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	publicKey, err := os.ReadFile(<span class="string">&quot;cert/test.pub&quot;</span>)</span><br><span class="line">	<span class="keyword">if</span> err != <span class="literal">nil</span> &#123;</span><br><span class="line">		fmt.Printf(<span class="string">&quot;Error reading public key file: %v\n&quot;</span>, err)</span><br><span class="line">		<span class="keyword">return</span></span><br><span class="line">	&#125;</span><br><span class="line">	claims := jwt.MapClaims&#123;</span><br><span class="line">		<span class="string">&quot;name&quot;</span>: <span class="string">&quot;John Doe&quot;</span>,</span><br><span class="line">		<span class="string">&quot;role&quot;</span>: <span class="string">&quot;admin&quot;</span>,</span><br><span class="line">		<span class="string">&quot;exp&quot;</span>:  time.Now().Add(time.Hour * <span class="number">24</span>).Unix(),</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	jwtToken := token.NewJWT(privateKey, publicKey)</span><br><span class="line"></span><br><span class="line">	token, err := jwtToken.Generate(claims)</span><br><span class="line">	<span class="keyword">if</span> err != <span class="literal">nil</span> &#123;</span><br><span class="line">		fmt.Printf(<span class="string">&quot;Error generating JWT: %v\n&quot;</span>, err)</span><br><span class="line">		<span class="keyword">return</span></span><br><span class="line">	&#125;</span><br><span class="line">	fmt.Println(<span class="string">&quot;Token: &quot;</span>, token)</span><br><span class="line"></span><br><span class="line">	claims, err = jwtToken.Validate(token)</span><br><span class="line">	<span class="keyword">if</span> err != <span class="literal">nil</span> &#123;</span><br><span class="line">		fmt.Printf(<span class="string">&quot;Error validating JWT: %v\n&quot;</span>, err)</span><br><span class="line">		<span class="keyword">return</span></span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	fmt.Printf(<span class="string">&quot;Verified JWT claims: %v\n&quot;</span>, claims)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>jwt.go</p>
-<pre><code class="language-go=">package token
-
-import (
-	&quot;fmt&quot;
-
-	&quot;github.com/golang-jwt/jwt/v4&quot;
-)
-
-type JWT struct {
-	privateKey []byte
-	publicKey  []byte
-}
-
-func NewJWT(privateKey []byte, publicKey []byte) JWT {
-	return JWT{
-		privateKey: privateKey,
-		publicKey:  publicKey,
-	}
-}
-
-func (j JWT) Generate(claims jwt.MapClaims) (string, error) {
-	key, err := jwt.ParseRSAPrivateKeyFromPEM(j.privateKey)
-	if err != nil {
-		return &quot;&quot;, fmt.Errorf(&quot;error parsing private key: %v&quot;, err)
-	}
-
-	token, err := jwt.NewWithClaims(jwt.SigningMethodRS256, claims).SignedString(key)
-	if err != nil {
-		return &quot;&quot;, fmt.Errorf(&quot;error signing token: %v&quot;, err)
-	}
-
-	return token, nil
-}
-
-func (j JWT) Validate(tokenString string) (jwt.MapClaims, error) {
-	key, err := jwt.ParseRSAPublicKeyFromPEM(j.publicKey)
-	if err != nil {
-		return nil, fmt.Errorf(&quot;error parsing public key: %v&quot;, err)
-	}
-
-    token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
-        if _, ok := token.Method.(*jwt.SigningMethodRSA); !ok {
-            return nil, fmt.Errorf(&quot;unexpected signing method: %v&quot;, token.Header[&quot;alg&quot;])
-        }
-        return key, nil
-    })
-	if err != nil {
-		return nil, fmt.Errorf(&quot;error parsing token: %v&quot;, err)
-	}
-
-	if claims, ok := token.Claims.(jwt.MapClaims); ok &amp;&amp; token.Valid {
-		return claims, nil
-	} else {
-		return nil, fmt.Errorf(&quot;invalid token&quot;)
-	}
-}
-</code></pre>
-<p>Repo：<a href="https://github.com/maxlin0523/jwt-demo" target="_blank" rel="noopener">https://github.com/maxlin0523/jwt-demo</a></p>
-<h1><span id="reference">Reference</span></h1>
-<p><a href="https://www.explainthis.io/zh-hant/swe/jwt" target="_blank" rel="noopener">JWT 的運作原理是什麼？</a></p>
-<p><a href="https://jwt.io/introduction" target="_blank" rel="noopener">Introduction to JSON Web Tokens</a></p>
-<p><a href="https://www.inanzzz.com/index.php/post/kdl9/creating-and-validating-a-jwt-rsa-token-in-golang" target="_blank" rel="noopener">Creating and validating a JWT RSA token in Golang</a></p>
+<figure class="highlight go"><table><tr><td class="code"><pre><span class="line"><span class="keyword">package</span> token</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> (</span><br><span class="line">	<span class="string">&quot;fmt&quot;</span></span><br><span class="line"></span><br><span class="line">	<span class="string">&quot;github.com/golang-jwt/jwt/v4&quot;</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="keyword">type</span> JWT <span class="keyword">struct</span> &#123;</span><br><span class="line">	privateKey []<span class="type">byte</span></span><br><span class="line">	publicKey  []<span class="type">byte</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">NewJWT</span><span class="params">(privateKey []<span class="type">byte</span>, publicKey []<span class="type">byte</span>)</span></span> JWT &#123;</span><br><span class="line">	<span class="keyword">return</span> JWT&#123;</span><br><span class="line">		privateKey: privateKey,</span><br><span class="line">		publicKey:  publicKey,</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="params">(j JWT)</span></span> Generate(claims jwt.MapClaims) (<span class="type">string</span>, <span class="type">error</span>) &#123;</span><br><span class="line">	key, err := jwt.ParseRSAPrivateKeyFromPEM(j.privateKey)</span><br><span class="line">	<span class="keyword">if</span> err != <span class="literal">nil</span> &#123;</span><br><span class="line">		<span class="keyword">return</span> <span class="string">&quot;&quot;</span>, fmt.Errorf(<span class="string">&quot;error parsing private key: %v&quot;</span>, err)</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	token, err := jwt.NewWithClaims(jwt.SigningMethodRS256, claims).SignedString(key)</span><br><span class="line">	<span class="keyword">if</span> err != <span class="literal">nil</span> &#123;</span><br><span class="line">		<span class="keyword">return</span> <span class="string">&quot;&quot;</span>, fmt.Errorf(<span class="string">&quot;error signing token: %v&quot;</span>, err)</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	<span class="keyword">return</span> token, <span class="literal">nil</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="params">(j JWT)</span></span> Validate(tokenString <span class="type">string</span>) (jwt.MapClaims, <span class="type">error</span>) &#123;</span><br><span class="line">	key, err := jwt.ParseRSAPublicKeyFromPEM(j.publicKey)</span><br><span class="line">	<span class="keyword">if</span> err != <span class="literal">nil</span> &#123;</span><br><span class="line">		<span class="keyword">return</span> <span class="literal">nil</span>, fmt.Errorf(<span class="string">&quot;error parsing public key: %v&quot;</span>, err)</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">    token, err := jwt.Parse(tokenString, <span class="function"><span class="keyword">func</span><span class="params">(token *jwt.Token)</span></span> (<span class="keyword">interface</span>&#123;&#125;, <span class="type">error</span>) &#123;</span><br><span class="line">        <span class="keyword">if</span> _, ok := token.Method.(*jwt.SigningMethodRSA); !ok &#123;</span><br><span class="line">            <span class="keyword">return</span> <span class="literal">nil</span>, fmt.Errorf(<span class="string">&quot;unexpected signing method: %v&quot;</span>, token.Header[<span class="string">&quot;alg&quot;</span>])</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> key, <span class="literal">nil</span></span><br><span class="line">    &#125;)</span><br><span class="line">	<span class="keyword">if</span> err != <span class="literal">nil</span> &#123;</span><br><span class="line">		<span class="keyword">return</span> <span class="literal">nil</span>, fmt.Errorf(<span class="string">&quot;error parsing token: %v&quot;</span>, err)</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	<span class="keyword">if</span> claims, ok := token.Claims.(jwt.MapClaims); ok &amp;&amp; token.Valid &#123;</span><br><span class="line">		<span class="keyword">return</span> claims, <span class="literal">nil</span></span><br><span class="line">	&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">		<span class="keyword">return</span> <span class="literal">nil</span>, fmt.Errorf(<span class="string">&quot;invalid token&quot;</span>)</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>Repo：<a href="https://github.com/maxlin0523/jwt-demo">https://github.com/maxlin0523/jwt-demo</a></p>
+<h1>Reference</h1>
+<p><a href="https://www.explainthis.io/zh-hant/swe/jwt">JWT 的運作原理是什麼？</a></p>
+<p><a href="https://jwt.io/introduction">Introduction to JSON Web Tokens</a></p>
+<p><a href="https://www.inanzzz.com/index.php/post/kdl9/creating-and-validating-a-jwt-rsa-token-in-golang">Creating and validating a JWT RSA token in Golang</a></p>
 
                 
 
@@ -389,7 +300,7 @@ func (j JWT) Validate(tokenString string) (jwt.MapClaims, error) {
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">JWT</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.0.1.</span> <span class="toc-nav-text">結構</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.0.1.1.</span> <span class="toc-nav-text">Header</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.0.1.2.</span> <span class="toc-nav-text">Payload</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.0.1.3.</span> <span class="toc-nav-text">Signature</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.0.2.</span> <span class="toc-nav-text">實作</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">Reference</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">JWT</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%B5%90%E6%A7%8B"><span class="toc-nav-number">1.0.1.</span> <span class="toc-nav-text">結構</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#Header"><span class="toc-nav-number">1.0.1.1.</span> <span class="toc-nav-text">Header</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#Payload"><span class="toc-nav-number">1.0.1.2.</span> <span class="toc-nav-text">Payload</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#Signature"><span class="toc-nav-number">1.0.1.3.</span> <span class="toc-nav-text">Signature</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%AF%A6%E4%BD%9C"><span class="toc-nav-number">1.0.2.</span> <span class="toc-nav-text">實作</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">Reference</span></a></li></ol>
         
         </div>
       </aside>
@@ -471,7 +382,7 @@ func (j JWT) Validate(tokenString string) (jwt.MapClaims, error) {
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -549,7 +460,7 @@ func (j JWT) Validate(tokenString string) (jwt.MapClaims, error) {
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -585,10 +496,14 @@ func (j JWT) Validate(tokenString string) (jwt.MapClaims, error) {
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -617,32 +532,9 @@ func (j JWT) Validate(tokenString string) (jwt.MapClaims, error) {
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

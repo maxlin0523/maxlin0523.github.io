@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -135,9 +157,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -145,15 +164,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -209,135 +231,28 @@
                 ">
                 <!-- class: post-container拔除 -->
                 <p>在開發 Winform 時，碰到這種例外狀況：<code>跨執行緒作業無效</code>，原因是：當對 UI 控制項 <code>更動的執行緒</code>與 <code>UI 控制項的執行緒</code>不相同，這會導致對 UI 控制項進行不安全的調用，從而引發此例外錯誤。</p>
-<h3><span id="示例">示例</span></h3>
+<h3 id="示例">示例</h3>
 <p>簡單寫了個介面，功能為：點擊<code>計數</code>按鈕時，灰色區域要顯示 0 ~ 9 的數字(如右)</p>
-<p><img src="https://i.imgur.com/n6Redh8.png" alt> <img src="https://i.imgur.com/5TNkASm.png" alt></p>
+<p><img src="https://i.imgur.com/n6Redh8.png" alt=""> <img src="https://i.imgur.com/5TNkASm.png" alt=""></p>
 <p>計數按鈕程式碼：</p>
-<pre><code class="language-c#">/// &lt;summary&gt;
-/// 計數
-/// &lt;/summary&gt;
-private void BtnCount_Click(object sender, EventArgs e)
-{
-    for (int i = 0; i &lt; 10; i++)
-    {
-        LblView.Text += $&quot;{i} \r\n&quot;;
-    }
-}
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment"><span class="doctag">///</span> <span class="doctag">&lt;summary&gt;</span></span></span><br><span class="line"><span class="comment"><span class="doctag">///</span> 計數</span></span><br><span class="line"><span class="comment"><span class="doctag">///</span> <span class="doctag">&lt;/summary&gt;</span></span></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">BtnCount_Click</span>(<span class="params"><span class="built_in">object</span> sender, EventArgs e</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">for</span> (<span class="built_in">int</span> i = <span class="number">0</span>; i &lt; <span class="number">10</span>; i++)</span><br><span class="line">    &#123;</span><br><span class="line">        LblView.Text += <span class="string">$&quot;<span class="subst">&#123;i&#125;</span> \r\n&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>若改為由不同的執行緒處理時：</p>
-<pre><code class="language-c#">/// &lt;summary&gt;
-/// 計數
-/// &lt;/summary&gt;
-private void BtnCount_Click(object sender, EventArgs e)
-{
-    Thread thread = new Thread(() =&gt;
-    {
-        for (int i = 0; i &lt; 10; i++)
-        {
-            LblView.Text += $&quot;{i} \r\n&quot;;
-        }
-    });
-
-    thread.Start();
-}
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment"><span class="doctag">///</span> <span class="doctag">&lt;summary&gt;</span></span></span><br><span class="line"><span class="comment"><span class="doctag">///</span> 計數</span></span><br><span class="line"><span class="comment"><span class="doctag">///</span> <span class="doctag">&lt;/summary&gt;</span></span></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">BtnCount_Click</span>(<span class="params"><span class="built_in">object</span> sender, EventArgs e</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    Thread thread = <span class="keyword">new</span> Thread(() =&gt;</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">for</span> (<span class="built_in">int</span> i = <span class="number">0</span>; i &lt; <span class="number">10</span>; i++)</span><br><span class="line">        &#123;</span><br><span class="line">            LblView.Text += <span class="string">$&quot;<span class="subst">&#123;i&#125;</span> \r\n&quot;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;);</span><br><span class="line"></span><br><span class="line">    thread.Start();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>點擊時，則會引發錯誤</p>
-<p><img src="https://i.imgur.com/0Lpzqqw.png" alt></p>
-<h3><span id="解決方式">解決方式</span></h3>
+<p><img src="https://i.imgur.com/0Lpzqqw.png" alt=""></p>
+<h3 id="解決方式">解決方式</h3>
 <p>首先建立宣告委派 <code>DelSetLalView</code> 及要委託執行的方法(這邊指設定 <code>LblView.Text</code> 的這個行為，後續會在宣告 <code>SetLblView</code> 方法)，如下：</p>
-<pre><code class="language-C#">/// &lt;summary&gt;
-/// 委派 SetLalView
-/// &lt;/summary&gt;
-public delegate void DelSetLblView(int num);
-
-// ...
-
-private void SetLblView(int num)
-{
-    LblView.Text += $&quot;{num} \r\n&quot;;
-}
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment"><span class="doctag">///</span> <span class="doctag">&lt;summary&gt;</span></span></span><br><span class="line"><span class="comment"><span class="doctag">///</span> 委派 SetLalView</span></span><br><span class="line"><span class="comment"><span class="doctag">///</span> <span class="doctag">&lt;/summary&gt;</span></span></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="built_in">delegate</span> <span class="keyword">void</span> <span class="title">DelSetLblView</span>(<span class="params"><span class="built_in">int</span> num</span>)</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// ...</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">SetLblView</span>(<span class="params"><span class="built_in">int</span> num</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    LblView.Text += <span class="string">$&quot;<span class="subst">&#123;num&#125;</span> \r\n&quot;</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>之後宣告 <code>SetLblViewSafely</code> 方法，並且這方法會判斷是否需進行安全調用，如下：</p>
-<pre><code class="language-C#">private void SetLblViewSafely(int num)
-{
-    // 若為不同執行緒，則 InvokeRequired 會為 ture，表示需進行安全的調用
-    if (this.InvokeRequired)
-    {
-        DelSetLblView del = new DelSetLblView(SetLblView);
-        this.Invoke(del, new object[] { num });
-    }
-    else
-    {
-        SetLblView(num);
-    }     
-}
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">SetLblViewSafely</span>(<span class="params"><span class="built_in">int</span> num</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// 若為不同執行緒，則 InvokeRequired 會為 ture，表示需進行安全的調用</span></span><br><span class="line">    <span class="keyword">if</span> (<span class="keyword">this</span>.InvokeRequired)</span><br><span class="line">    &#123;</span><br><span class="line">        DelSetLblView del = <span class="keyword">new</span> DelSetLblView(SetLblView);</span><br><span class="line">        <span class="keyword">this</span>.Invoke(del, <span class="keyword">new</span> <span class="built_in">object</span>[] &#123; num &#125;);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">else</span></span><br><span class="line">    &#123;</span><br><span class="line">        SetLblView(num);</span><br><span class="line">    &#125;     </span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>完整程式碼：</p>
-<pre><code class="language-C#">/// &lt;summary&gt;
-/// 委派 SetLalView
-/// &lt;/summary&gt;
-public delegate void DelSetLblView(int num);
-
-public Form1()
-{
-    InitializeComponent();  
-}
-
-/// &lt;summary&gt;
-/// 計數
-/// &lt;/summary&gt;
-private void BtnCount_Click(object sender, EventArgs e)
-{
-    Thread thread = new Thread(() =&gt;
-    {
-        for (int i = 0; i &lt; 10; i++)
-        {
-            SetLblViewSafely(i);
-        }
-    });
-
-    thread.Start();
-}
-
-private void SetLblViewSafely(int num)
-{
-    // 若為不同執行緒，則 InvokeRequired 為 ture，表示需進行安全的調用
-    if (this.InvokeRequired)
-    {
-        DelSetLblView del = new DelSetLblView(SetLblView);
-        this.Invoke(del, new object[] { num });
-    }
-    else
-    {
-        SetLblView(num);
-    }     
-}
-
-private void SetLblView(int num)
-{
-    LblView.Text += $&quot;{num} \r\n&quot;;
-}
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment"><span class="doctag">///</span> <span class="doctag">&lt;summary&gt;</span></span></span><br><span class="line"><span class="comment"><span class="doctag">///</span> 委派 SetLalView</span></span><br><span class="line"><span class="comment"><span class="doctag">///</span> <span class="doctag">&lt;/summary&gt;</span></span></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="built_in">delegate</span> <span class="keyword">void</span> <span class="title">DelSetLblView</span>(<span class="params"><span class="built_in">int</span> num</span>)</span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="title">Form1</span>()</span></span><br><span class="line">&#123;</span><br><span class="line">    InitializeComponent();  </span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment"><span class="doctag">///</span> <span class="doctag">&lt;summary&gt;</span></span></span><br><span class="line"><span class="comment"><span class="doctag">///</span> 計數</span></span><br><span class="line"><span class="comment"><span class="doctag">///</span> <span class="doctag">&lt;/summary&gt;</span></span></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">BtnCount_Click</span>(<span class="params"><span class="built_in">object</span> sender, EventArgs e</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    Thread thread = <span class="keyword">new</span> Thread(() =&gt;</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">for</span> (<span class="built_in">int</span> i = <span class="number">0</span>; i &lt; <span class="number">10</span>; i++)</span><br><span class="line">        &#123;</span><br><span class="line">            SetLblViewSafely(i);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;);</span><br><span class="line"></span><br><span class="line">    thread.Start();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">SetLblViewSafely</span>(<span class="params"><span class="built_in">int</span> num</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// 若為不同執行緒，則 InvokeRequired 為 ture，表示需進行安全的調用</span></span><br><span class="line">    <span class="keyword">if</span> (<span class="keyword">this</span>.InvokeRequired)</span><br><span class="line">    &#123;</span><br><span class="line">        DelSetLblView del = <span class="keyword">new</span> DelSetLblView(SetLblView);</span><br><span class="line">        <span class="keyword">this</span>.Invoke(del, <span class="keyword">new</span> <span class="built_in">object</span>[] &#123; num &#125;);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">else</span></span><br><span class="line">    &#123;</span><br><span class="line">        SetLblView(num);</span><br><span class="line">    &#125;     </span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">SetLblView</span>(<span class="params"><span class="built_in">int</span> num</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    LblView.Text += <span class="string">$&quot;<span class="subst">&#123;num&#125;</span> \r\n&quot;</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>如此一來，即可在不同執行緒的情況下，安全改動 UI 控制項囉！</p>
 <p>若懶得寫得像上述那麼繁瑣，改成這樣就好：</p>
-<pre><code class="language-C#">private void SetLblViewSafely(int num)
-{
-    Action action = () =&gt; LblView.Text += $&quot;{i} \r\n&quot;;
-
-    // 若為不同執行緒，則 InvokeRequired 為 ture，表示需進行安全的調用
-    if (this.InvokeRequired)
-    {
-         this.Invoke(action);
-    }
-    else
-    {
-        action.Invoke();
-    }     
-}
-</code></pre>
-<h3><span id="參考">參考</span></h3>
-<p><a href="https://medium.com/delightlearner/c-development-%E7%85%A9%E4%BA%BA%E7%9A%84%E8%B7%A8%E5%9F%B7%E8%A1%8C%E7%B7%92%E4%BD%9C%E6%A5%AD%E7%84%A1%E6%95%88-%E5%A6%82%E4%BD%95%E8%B7%A8%E5%9F%B7%E8%A1%8C%E7%B7%92%E6%8E%A7%E5%88%B6-ui-%E5%85%83%E4%BB%B6-41c7b129f47a" target="_blank" rel="noopener">C# Development | 煩人的跨執行緒作業無效 : 如何跨執行緒控制 UI 元件</a></p>
-<p><a href="https://docs.microsoft.com/zh-tw/dotnet/desktop/winforms/controls/how-to-make-thread-safe-calls?view=netdesktop-6.0" target="_blank" rel="noopener">如何 Windows Forms .net) 對控制項進行安全線程呼叫</a></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">private</span> <span class="keyword">void</span> <span class="title">SetLblViewSafely</span>(<span class="params"><span class="built_in">int</span> num</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    Action action = () =&gt; LblView.Text += <span class="string">$&quot;<span class="subst">&#123;i&#125;</span> \r\n&quot;</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 若為不同執行緒，則 InvokeRequired 為 ture，表示需進行安全的調用</span></span><br><span class="line">    <span class="keyword">if</span> (<span class="keyword">this</span>.InvokeRequired)</span><br><span class="line">    &#123;</span><br><span class="line">         <span class="keyword">this</span>.Invoke(action);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">else</span></span><br><span class="line">    &#123;</span><br><span class="line">        action.Invoke();</span><br><span class="line">    &#125;     </span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="參考">參考</h3>
+<p><a href="https://medium.com/delightlearner/c-development-%E7%85%A9%E4%BA%BA%E7%9A%84%E8%B7%A8%E5%9F%B7%E8%A1%8C%E7%B7%92%E4%BD%9C%E6%A5%AD%E7%84%A1%E6%95%88-%E5%A6%82%E4%BD%95%E8%B7%A8%E5%9F%B7%E8%A1%8C%E7%B7%92%E6%8E%A7%E5%88%B6-ui-%E5%85%83%E4%BB%B6-41c7b129f47a">C# Development | 煩人的跨執行緒作業無效 : 如何跨執行緒控制 UI 元件</a></p>
+<p><a href="https://docs.microsoft.com/zh-tw/dotnet/desktop/winforms/controls/how-to-make-thread-safe-calls?view=netdesktop-6.0">如何 Windows Forms .net) 對控制項進行安全線程呼叫</a></p>
 
                 
 
@@ -377,7 +292,7 @@ private void SetLblView(int num)
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">示例</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">解決方式</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">參考</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%A4%BA%E4%BE%8B"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">示例</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E8%A7%A3%E6%B1%BA%E6%96%B9%E5%BC%8F"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">解決方式</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">參考</span></a></li></ol>
         
         </div>
       </aside>
@@ -459,7 +374,7 @@ private void SetLblView(int num)
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -537,7 +452,7 @@ private void SetLblView(int num)
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -573,10 +488,14 @@ private void SetLblView(int num)
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -605,32 +524,9 @@ private void SetLblView(int num)
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

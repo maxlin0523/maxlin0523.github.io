@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -135,9 +157,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -145,15 +164,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -209,56 +231,14 @@
                 ">
                 <!-- class: post-container拔除 -->
                 <p>目的是當 application 結束時, 能夠優雅的使其關閉，像是留有足夠的緩衝時間來消化 application 內執行中的 task 以減少不必要的損害。</p>
-<h2><span id="範例">範例</span></h2>
+<h2 id="範例">範例</h2>
 <p>假設目前需要將 Application 關閉重啟，但是 <code>Task1</code> 和 <code>Task2</code> 正再執行，且分別需要 10 秒和 5 秒，因此我們可以將延遲關閉時間訂一個合適的時間，範例為 20 秒，</p>
 <p>如：</p>
-<pre><code class="language-C#=">WebApplication app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
-
-app.Lifetime.ApplicationStopping.Register(() =&gt; {
-    app.Logger.LogInformation($&quot;{DateTime.Now:mm:ss.fff} ApplicationStopping&quot;);
-    Task.Run(async () =&gt; await Task1());  // Task1 excuting
-    Task.Run(async () =&gt; await Task2());  // Task2 excuting
-    Task.Delay(20000).Wait(); // Wait for 20 s, then it's done.&quot;
-});
-
-
-app.Lifetime.ApplicationStopped.Register(() =&gt; {
-    app.Logger.LogInformation($&quot;{DateTime.Now:mm:ss.fff} ApplicationStopped&quot;);
-});
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
-
-async Task Task1() 
-{
-    app.Logger.LogInformation($&quot;{DateTime.Now:mm:ss.fff} Task1 has not been completed.&quot;);
-    await Task.Delay(10000);
-    app.Logger.LogInformation($&quot;{DateTime.Now:mm:ss.fff} Task1 is completed.&quot;);
-}
-
-async Task Task2()
-{
-    app.Logger.LogInformation($&quot;{DateTime.Now:mm:ss.fff} Task2 has not been completed.&quot;);
-    await Task.Delay(5000);
-    app.Logger.LogInformation($&quot;{DateTime.Now:mm:ss.fff} Task2 is completed.&quot;);
-}
-</code></pre>
-<p><img src="../dotnet-graceful-shutdown/1.png" alt></p>
-<h2><span id="參考">參考</span></h2>
-<p><a href="https://github.com/maxlin0523/graceful-shutdown" target="_blank" rel="noopener">https://github.com/maxlin0523/graceful-shutdown</a></p>
-<p><a href="https://blog.darkthread.net/blog/aspnet-core-shutdown/" target="_blank" rel="noopener">ASP.NET Core 停機行為觀察</a></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line">WebApplication app = builder.Build();</span><br><span class="line"></span><br><span class="line"><span class="comment">// Configure the HTTP request pipeline.</span></span><br><span class="line"><span class="keyword">if</span> (app.Environment.IsDevelopment())</span><br><span class="line">&#123;</span><br><span class="line">    app.UseSwagger();</span><br><span class="line">    app.UseSwaggerUI();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">app.Lifetime.ApplicationStopping.Register(() =&gt; &#123;</span><br><span class="line">    app.Logger.LogInformation(<span class="string">$&quot;<span class="subst">&#123;DateTime.Now:mm:ss.fff&#125;</span> ApplicationStopping&quot;</span>);</span><br><span class="line">    Task.Run(<span class="keyword">async</span> () =&gt; <span class="keyword">await</span> Task1());  <span class="comment">// Task1 excuting</span></span><br><span class="line">    Task.Run(<span class="keyword">async</span> () =&gt; <span class="keyword">await</span> Task2());  <span class="comment">// Task2 excuting</span></span><br><span class="line">    Task.Delay(<span class="number">20000</span>).Wait(); <span class="comment">// Wait for 20 s, then it&#x27;s done.&quot;</span></span><br><span class="line">&#125;);</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">app.Lifetime.ApplicationStopped.Register(() =&gt; &#123;</span><br><span class="line">    app.Logger.LogInformation(<span class="string">$&quot;<span class="subst">&#123;DateTime.Now:mm:ss.fff&#125;</span> ApplicationStopped&quot;</span>);</span><br><span class="line">&#125;);</span><br><span class="line"></span><br><span class="line">app.UseHttpsRedirection();</span><br><span class="line"></span><br><span class="line">app.UseAuthorization();</span><br><span class="line"></span><br><span class="line">app.MapControllers();</span><br><span class="line"></span><br><span class="line">app.Run();</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">async</span> Task <span class="title">Task1</span>()</span> </span><br><span class="line">&#123;</span><br><span class="line">    app.Logger.LogInformation(<span class="string">$&quot;<span class="subst">&#123;DateTime.Now:mm:ss.fff&#125;</span> Task1 has not been completed.&quot;</span>);</span><br><span class="line">    <span class="keyword">await</span> Task.Delay(<span class="number">10000</span>);</span><br><span class="line">    app.Logger.LogInformation(<span class="string">$&quot;<span class="subst">&#123;DateTime.Now:mm:ss.fff&#125;</span> Task1 is completed.&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">async</span> Task <span class="title">Task2</span>()</span></span><br><span class="line">&#123;</span><br><span class="line">    app.Logger.LogInformation(<span class="string">$&quot;<span class="subst">&#123;DateTime.Now:mm:ss.fff&#125;</span> Task2 has not been completed.&quot;</span>);</span><br><span class="line">    <span class="keyword">await</span> Task.Delay(<span class="number">5000</span>);</span><br><span class="line">    app.Logger.LogInformation(<span class="string">$&quot;<span class="subst">&#123;DateTime.Now:mm:ss.fff&#125;</span> Task2 is completed.&quot;</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><img src="../dotnet-graceful-shutdown/1.png" alt=""></p>
+<h2 id="參考">參考</h2>
+<p><a href="https://github.com/maxlin0523/graceful-shutdown">https://github.com/maxlin0523/graceful-shutdown</a></p>
+<p><a href="https://blog.darkthread.net/blog/aspnet-core-shutdown/">ASP.NET Core 停機行為觀察</a></p>
 
                 
 
@@ -298,7 +278,7 @@ async Task Task2()
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">範例</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">參考</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E7%AF%84%E4%BE%8B"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">範例</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">參考</span></a></li></ol>
         
         </div>
       </aside>
@@ -380,7 +360,7 @@ async Task Task2()
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -458,7 +438,7 @@ async Task Task2()
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -494,10 +474,14 @@ async Task Task2()
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -526,32 +510,9 @@ async Task Task2()
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

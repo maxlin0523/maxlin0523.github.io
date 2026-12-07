@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -137,9 +159,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -147,15 +166,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -211,7 +233,7 @@
                 ">
                 <!-- class: post-container拔除 -->
                 <p>紀錄 Nuget 套件 <code>CsvHelper</code> 幾個不同情況的 <code>讀取</code> 方式。</p>
-<h2><span id="1-當-csv-欄位與類別名稱與資料型態可對應">1. 當 csv 欄位與類別名稱與資料型態可對應</span></h2>
+<h2 id="1-當-csv-欄位與類別名稱與資料型態可對應">1. 當 csv 欄位與類別名稱與資料型態可對應</h2>
 <p>資料格式：</p>
 <table>
 <thead>
@@ -226,63 +248,35 @@
 <tr>
 <td>0</td>
 <td>Eric</td>
-<td><a href="mailto:Eric@gmail.com" target="_blank" rel="noopener">Eric@gmail.com</a></td>
+<td><a href="mailto:Eric@gmail.com">Eric@gmail.com</a></td>
 <td>0911111111</td>
 </tr>
 <tr>
 <td>1</td>
 <td>Amy</td>
-<td><a href="mailto:Amy@gmail.com" target="_blank" rel="noopener">Amy@gmail.com</a></td>
+<td><a href="mailto:Amy@gmail.com">Amy@gmail.com</a></td>
 <td>0922222222</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Titan</td>
-<td><a href="mailto:Titan@gmail.com" target="_blank" rel="noopener">Titan@gmail.com</a></td>
+<td><a href="mailto:Titan@gmail.com">Titan@gmail.com</a></td>
 <td>0933333333</td>
 </tr>
 </tbody>
 </table>
 <p>資料源：</p>
-<pre><code>Id,Name,Email,Phone
-0,Eric,Eric@gmail.com,0911111111
-1,Amy,Amy@gmail.com,0922222222 
-2,Titan,Titan@gmail.com,0933333333
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Id,Name,Email,Phone</span><br><span class="line">0,Eric,Eric@gmail.com,0911111111</span><br><span class="line">1,Amy,Amy@gmail.com,0922222222 </span><br><span class="line">2,Titan,Titan@gmail.com,0933333333</span><br></pre></td></tr></table></figure>
 <p>做法如下：</p>
-<pre><code class="language-C#">static void Main(string[] args)
-{
-    // Csv 配置
-    CsvConfiguration setting = new CsvConfiguration(CultureInfo.InvariantCulture);
-
-    using (StreamReader sr = new StreamReader(&quot;./data.csv&quot;))
-    using (CsvReader csv = new CsvReader(sr, setting))
-    {
-        // 取得資料
-        List&lt;User&gt; result = csv.GetRecords&lt;User&gt;().ToList();
-    }
-
-}
-public class User
-{
-    public string Id { get; set; }
-
-    public string Name { get; set; }
-
-    public string Email { get; set; }
-
-    public string Phone { get; set; }
-}
-
-</code></pre>
-<h2><span id="2-讀取不含-csv-標題">2. 讀取不含 csv 標題</span></h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">static</span> <span class="keyword">void</span> <span class="title">Main</span>(<span class="params"><span class="built_in">string</span>[] <span class="keyword">args</span></span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// Csv 配置</span></span><br><span class="line">    CsvConfiguration setting = <span class="keyword">new</span> CsvConfiguration(CultureInfo.InvariantCulture);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">using</span> (StreamReader sr = <span class="keyword">new</span> StreamReader(<span class="string">&quot;./data.csv&quot;</span>))</span><br><span class="line">    <span class="keyword">using</span> (CsvReader csv = <span class="keyword">new</span> CsvReader(sr, setting))</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// 取得資料</span></span><br><span class="line">        List&lt;User&gt; result = csv.GetRecords&lt;User&gt;().ToList();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title">User</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Id &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Name &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Email &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Phone &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h2 id="2-讀取不含-csv-標題">2. 讀取不含 csv 標題</h2>
 <p>資料格式：</p>
 <table>
 <thead>
 <tr>
 <th>0</th>
 <th>Eric</th>
-<th><a href="mailto:Eric@gmail.com" target="_blank" rel="noopener">Eric@gmail.com</a></th>
+<th><a href="mailto:Eric@gmail.com">Eric@gmail.com</a></th>
 <th>0911111111</th>
 </tr>
 </thead>
@@ -290,53 +284,22 @@ public class User
 <tr>
 <td>1</td>
 <td>Amy</td>
-<td><a href="mailto:Amy@gmail.com" target="_blank" rel="noopener">Amy@gmail.com</a></td>
+<td><a href="mailto:Amy@gmail.com">Amy@gmail.com</a></td>
 <td>0922222222</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Titan</td>
-<td><a href="mailto:Titan@gmail.com" target="_blank" rel="noopener">Titan@gmail.com</a></td>
+<td><a href="mailto:Titan@gmail.com">Titan@gmail.com</a></td>
 <td>0933333333</td>
 </tr>
 </tbody>
 </table>
 <p>資料源：</p>
-<pre><code>0,Eric,Eric@gmail.com,0911111111
-1,Amy,Amy@gmail.com,0922222222 
-2,Titan,Titan@gmail.com,0933333333
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">0,Eric,Eric@gmail.com,0911111111</span><br><span class="line">1,Amy,Amy@gmail.com,0922222222 </span><br><span class="line">2,Titan,Titan@gmail.com,0933333333</span><br></pre></td></tr></table></figure>
 <p>需調整 <strong>Configuration</strong>，做法如下：</p>
-<pre><code class="language-C#">static void Main(string[] args)
-{
-    // Csv 配置
-    CsvConfiguration setting = new CsvConfiguration(CultureInfo.InvariantCulture)
-    {
-    　　 // 不含標題
-        HasHeaderRecord = false
-    };
-
-    using (StreamReader sr = new StreamReader(&quot;./data.csv&quot;))
-    using (CsvReader csv = new CsvReader(sr, setting))
-    {
-        // 取得資料
-        List&lt;User&gt; result = csv.GetRecords&lt;User&gt;().ToList();
-    }
-
-}
-public class User
-{
-    public string Id { get; set; }
-
-    public string Name { get; set; }
-
-    public string Email { get; set; }
-
-    public string Phone { get; set; }
-}
-
-</code></pre>
-<h2><span id="3-當-csv-欄位名與類別屬性無法對應">3. 當 csv 欄位名與類別屬性無法對應</span></h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">static</span> <span class="keyword">void</span> <span class="title">Main</span>(<span class="params"><span class="built_in">string</span>[] <span class="keyword">args</span></span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// Csv 配置</span></span><br><span class="line">    CsvConfiguration setting = <span class="keyword">new</span> CsvConfiguration(CultureInfo.InvariantCulture)</span><br><span class="line">    &#123;</span><br><span class="line">    　　 <span class="comment">// 不含標題</span></span><br><span class="line">        HasHeaderRecord = <span class="literal">false</span></span><br><span class="line">    &#125;;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">using</span> (StreamReader sr = <span class="keyword">new</span> StreamReader(<span class="string">&quot;./data.csv&quot;</span>))</span><br><span class="line">    <span class="keyword">using</span> (CsvReader csv = <span class="keyword">new</span> CsvReader(sr, setting))</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// 取得資料</span></span><br><span class="line">        List&lt;User&gt; result = csv.GetRecords&lt;User&gt;().ToList();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title">User</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Id &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Name &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Email &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Phone &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h2 id="3-當-csv-欄位名與類別屬性無法對應">3. 當 csv 欄位名與類別屬性無法對應</h2>
 <p>資料格式：</p>
 <table>
 <thead>
@@ -351,106 +314,35 @@ public class User
 <tr>
 <td>0</td>
 <td>Eric</td>
-<td><a href="mailto:Eric@gmail.com" target="_blank" rel="noopener">Eric@gmail.com</a></td>
+<td><a href="mailto:Eric@gmail.com">Eric@gmail.com</a></td>
 <td>0911111111</td>
 </tr>
 <tr>
 <td>1</td>
 <td>Amy</td>
-<td><a href="mailto:Amy@gmail.com" target="_blank" rel="noopener">Amy@gmail.com</a></td>
+<td><a href="mailto:Amy@gmail.com">Amy@gmail.com</a></td>
 <td>0922222222</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Titan</td>
-<td><a href="mailto:Titan@gmail.com" target="_blank" rel="noopener">Titan@gmail.com</a></td>
+<td><a href="mailto:Titan@gmail.com">Titan@gmail.com</a></td>
 <td>0933333333</td>
 </tr>
 </tbody>
 </table>
 <p>資料源：</p>
-<pre><code>編號,名稱,信箱,手機
-0,Eric,Eric@gmail.com,0911111111
-1,Amy,Amy@gmail.com,0922222222 
-2,Titan,Titan@gmail.com,0933333333
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">編號,名稱,信箱,手機</span><br><span class="line">0,Eric,Eric@gmail.com,0911111111</span><br><span class="line">1,Amy,Amy@gmail.com,0922222222 </span><br><span class="line">2,Titan,Titan@gmail.com,0933333333</span><br></pre></td></tr></table></figure>
 <p>可建立 <strong>ClassMap</strong> 去定義對應情境，完整做法如下：</p>
-<pre><code class="language-c#">static void Main(string[] args)
-{
-    // Csv 配置
-    CsvConfiguration setting = new CsvConfiguration(CultureInfo.InvariantCulture);
-
-    using (StreamReader sr = new StreamReader(&quot;./data.csv&quot;))
-    using (CsvReader csv = new CsvReader(sr, setting))
-    {
-        // 註冊
-        csv.Context.RegisterClassMap&lt;UserMap&gt;();
-        
-        // 取得資料
-        List&lt;User&gt; result = csv.GetRecords&lt;User&gt;().ToList();
-    }
-
-}
-public class User
-{
-    public string Id { get; set; }
-
-    public string Name { get; set; }
-
-    public string Email { get; set; }
-
-    public string Phone { get; set; }
-}
-
-public sealed class UserMap : ClassMap&lt;User&gt;
-{
-    public UserMap()
-    {
-        // 屬性對應欄位名稱
-        Map(m =&gt; m.Id).Name(&quot;編號&quot;);
-        Map(m =&gt; m.Name).Name(&quot;名稱&quot;);
-        Map(m =&gt; m.Email).Name(&quot;信箱&quot;);
-        Map(m =&gt; m.Phone).Name(&quot;手機&quot;);
-    }
-}
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">static</span> <span class="keyword">void</span> <span class="title">Main</span>(<span class="params"><span class="built_in">string</span>[] <span class="keyword">args</span></span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// Csv 配置</span></span><br><span class="line">    CsvConfiguration setting = <span class="keyword">new</span> CsvConfiguration(CultureInfo.InvariantCulture);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">using</span> (StreamReader sr = <span class="keyword">new</span> StreamReader(<span class="string">&quot;./data.csv&quot;</span>))</span><br><span class="line">    <span class="keyword">using</span> (CsvReader csv = <span class="keyword">new</span> CsvReader(sr, setting))</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// 註冊</span></span><br><span class="line">        csv.Context.RegisterClassMap&lt;UserMap&gt;();</span><br><span class="line">        </span><br><span class="line">        <span class="comment">// 取得資料</span></span><br><span class="line">        List&lt;User&gt; result = csv.GetRecords&lt;User&gt;().ToList();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title">User</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Id &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Name &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Email &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Phone &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="title">UserMap</span> : <span class="title">ClassMap</span>&lt;<span class="title">User</span>&gt;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="title">UserMap</span>()</span></span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// 屬性對應欄位名稱</span></span><br><span class="line">        Map(m =&gt; m.Id).Name(<span class="string">&quot;編號&quot;</span>);</span><br><span class="line">        Map(m =&gt; m.Name).Name(<span class="string">&quot;名稱&quot;</span>);</span><br><span class="line">        Map(m =&gt; m.Email).Name(<span class="string">&quot;信箱&quot;</span>);</span><br><span class="line">        Map(m =&gt; m.Phone).Name(<span class="string">&quot;手機&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>或是用類別屬性去對應 csv 欄位索引，如下：</p>
-<pre><code class="language-c#">public sealed class UserMap : ClassMap&lt;User&gt;
-{
-    public UserMap()
-    {
-        // 屬性對應欄位索引
-        Map(m =&gt; m.Id).Index(0);
-        Map(m =&gt; m.Name).Index(1);
-        Map(m =&gt; m.Email).Index(2);
-        Map(m =&gt; m.Phone).Index(3);
-    }
-}
-</code></pre>
-<h2><span id="4-當-csv-欄位名稱有模稜兩可的情況">4. 當 csv 欄位名稱有模稜兩可的情況</span></h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="title">UserMap</span> : <span class="title">ClassMap</span>&lt;<span class="title">User</span>&gt;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="title">UserMap</span>()</span></span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// 屬性對應欄位索引</span></span><br><span class="line">        Map(m =&gt; m.Id).Index(<span class="number">0</span>);</span><br><span class="line">        Map(m =&gt; m.Name).Index(<span class="number">1</span>);</span><br><span class="line">        Map(m =&gt; m.Email).Index(<span class="number">2</span>);</span><br><span class="line">        Map(m =&gt; m.Phone).Index(<span class="number">3</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="4-當-csv-欄位名稱有模稜兩可的情況">4. 當 csv 欄位名稱有模稜兩可的情況</h2>
 <p>例如：讀檔時，第一個欄位名稱可能出現<code>編號</code> or <code>號碼</code> 的情形，如下：</p>
-<pre><code>編號,名稱,信箱,手機
-0,Eric,Eric@gmail.com,0911111111
-
-or 
-
-號碼,名稱,信箱,手機
-0,Eric,Eric@gmail.com,0911111111
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">編號,名稱,信箱,手機</span><br><span class="line">0,Eric,Eric@gmail.com,0911111111</span><br><span class="line"></span><br><span class="line">or </span><br><span class="line"></span><br><span class="line">號碼,名稱,信箱,手機</span><br><span class="line">0,Eric,Eric@gmail.com,0911111111</span><br></pre></td></tr></table></figure>
 <p>則 <strong>ClassMap</strong> 可改為：</p>
-<pre><code class="language-C#">public sealed class UserMap : ClassMap&lt;User&gt;
-{
-    public UserMap()
-    {
-        // 屬性對應欄位名稱
-        Map(m =&gt; m.Id).Name(&quot;編號&quot;, &quot;號碼&quot;);
-        Map(m =&gt; m.Name).Name(&quot;名稱&quot;);
-        Map(m =&gt; m.Email).Name(&quot;信箱&quot;);
-        Map(m =&gt; m.Phone).Name(&quot;手機&quot;);
-    }
-}
-</code></pre>
-<h2><span id="5-忽略類別屬性對應">5. 忽略類別屬性對應</span></h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="title">UserMap</span> : <span class="title">ClassMap</span>&lt;<span class="title">User</span>&gt;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="title">UserMap</span>()</span></span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// 屬性對應欄位名稱</span></span><br><span class="line">        Map(m =&gt; m.Id).Name(<span class="string">&quot;編號&quot;</span>, <span class="string">&quot;號碼&quot;</span>);</span><br><span class="line">        Map(m =&gt; m.Name).Name(<span class="string">&quot;名稱&quot;</span>);</span><br><span class="line">        Map(m =&gt; m.Email).Name(<span class="string">&quot;信箱&quot;</span>);</span><br><span class="line">        Map(m =&gt; m.Phone).Name(<span class="string">&quot;手機&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="5-忽略類別屬性對應">5. 忽略類別屬性對應</h2>
 <p>資料格式：</p>
 <table>
 <thead>
@@ -465,70 +357,28 @@ or
 <tr>
 <td>0</td>
 <td>Eric</td>
-<td><a href="mailto:Eric@gmail.com" target="_blank" rel="noopener">Eric@gmail.com</a></td>
+<td><a href="mailto:Eric@gmail.com">Eric@gmail.com</a></td>
 <td>0911111111</td>
 </tr>
 <tr>
 <td>1</td>
 <td>Amy</td>
-<td><a href="mailto:Amy@gmail.com" target="_blank" rel="noopener">Amy@gmail.com</a></td>
+<td><a href="mailto:Amy@gmail.com">Amy@gmail.com</a></td>
 <td>0922222222</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Titan</td>
-<td><a href="mailto:Titan@gmail.com" target="_blank" rel="noopener">Titan@gmail.com</a></td>
+<td><a href="mailto:Titan@gmail.com">Titan@gmail.com</a></td>
 <td>0933333333</td>
 </tr>
 </tbody>
 </table>
 <p>資料源：</p>
-<pre><code>Id,Name,Email,Phone
-0,Eric,Eric@gmail.com,0911111111
-1,Amy,Amy@gmail.com,0922222222 
-2,Titan,Titan@gmail.com,0933333333
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Id,Name,Email,Phone</span><br><span class="line">0,Eric,Eric@gmail.com,0911111111</span><br><span class="line">1,Amy,Amy@gmail.com,0922222222 </span><br><span class="line">2,Titan,Titan@gmail.com,0933333333</span><br></pre></td></tr></table></figure>
 <p>當類別多出 <code>Description</code> 屬性，做法如 <strong>ClassMap</strong>：</p>
-<pre><code class="language-C#">static void Main(string[] args)
-{
-    // Csv 配置
-    CsvConfiguration setting = new CsvConfiguration(CultureInfo.InvariantCulture);
-
-    using (StreamReader sr = new StreamReader(&quot;./data.csv&quot;))
-    using (CsvReader csv = new CsvReader(sr, setting))
-    {
-        // 取得資料
-        csv.Context.RegisterClassMap&lt;UserMap&gt;();
-        List&lt;User&gt; result = csv.GetRecords&lt;User&gt;().ToList();
-    }
-
-}
-public class User
-{
-    public string Id { get; set; }
-
-    public string Name { get; set; }
-
-    public string Email { get; set; }
-
-    public string Phone { get; set; }
-
-    public string Description { get; set; }
-}
-
-public sealed class UserMap : ClassMap&lt;User&gt;
-{
-    public UserMap()
-    {
-        Map(m =&gt; m.Id);
-        Map(m =&gt; m.Name);
-        Map(m =&gt; m.Email);
-        Map(m =&gt; m.Phone);
-        Map(m =&gt; m.Description).Ignore();
-    }
-}
-</code></pre>
-<h2><span id="6-當-csv-欄位有-json-格式資料">6. 當 csv 欄位有 Json 格式資料</span></h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">static</span> <span class="keyword">void</span> <span class="title">Main</span>(<span class="params"><span class="built_in">string</span>[] <span class="keyword">args</span></span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// Csv 配置</span></span><br><span class="line">    CsvConfiguration setting = <span class="keyword">new</span> CsvConfiguration(CultureInfo.InvariantCulture);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">using</span> (StreamReader sr = <span class="keyword">new</span> StreamReader(<span class="string">&quot;./data.csv&quot;</span>))</span><br><span class="line">    <span class="keyword">using</span> (CsvReader csv = <span class="keyword">new</span> CsvReader(sr, setting))</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// 取得資料</span></span><br><span class="line">        csv.Context.RegisterClassMap&lt;UserMap&gt;();</span><br><span class="line">        List&lt;User&gt; result = csv.GetRecords&lt;User&gt;().ToList();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title">User</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Id &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Name &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Email &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Phone &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> Description &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="title">UserMap</span> : <span class="title">ClassMap</span>&lt;<span class="title">User</span>&gt;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="title">UserMap</span>()</span></span><br><span class="line">    &#123;</span><br><span class="line">        Map(m =&gt; m.Id);</span><br><span class="line">        Map(m =&gt; m.Name);</span><br><span class="line">        Map(m =&gt; m.Email);</span><br><span class="line">        Map(m =&gt; m.Phone);</span><br><span class="line">        Map(m =&gt; m.Description).Ignore();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="6-當-csv-欄位有-Json-格式資料">6. 當 csv 欄位有 Json 格式資料</h2>
 <p>資料格式：</p>
 <table>
 <thead>
@@ -540,51 +390,19 @@ public sealed class UserMap : ClassMap&lt;User&gt;
 <tbody>
 <tr>
 <td>3</td>
-<td>[&quot;“Andy”&quot;,&quot;“Eric”&quot;,&quot;“Max”&quot;]</td>
+<td>[““Andy””,““Eric””,““Max””]</td>
 </tr>
 </tbody>
 </table>
 <p>資料源：</p>
-<pre><code>ClassId,Classmate
-3,&quot;[&quot;&quot;Andy&quot;&quot;,&quot;&quot;Eric&quot;&quot;,&quot;&quot;Max&quot;&quot;]&quot;
-
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ClassId,Classmate</span><br><span class="line">3,&quot;[&quot;&quot;Andy&quot;&quot;,&quot;&quot;Eric&quot;&quot;,&quot;&quot;Max&quot;&quot;]&quot;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 <p><strong>ClassMap</strong> 對應做法如下：</p>
-<pre><code class="language-c#">static void Main(string[] args)
-{
-    // Csv 配置
-    CsvConfiguration setting = new CsvConfiguration(CultureInfo.InvariantCulture);
-
-    using (StreamReader sr = new StreamReader(&quot;./data.csv&quot;))
-    using (CsvReader csv = new CsvReader(sr, setting))
-    {
-        // 取得資料
-        csv.Context.RegisterClassMap&lt;ClassroomMap&gt;();
-        List&lt;Classroom&gt; result = csv.GetRecords&lt;Classroom&gt;().ToList();
-    }
-
-}
-public class Classroom
-{
-    public string ClassId { get; set; }
-
-    public List&lt;string&gt; Classmate { get; set; }
-}
-
-public sealed class ClassroomMap : ClassMap&lt;Classroom&gt;
-{
-    public ClassroomMap()
-    {
-        Map(m =&gt; m.ClassId);
-        Map(m =&gt; m.Classmate).Convert(row =&gt; JsonSerializer.Deserialize&lt;List&lt;string&gt;&gt;(row.Row.GetField(&quot;Classmate&quot;)));
-    }
-}
-</code></pre>
-<h2><span id="參考">參考</span></h2>
-<p><a href="https://dog0416.blogspot.com/2019/11/aspnet-core-csvhelper-c-csv.html?fbclid=IwAR2HnqnMGJhYcjnMBrcBKBYiR2JyIAkCA_NZlMPbrUiUnmaII9MpSWgquqk" target="_blank" rel="noopener">[C#][.NET Core] CsvHelper : 透過 C# 讀寫 csv 檔案</a></p>
-<p><a href="https://kevintsengtw.blogspot.com/2015/04/csvhelper-part2.html" target="_blank" rel="noopener">使用 CsvHelper - Part.2 資料讀取</a></p>
-<p><a href="https://www.cnblogs.com/gl1573/p/12922857.html" target="_blank" rel="noopener">【C#】CsvHelper 使用手册</a></p>
-<p><a href="https://joshclose.github.io/CsvHelper/examples/" target="_blank" rel="noopener">CsvHelper 官方文檔</a></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">static</span> <span class="keyword">void</span> <span class="title">Main</span>(<span class="params"><span class="built_in">string</span>[] <span class="keyword">args</span></span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// Csv 配置</span></span><br><span class="line">    CsvConfiguration setting = <span class="keyword">new</span> CsvConfiguration(CultureInfo.InvariantCulture);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">using</span> (StreamReader sr = <span class="keyword">new</span> StreamReader(<span class="string">&quot;./data.csv&quot;</span>))</span><br><span class="line">    <span class="keyword">using</span> (CsvReader csv = <span class="keyword">new</span> CsvReader(sr, setting))</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// 取得資料</span></span><br><span class="line">        csv.Context.RegisterClassMap&lt;ClassroomMap&gt;();</span><br><span class="line">        List&lt;Classroom&gt; result = csv.GetRecords&lt;Classroom&gt;().ToList();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title">Classroom</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="built_in">string</span> ClassId &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> List&lt;<span class="built_in">string</span>&gt; Classmate &#123; <span class="keyword">get</span>; <span class="keyword">set</span>; &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="title">ClassroomMap</span> : <span class="title">ClassMap</span>&lt;<span class="title">Classroom</span>&gt;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="function"><span class="keyword">public</span> <span class="title">ClassroomMap</span>()</span></span><br><span class="line">    &#123;</span><br><span class="line">        Map(m =&gt; m.ClassId);</span><br><span class="line">        Map(m =&gt; m.Classmate).Convert(row =&gt; JsonSerializer.Deserialize&lt;List&lt;<span class="built_in">string</span>&gt;&gt;(row.Row.GetField(<span class="string">&quot;Classmate&quot;</span>)));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="參考">參考</h2>
+<p><a href="https://dog0416.blogspot.com/2019/11/aspnet-core-csvhelper-c-csv.html?fbclid=IwAR2HnqnMGJhYcjnMBrcBKBYiR2JyIAkCA_NZlMPbrUiUnmaII9MpSWgquqk">[C#][.NET Core] CsvHelper : 透過 C# 讀寫 csv 檔案</a></p>
+<p><a href="https://kevintsengtw.blogspot.com/2015/04/csvhelper-part2.html">使用 CsvHelper - Part.2 資料讀取</a></p>
+<p><a href="https://www.cnblogs.com/gl1573/p/12922857.html">【C#】CsvHelper 使用手册</a></p>
+<p><a href="https://joshclose.github.io/CsvHelper/examples/">CsvHelper 官方文檔</a></p>
 
                 
 
@@ -624,7 +442,7 @@ public sealed class ClassroomMap : ClassMap&lt;Classroom&gt;
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">1. 當 csv 欄位與類別名稱與資料型態可對應</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">2. 讀取不含 csv 標題</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">3. 當 csv 欄位名與類別屬性無法對應</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">4. 當 csv 欄位名稱有模稜兩可的情況</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">5. 忽略類別屬性對應</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">6. 當 csv 欄位有 Json 格式資料</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">7.</span> <span class="toc-nav-text">參考</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#1-%E7%95%B6-csv-%E6%AC%84%E4%BD%8D%E8%88%87%E9%A1%9E%E5%88%A5%E5%90%8D%E7%A8%B1%E8%88%87%E8%B3%87%E6%96%99%E5%9E%8B%E6%85%8B%E5%8F%AF%E5%B0%8D%E6%87%89"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">1. 當 csv 欄位與類別名稱與資料型態可對應</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#2-%E8%AE%80%E5%8F%96%E4%B8%8D%E5%90%AB-csv-%E6%A8%99%E9%A1%8C"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">2. 讀取不含 csv 標題</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#3-%E7%95%B6-csv-%E6%AC%84%E4%BD%8D%E5%90%8D%E8%88%87%E9%A1%9E%E5%88%A5%E5%B1%AC%E6%80%A7%E7%84%A1%E6%B3%95%E5%B0%8D%E6%87%89"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">3. 當 csv 欄位名與類別屬性無法對應</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#4-%E7%95%B6-csv-%E6%AC%84%E4%BD%8D%E5%90%8D%E7%A8%B1%E6%9C%89%E6%A8%A1%E7%A8%9C%E5%85%A9%E5%8F%AF%E7%9A%84%E6%83%85%E6%B3%81"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">4. 當 csv 欄位名稱有模稜兩可的情況</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#5-%E5%BF%BD%E7%95%A5%E9%A1%9E%E5%88%A5%E5%B1%AC%E6%80%A7%E5%B0%8D%E6%87%89"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">5. 忽略類別屬性對應</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#6-%E7%95%B6-csv-%E6%AC%84%E4%BD%8D%E6%9C%89-Json-%E6%A0%BC%E5%BC%8F%E8%B3%87%E6%96%99"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">6. 當 csv 欄位有 Json 格式資料</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-number">7.</span> <span class="toc-nav-text">參考</span></a></li></ol>
         
         </div>
       </aside>
@@ -708,7 +526,7 @@ public sealed class ClassroomMap : ClassMap&lt;Classroom&gt;
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -786,7 +604,7 @@ public sealed class ClassroomMap : ClassMap&lt;Classroom&gt;
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -822,10 +640,14 @@ public sealed class ClassroomMap : ClassMap&lt;Classroom&gt;
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -854,32 +676,9 @@ public sealed class ClassroomMap : ClassMap&lt;Classroom&gt;
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -135,9 +157,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -145,15 +164,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -208,11 +230,11 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h2><span id="簡介">簡介</span></h2>
+                <h2 id="簡介">簡介</h2>
 <p>Kafka 最初是 Linkedin 開發，後 Confluent 維護與開發，是一套消息代理(Message broker) 的系統，並具有高吞吐、可擴充、高可用、持久的特性。</p>
-<h2><span id="何謂消息代理">何謂消息代理？</span></h2>
+<h2 id="何謂消息代理？">何謂消息代理？</h2>
 <p>擔任各服務之間的中介層，應用在溝通、信息的傳遞，並代理服務傳送的訊息，流程如下：</p>
-<p><img src="https://i.imgur.com/DgPejAs.png" alt></p>
+<p><img src="https://i.imgur.com/DgPejAs.png" alt=""></p>
 <p>Producer 生產一個訊息，會存在一個訊息佇列裡(在此指 kafka)，Consumer 會再透過訊息佇列去消費訊息。</p>
 <p>常用來解決複雜的服務關係，有效達到解耦，kafka 也有以下好處：</p>
 <ol>
@@ -221,96 +243,21 @@
 <li>耐用性： 所有訊息都是存放於硬碟裡</li>
 <li>性能：由於在磁碟讀寫都是循序的，速度可比 <code>RAM</code> 時間快，並有著高吞吐量可達到巨量緩衝作用</li>
 </ol>
-<h2><span id="利用-docker-建置">利用 Docker 建置</span></h2>
-<h4><span id="docker-compose">Docker-Compose</span></h4>
-<p>GUI 使用者介面：<a href="https://www.kafkatool.com/" target="_blank" rel="noopener">kafka-tool</a></p>
-<pre><code class="language-yaml=">version: '3'
-services:
-  zookeeper:
-    image: wurstmeister/zookeeper
-    container_name: zookeeper
-    ports:
-      - &quot;2181:2181&quot;
-    environment:
-      ZOOKEEPER_CLIENT_PORT: 2181
-      ZOOKEEPER_TICK_TIME: 2000
-
-  broker:
-    image: wurstmeister/kafka
-    container_name: kafka
-    ports:
-      - &quot;9092:9092&quot;
-    depends_on:
-      - zookeeper
-    environment:
-      KAFKA_ADVERTISED_HOST_NAME: localhost
-      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-</code></pre>
-<h3><span id="c">C#</span></h3>
+<h2 id="利用-Docker-建置">利用 Docker 建置</h2>
+<h4 id="Docker-Compose">Docker-Compose</h4>
+<p>GUI 使用者介面：<a href="https://www.kafkatool.com/">kafka-tool</a></p>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">version:</span> <span class="string">&#x27;3&#x27;</span></span><br><span class="line"><span class="attr">services:</span></span><br><span class="line">  <span class="attr">zookeeper:</span></span><br><span class="line">    <span class="attr">image:</span> <span class="string">wurstmeister/zookeeper</span></span><br><span class="line">    <span class="attr">container_name:</span> <span class="string">zookeeper</span></span><br><span class="line">    <span class="attr">ports:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">&quot;2181:2181&quot;</span></span><br><span class="line">    <span class="attr">environment:</span></span><br><span class="line">      <span class="attr">ZOOKEEPER_CLIENT_PORT:</span> <span class="number">2181</span></span><br><span class="line">      <span class="attr">ZOOKEEPER_TICK_TIME:</span> <span class="number">2000</span></span><br><span class="line"></span><br><span class="line">  <span class="attr">broker:</span></span><br><span class="line">    <span class="attr">image:</span> <span class="string">wurstmeister/kafka</span></span><br><span class="line">    <span class="attr">container_name:</span> <span class="string">kafka</span></span><br><span class="line">    <span class="attr">ports:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">&quot;9092:9092&quot;</span></span><br><span class="line">    <span class="attr">depends_on:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">zookeeper</span></span><br><span class="line">    <span class="attr">environment:</span></span><br><span class="line">      <span class="attr">KAFKA_ADVERTISED_HOST_NAME:</span> <span class="string">localhost</span></span><br><span class="line">      <span class="attr">KAFKA_ZOOKEEPER_CONNECT:</span> <span class="string">zookeeper:2181</span></span><br></pre></td></tr></table></figure>
+<h3 id="C">C#</h3>
 <p>下載 Nuget <code>Confluent.Kafka</code></p>
-<h4><span id="producer">Producer</span></h4>
-<pre><code class="language-c#">// kafka 位置
-var config = new ProducerConfig { BootstrapServers = &quot;localhost:9092&quot; };
-
-// Producer
-using (var p = new ProducerBuilder&lt;Null, string&gt;(config).Build())
-{
-    try
-    {
-        await p.ProduceAsync(&quot;max-topic&quot;, new Message&lt;Null, string&gt; { Value = &quot;a&quot; });
-        await p.ProduceAsync(&quot;max-topic&quot;, new Message&lt;Null, string&gt; { Value = &quot;b&quot; });
-        await p.ProduceAsync(&quot;max-topic&quot;, new Message&lt;Null, string&gt; { Value = &quot;c&quot; });
-        await p.ProduceAsync(&quot;max-topic&quot;, new Message&lt;Null, string&gt; { Value = &quot;d&quot; });
-        await p.ProduceAsync(&quot;max-topic&quot;, new Message&lt;Null, string&gt; { Value = &quot;e&quot; });
-    }
-    catch (ProduceException&lt;Null, string&gt; e)
-    {
-        Console.WriteLine($&quot;Delivery failed: {e.Error.Reason}&quot;);
-    }
-}
-</code></pre>
-<h4><span id="consumer">Consumer</span></h4>
-<pre><code class="language-c#=">var conf = new ConsumerConfig
-{
-    GroupId = &quot;test-consumer-group&quot;,
-    BootstrapServers = &quot;localhost:9092&quot;,
-    AutoOffsetReset = AutoOffsetReset.Earliest
-};
-
-using (var c = new ConsumerBuilder&lt;Ignore, string&gt;(conf).Build())
-{
-    c.Subscribe(&quot;max-topic&quot;); // 訂閱 Topic
-
-    CancellationTokenSource cts = new CancellationTokenSource();
-
-    try
-    {
-        while (true)
-        {
-            try
-            {
-                var cr = c.Consume(cts.Token);
-                Console.WriteLine($&quot;Consumed message '{cr.Value}' at: '{cr.TopicPartitionOffset}'.&quot;);
-            }
-            catch (ConsumeException e)
-            {
-                Console.WriteLine($&quot;Error occured: {e.Error.Reason}&quot;);
-            }
-
-            Thread.Sleep(1000); // 一秒消費一次
-        }
-    }
-    catch (OperationCanceledException)
-    {
-        c.Close();
-    }
-}
-</code></pre>
-<h2><span id="參考">參考：</span></h2>
-<p><a href="https://zh.wikipedia.org/zh-tw/Kafka" target="_blank" rel="noopener">Kafka 維基百科</a></p>
-<p><a href="https://morosedog.gitlab.io/kafka-20201117-kafka-1/" target="_blank" rel="noopener">Apache Kafka 概述</a></p>
-<p><a href="https://github.com/confluentinc/confluent-kafka-dotnet" target="_blank" rel="noopener">confluentinc/confluent-kafka-dotnet</a></p>
-<p><a href="https://medium.com/@chihsuan/introduction-to-apache-kafka-1cae693aa85e" target="_blank" rel="noopener">Apache Kafka 介紹</a></p>
+<h4 id="Producer">Producer</h4>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment">// kafka 位置</span></span><br><span class="line"><span class="keyword">var</span> config = <span class="keyword">new</span> ProducerConfig &#123; BootstrapServers = <span class="string">&quot;localhost:9092&quot;</span> &#125;;</span><br><span class="line"></span><br><span class="line"><span class="comment">// Producer</span></span><br><span class="line"><span class="keyword">using</span> (<span class="keyword">var</span> p = <span class="keyword">new</span> ProducerBuilder&lt;Null, <span class="built_in">string</span>&gt;(config).Build())</span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">try</span></span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">await</span> p.ProduceAsync(<span class="string">&quot;max-topic&quot;</span>, <span class="keyword">new</span> Message&lt;Null, <span class="built_in">string</span>&gt; &#123; Value = <span class="string">&quot;a&quot;</span> &#125;);</span><br><span class="line">        <span class="keyword">await</span> p.ProduceAsync(<span class="string">&quot;max-topic&quot;</span>, <span class="keyword">new</span> Message&lt;Null, <span class="built_in">string</span>&gt; &#123; Value = <span class="string">&quot;b&quot;</span> &#125;);</span><br><span class="line">        <span class="keyword">await</span> p.ProduceAsync(<span class="string">&quot;max-topic&quot;</span>, <span class="keyword">new</span> Message&lt;Null, <span class="built_in">string</span>&gt; &#123; Value = <span class="string">&quot;c&quot;</span> &#125;);</span><br><span class="line">        <span class="keyword">await</span> p.ProduceAsync(<span class="string">&quot;max-topic&quot;</span>, <span class="keyword">new</span> Message&lt;Null, <span class="built_in">string</span>&gt; &#123; Value = <span class="string">&quot;d&quot;</span> &#125;);</span><br><span class="line">        <span class="keyword">await</span> p.ProduceAsync(<span class="string">&quot;max-topic&quot;</span>, <span class="keyword">new</span> Message&lt;Null, <span class="built_in">string</span>&gt; &#123; Value = <span class="string">&quot;e&quot;</span> &#125;);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">catch</span> (ProduceException&lt;Null, <span class="built_in">string</span>&gt; e)</span><br><span class="line">    &#123;</span><br><span class="line">        Console.WriteLine(<span class="string">$&quot;Delivery failed: <span class="subst">&#123;e.Error.Reason&#125;</span>&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h4 id="Consumer">Consumer</h4>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> conf = <span class="keyword">new</span> ConsumerConfig</span><br><span class="line">&#123;</span><br><span class="line">    GroupId = <span class="string">&quot;test-consumer-group&quot;</span>,</span><br><span class="line">    BootstrapServers = <span class="string">&quot;localhost:9092&quot;</span>,</span><br><span class="line">    AutoOffsetReset = AutoOffsetReset.Earliest</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">using</span> (<span class="keyword">var</span> c = <span class="keyword">new</span> ConsumerBuilder&lt;Ignore, <span class="built_in">string</span>&gt;(conf).Build())</span><br><span class="line">&#123;</span><br><span class="line">    c.Subscribe(<span class="string">&quot;max-topic&quot;</span>); <span class="comment">// 訂閱 Topic</span></span><br><span class="line"></span><br><span class="line">    CancellationTokenSource cts = <span class="keyword">new</span> CancellationTokenSource();</span><br><span class="line"></span><br><span class="line">    <span class="keyword">try</span></span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">while</span> (<span class="literal">true</span>)</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="keyword">try</span></span><br><span class="line">            &#123;</span><br><span class="line">                <span class="keyword">var</span> cr = c.Consume(cts.Token);</span><br><span class="line">                Console.WriteLine(<span class="string">$&quot;Consumed message &#x27;<span class="subst">&#123;cr.Value&#125;</span>&#x27; at: &#x27;<span class="subst">&#123;cr.TopicPartitionOffset&#125;</span>&#x27;.&quot;</span>);</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">catch</span> (ConsumeException e)</span><br><span class="line">            &#123;</span><br><span class="line">                Console.WriteLine(<span class="string">$&quot;Error occured: <span class="subst">&#123;e.Error.Reason&#125;</span>&quot;</span>);</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">            Thread.Sleep(<span class="number">1000</span>); <span class="comment">// 一秒消費一次</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">catch</span> (OperationCanceledException)</span><br><span class="line">    &#123;</span><br><span class="line">        c.Close();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="參考：">參考：</h2>
+<p><a href="https://zh.wikipedia.org/zh-tw/Kafka">Kafka 維基百科</a></p>
+<p><a href="https://morosedog.gitlab.io/kafka-20201117-kafka-1/">Apache Kafka 概述</a></p>
+<p><a href="https://github.com/confluentinc/confluent-kafka-dotnet">confluentinc/confluent-kafka-dotnet</a></p>
+<p><a href="https://medium.com/@chihsuan/introduction-to-apache-kafka-1cae693aa85e">Apache Kafka 介紹</a></p>
 
                 
 
@@ -350,7 +297,7 @@ using (var c = new ConsumerBuilder&lt;Ignore, string&gt;(conf).Build())
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">簡介</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">何謂消息代理？</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">利用 Docker 建置</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.0.1.</span> <span class="toc-nav-text">Docker-Compose</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.1.</span> <span class="toc-nav-text">C#</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.1.1.</span> <span class="toc-nav-text">Producer</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.1.2.</span> <span class="toc-nav-text">Consumer</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">參考：</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">簡介</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BD%95%E8%AC%82%E6%B6%88%E6%81%AF%E4%BB%A3%E7%90%86%EF%BC%9F"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">何謂消息代理？</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%88%A9%E7%94%A8-Docker-%E5%BB%BA%E7%BD%AE"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">利用 Docker 建置</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#Docker-Compose"><span class="toc-nav-number">3.0.1.</span> <span class="toc-nav-text">Docker-Compose</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#C"><span class="toc-nav-number">3.1.</span> <span class="toc-nav-text">C#</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#Producer"><span class="toc-nav-number">3.1.1.</span> <span class="toc-nav-text">Producer</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#Consumer"><span class="toc-nav-number">3.1.2.</span> <span class="toc-nav-text">Consumer</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83%EF%BC%9A"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">參考：</span></a></li></ol>
         
         </div>
       </aside>
@@ -432,7 +379,7 @@ using (var c = new ConsumerBuilder&lt;Ignore, string&gt;(conf).Build())
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -510,7 +457,7 @@ using (var c = new ConsumerBuilder&lt;Ignore, string&gt;(conf).Build())
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -546,10 +493,14 @@ using (var c = new ConsumerBuilder&lt;Ignore, string&gt;(conf).Build())
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -578,32 +529,9 @@ using (var c = new ConsumerBuilder&lt;Ignore, string&gt;(conf).Build())
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

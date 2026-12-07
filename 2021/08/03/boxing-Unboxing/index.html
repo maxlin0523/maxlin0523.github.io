@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -135,9 +157,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -145,15 +164,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -208,65 +230,30 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h1><span id="前言">前言</span></h1>
+                <h1>前言</h1>
 <p>你是否曾疑惑：</p>
-<pre><code class="language-C#=">var num = 3345678;
-var result = $&quot;我的電話: {num}&quot;;
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> num = <span class="number">3345678</span>;</span><br><span class="line"><span class="keyword">var</span> result = <span class="string">$&quot;我的電話: <span class="subst">&#123;num&#125;</span>&quot;</span>;</span><br></pre></td></tr></table></figure>
 <p>為何這一段程式碼可以把 <code>int</code> 型別直接插進字串呢？</p>
 <p>事實上</p>
 <p>可以把 <code>$&quot;&quot;</code> 看成 <code>String.Format</code> 的語法糖，在這種情況 <code>String.Format</code> 底層其實做了 Boxing 的動作，使 <code>int</code> 最終會轉為 <code>string</code> 後再填入字串裡，這樣做其實無形中產生了一些效能成本。</p>
-<h1><span id="什麼是-boxing-amp-unboxing">什麼是 Boxing &amp; Unboxing</span></h1>
+<h1>什麼是 Boxing &amp; Unboxing</h1>
 <p>談 <strong>Boxing &amp; Unboxing</strong> 前，要先了解 <strong>實值型別</strong> 與 <strong>參考型別</strong> 的存儲方式。<br>
 可以參考我的另一篇 – <a href="/2021/08/03/value-reference/">C# 實值型別 &amp; 參考型別</a></p>
-<h3><span id="boxing-amp-unboxing">Boxing &amp; Unboxing：</span></h3>
+<h3 id="Boxing-Unboxing：">Boxing &amp; Unboxing：</h3>
 <p><code>Boxing</code> 是指 <code>實值型別</code> 轉為 <code>參考型別</code> 中間的轉換過程，反之為 <code>Unboxing</code>，也就是 <code>參考型別</code> 轉為 <code>實值型別</code> 的轉換過程。</p>
 <p>※ 若兩者都為 <code>實值型別</code> 或 <code>參考型別</code>，就不會發生此情況。</p>
 <p>說明如下：</p>
-<pre><code class="language-C#">int i = 123;
-object o = i; // boxing ( 實質 =&gt; 參考 )
-int j = (int)o // unboxing ( 參考 =&gt; 實質 )
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="built_in">int</span> i = <span class="number">123</span>;</span><br><span class="line"><span class="built_in">object</span> o = i; <span class="comment">// boxing ( 實質 =&gt; 參考 )</span></span><br><span class="line"><span class="built_in">int</span> j = (<span class="built_in">int</span>)o <span class="comment">// unboxing ( 參考 =&gt; 實質 )</span></span><br></pre></td></tr></table></figure>
 <p>在轉換過程中，實值型別的值原本存於 <code>Stack</code> 記憶體裡，但經轉換成參考型別 <code>object</code> ，會將值轉存於 <code>heap</code> 記憶體，反之亦然，這樣一來一往無形中就會產生效能損耗。</p>
-<h3><span id="stringformat">String.Format</span></h3>
+<h3 id="String-Format">String.Format</h3>
 <p>再回頭看 <code>String.Format</code> 這個函式，其中一個多載為：<br>
 <code>public static string Format (string format, params object?[] args)</code><br>
 可以看到傳入參數是 <code>object</code> 型別，也就代表不管傳入參數的資料型態為何，最終都將被強轉成 <code>object</code>， 所以，當傳入 <code>實值型別</code> 參數時，就會發生 <code>Boxing</code>。</p>
 <p>測試如下：</p>
-<pre><code class="language-C#">void Main()
-{
-	// arrange
-	var sw = new Stopwatch();
-	var count = 10000000;	
-	
-	// 裝箱測試
-	sw.Start();	
-	for (int i = 0; i &lt; count; i++)
-	{
-		var result = String.Format(&quot;{0}{1}{2}&quot;, i, i, i);		
-	}	
-	sw.Stop();
-	
-	Console.WriteLine($&quot;Boxing Test: {sw.ElapsedMilliseconds} ms&quot;);
-		
-	// 不裝箱測試
-	sw.Restart();
-	for (int i = 0; i &lt; count; i++)
-	{
-		var result = String.Format(&quot;{0}{1}{2}&quot;, i.ToString(), i.ToString(), i.ToString());
-	}
-	sw.Stop();
-	
-	Console.WriteLine($&quot;No Boxing Test: {sw.ElapsedMilliseconds} ms&quot;);
-    
-    // Output
-    // Boxing Test: 4919 ms
-    // No Boxing Test: 4673 ms
-}
-</code></pre>
-<h1><span id="參考">參考</span></h1>
-<p><a href="https://dotblogs.com.tw/joysdw12/2013/08/06/asp-net-boxing-unboxing" target="_blank" rel="noopener">[ASP<span>.</span>NET] Boxing(裝箱) 與 UnBoxing(拆箱) 測試</a><br>
-<a href="https://isdaniel.github.io/stringformat-compare/" target="_blank" rel="noopener">那些年String.Format中的Boxing和UnBoxing</a></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">void</span> <span class="title">Main</span>()</span></span><br><span class="line">&#123;</span><br><span class="line">	<span class="comment">// arrange</span></span><br><span class="line">	<span class="keyword">var</span> sw = <span class="keyword">new</span> Stopwatch();</span><br><span class="line">	<span class="keyword">var</span> count = <span class="number">10000000</span>;	</span><br><span class="line">	</span><br><span class="line">	<span class="comment">// 裝箱測試</span></span><br><span class="line">	sw.Start();	</span><br><span class="line">	<span class="keyword">for</span> (<span class="built_in">int</span> i = <span class="number">0</span>; i &lt; count; i++)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="keyword">var</span> result = String.Format(<span class="string">&quot;&#123;0&#125;&#123;1&#125;&#123;2&#125;&quot;</span>, i, i, i);		</span><br><span class="line">	&#125;	</span><br><span class="line">	sw.Stop();</span><br><span class="line">	</span><br><span class="line">	Console.WriteLine(<span class="string">$&quot;Boxing Test: <span class="subst">&#123;sw.ElapsedMilliseconds&#125;</span> ms&quot;</span>);</span><br><span class="line">		</span><br><span class="line">	<span class="comment">// 不裝箱測試</span></span><br><span class="line">	sw.Restart();</span><br><span class="line">	<span class="keyword">for</span> (<span class="built_in">int</span> i = <span class="number">0</span>; i &lt; count; i++)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="keyword">var</span> result = String.Format(<span class="string">&quot;&#123;0&#125;&#123;1&#125;&#123;2&#125;&quot;</span>, i.ToString(), i.ToString(), i.ToString());</span><br><span class="line">	&#125;</span><br><span class="line">	sw.Stop();</span><br><span class="line">	</span><br><span class="line">	Console.WriteLine(<span class="string">$&quot;No Boxing Test: <span class="subst">&#123;sw.ElapsedMilliseconds&#125;</span> ms&quot;</span>);</span><br><span class="line">    </span><br><span class="line">    <span class="comment">// Output</span></span><br><span class="line">    <span class="comment">// Boxing Test: 4919 ms</span></span><br><span class="line">    <span class="comment">// No Boxing Test: 4673 ms</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h1>參考</h1>
+<p><a href="https://dotblogs.com.tw/joysdw12/2013/08/06/asp-net-boxing-unboxing">[ASP<span>.</span>NET] Boxing(裝箱) 與 UnBoxing(拆箱) 測試</a><br>
+<a href="https://isdaniel.github.io/stringformat-compare/">那些年String.Format中的Boxing和UnBoxing</a></p>
 
                 
 
@@ -306,7 +293,7 @@ int j = (int)o // unboxing ( 參考 =&gt; 實質 )
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">前言</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">什麼是 Boxing &amp; Unboxing</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.0.1.</span> <span class="toc-nav-text">Boxing &amp; Unboxing：</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.0.2.</span> <span class="toc-nav-text">String.Format</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">參考</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">前言</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">什麼是 Boxing &amp; Unboxing</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#Boxing-Unboxing%EF%BC%9A"><span class="toc-nav-number">2.0.1.</span> <span class="toc-nav-text">Boxing &amp; Unboxing：</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#String-Format"><span class="toc-nav-number">2.0.2.</span> <span class="toc-nav-text">String.Format</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">參考</span></a></li></ol>
         
         </div>
       </aside>
@@ -388,7 +375,7 @@ int j = (int)o // unboxing ( 參考 =&gt; 實質 )
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -466,7 +453,7 @@ int j = (int)o // unboxing ( 參考 =&gt; 實質 )
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -502,10 +489,14 @@ int j = (int)o // unboxing ( 參考 =&gt; 實質 )
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -534,32 +525,9 @@ int j = (int)o // unboxing ( 參考 =&gt; 實質 )
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

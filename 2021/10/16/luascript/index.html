@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -135,9 +157,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -145,15 +164,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -209,7 +231,7 @@
                 ">
                 <!-- class: post-container拔除 -->
                 <p>最近接觸了 Redis 腳本有使用到 Lua，簡單紀錄下基礎語法。</p>
-<h4><span id="常用資料型態">常用資料型態</span></h4>
+<h4 id="常用資料型態">常用資料型態</h4>
 <table>
 <thead>
 <tr>
@@ -244,7 +266,7 @@
 </tr>
 </tbody>
 </table>
-<h4><span id="運算符號">運算符號</span></h4>
+<h4 id="運算符號">運算符號</h4>
 <table>
 <thead>
 <tr>
@@ -279,7 +301,7 @@
 </tr>
 </tbody>
 </table>
-<h4><span id="操作符號">操作符號</span></h4>
+<h4 id="操作符號">操作符號</h4>
 <table>
 <thead>
 <tr>
@@ -314,209 +336,70 @@
 </tr>
 </tbody>
 </table>
-<h4><span id="變數">變數</span></h4>
+<h4 id="變數">變數</h4>
 <p>可一次宣告多個變數，沒指派值的會是 <code>nil</code></p>
-<pre><code class="language-lua">local a = 1
-local b, c, d = 2, 3
-
-print(a)
-print(b)
-print(c)
-print(d)
--- Output:
--- 1
--- 2
--- 3
--- nil
-</code></pre>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="keyword">local</span> a = <span class="number">1</span></span><br><span class="line"><span class="keyword">local</span> b, c, d = <span class="number">2</span>, <span class="number">3</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(a)</span><br><span class="line"><span class="built_in">print</span>(b)</span><br><span class="line"><span class="built_in">print</span>(c)</span><br><span class="line"><span class="built_in">print</span>(d)</span><br><span class="line"><span class="comment">-- Output:</span></span><br><span class="line"><span class="comment">-- 1</span></span><br><span class="line"><span class="comment">-- 2</span></span><br><span class="line"><span class="comment">-- 3</span></span><br><span class="line"><span class="comment">-- nil</span></span><br></pre></td></tr></table></figure>
 <hr>
-<h4><span id="if-else"><strong>if else</strong></span></h4>
-<pre><code class="language-lua">if(boolean) then
-   -- do...
-else if(boolean) then
-   -- do...
-else 
-   -- do...
-end
-</code></pre>
+<h4 id="if-else"><strong>if else</strong></h4>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="keyword">if</span>(boolean) <span class="keyword">then</span></span><br><span class="line">   <span class="comment">-- do...</span></span><br><span class="line"><span class="keyword">else</span> <span class="keyword">if</span>(boolean) <span class="keyword">then</span></span><br><span class="line">   <span class="comment">-- do...</span></span><br><span class="line"><span class="keyword">else</span> </span><br><span class="line">   <span class="comment">-- do...</span></span><br><span class="line"><span class="keyword">end</span></span><br></pre></td></tr></table></figure>
 <hr>
-<h4><span id="loop-系列"><strong>Loop 系列</strong></span></h4>
+<h4 id="Loop-系列"><strong>Loop 系列</strong></h4>
 <ul>
 <li><strong>for loop</strong><br>
 i 從 <code>0</code> 開始迴圈每次遞增 <code>1</code> 直到 <code>i &lt;= 3</code></li>
 </ul>
-<pre><code class="language-lua">for i = 0, 3, 1 do
-  print(i)
-end
--- Output:
--- 0
--- 1
--- 2
--- 3
-</code></pre>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="keyword">for</span> i = <span class="number">0</span>, <span class="number">3</span>, <span class="number">1</span> <span class="keyword">do</span></span><br><span class="line">  <span class="built_in">print</span>(i)</span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"><span class="comment">-- Output:</span></span><br><span class="line"><span class="comment">-- 0</span></span><br><span class="line"><span class="comment">-- 1</span></span><br><span class="line"><span class="comment">-- 2</span></span><br><span class="line"><span class="comment">-- 3</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li><strong>repeat until</strong><br>
 從 <code>repeat</code> 內開始跑迴圈直到 <code>until</code> 條件式成立就跳出</li>
 </ul>
-<pre><code class="language-lua">local i = 1
-local count = 3
-repeat
-  print(i)
-  i = i + 1
-until i == count
--- Output:
--- 1
--- 2
-</code></pre>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="keyword">local</span> i = <span class="number">1</span></span><br><span class="line"><span class="keyword">local</span> count = <span class="number">3</span></span><br><span class="line"><span class="keyword">repeat</span></span><br><span class="line">  <span class="built_in">print</span>(i)</span><br><span class="line">  i = i + <span class="number">1</span></span><br><span class="line"><span class="keyword">until</span> i == count</span><br><span class="line"><span class="comment">-- Output:</span></span><br><span class="line"><span class="comment">-- 1</span></span><br><span class="line"><span class="comment">-- 2</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li><strong>while do</strong><br>
 從 <code>while</code> 內開始跑迴圈直到條件式不成立就跳出</li>
 </ul>
-<pre><code class="language-lua">local i = 1
-local count = 3
-while i &lt;= count do
-  print(i)
-  i = i + 1
-end
--- Output:
--- 1
--- 2
--- 3
-</code></pre>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="keyword">local</span> i = <span class="number">1</span></span><br><span class="line"><span class="keyword">local</span> count = <span class="number">3</span></span><br><span class="line"><span class="keyword">while</span> i &lt;= count <span class="keyword">do</span></span><br><span class="line">  <span class="built_in">print</span>(i)</span><br><span class="line">  i = i + <span class="number">1</span></span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"><span class="comment">-- Output:</span></span><br><span class="line"><span class="comment">-- 1</span></span><br><span class="line"><span class="comment">-- 2</span></span><br><span class="line"><span class="comment">-- 3</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li><strong>ipairs</strong><br>
 <code>ipairs</code> 會按照陣列索引順序開始跑，直到 <code>value</code> 出現 <code>nil</code> 的情況</li>
 </ul>
-<pre><code class="language-lua">local a = { [1] =  &quot;one&quot;, [2] = &quot;two&quot;, [4] = &quot;four&quot; }
-for index, value in ipairs(a) do
-    print(index .. &quot;:&quot; .. value)
-end
--- Output:
--- 1:one
--- 2:two
-</code></pre>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="keyword">local</span> a = &#123; [<span class="number">1</span>] =  <span class="string">&quot;one&quot;</span>, [<span class="number">2</span>] = <span class="string">&quot;two&quot;</span>, [<span class="number">4</span>] = <span class="string">&quot;four&quot;</span> &#125;</span><br><span class="line"><span class="keyword">for</span> index, value <span class="keyword">in</span> <span class="built_in">ipairs</span>(a) <span class="keyword">do</span></span><br><span class="line">    <span class="built_in">print</span>(index .. <span class="string">&quot;:&quot;</span> .. value)</span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"><span class="comment">-- Output:</span></span><br><span class="line"><span class="comment">-- 1:one</span></span><br><span class="line"><span class="comment">-- 2:two</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li><strong>pairs</strong><br>
 <code>pairs</code> 會按順序跑完全部陣列</li>
 </ul>
-<pre><code class="language-lua">local a = {
-  [1] =  &quot;one&quot;,
-  [2] = &quot;two&quot;,
-  [4] = &quot;four&quot; ,
-  dog = &quot;狗&quot;,
-  [&quot;貓&quot;] = &quot;cat&quot;
-  }
-for index, value in pairs(a) do
-    print(index .. &quot;:&quot; .. value)
-end
--- Output:
--- 1:one
--- 2:two
--- 4:four
--- dog:狗
--- 貓:cat
-</code></pre>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="keyword">local</span> a = &#123;</span><br><span class="line">  [<span class="number">1</span>] =  <span class="string">&quot;one&quot;</span>,</span><br><span class="line">  [<span class="number">2</span>] = <span class="string">&quot;two&quot;</span>,</span><br><span class="line">  [<span class="number">4</span>] = <span class="string">&quot;four&quot;</span> ,</span><br><span class="line">  dog = <span class="string">&quot;狗&quot;</span>,</span><br><span class="line">  [<span class="string">&quot;貓&quot;</span>] = <span class="string">&quot;cat&quot;</span></span><br><span class="line">  &#125;</span><br><span class="line"><span class="keyword">for</span> index, value <span class="keyword">in</span> <span class="built_in">pairs</span>(a) <span class="keyword">do</span></span><br><span class="line">    <span class="built_in">print</span>(index .. <span class="string">&quot;:&quot;</span> .. value)</span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"><span class="comment">-- Output:</span></span><br><span class="line"><span class="comment">-- 1:one</span></span><br><span class="line"><span class="comment">-- 2:two</span></span><br><span class="line"><span class="comment">-- 4:four</span></span><br><span class="line"><span class="comment">-- dog:狗</span></span><br><span class="line"><span class="comment">-- 貓:cat</span></span><br></pre></td></tr></table></figure>
 <hr>
-<h4><span id="function-系列">Function 系列</span></h4>
+<h4 id="Function-系列">Function 系列</h4>
 <ul>
 <li><strong>具有回傳值</strong><br>
 使用 <code>return</code> 回傳</li>
 </ul>
-<pre><code class="language-lua">function greet(name)
-   local result = &quot;&quot;
-   if (name == 'Max') 
-   then
-      result = 'Hello ' .. name
-   else
-      result = 'Who are you'
-   end
-
-   return result;
-end
-
-print(greet('Max'))
--- Output:
--- Hello Max
-</code></pre>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">greet</span><span class="params">(name)</span></span></span><br><span class="line">   <span class="keyword">local</span> result = <span class="string">&quot;&quot;</span></span><br><span class="line">   <span class="keyword">if</span> (name == <span class="string">&#x27;Max&#x27;</span>) </span><br><span class="line">   <span class="keyword">then</span></span><br><span class="line">      result = <span class="string">&#x27;Hello &#x27;</span> .. name</span><br><span class="line">   <span class="keyword">else</span></span><br><span class="line">      result = <span class="string">&#x27;Who are you&#x27;</span></span><br><span class="line">   <span class="keyword">end</span></span><br><span class="line"></span><br><span class="line">   <span class="keyword">return</span> result;</span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(greet(<span class="string">&#x27;Max&#x27;</span>))</span><br><span class="line"><span class="comment">-- Output:</span></span><br><span class="line"><span class="comment">-- Hello Max</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li><strong>具有多回傳值</strong><br>
 使用 <code>return</code> 回傳，且用<code>逗號</code>分隔回傳值</li>
 </ul>
-<pre><code class="language-lua">function calculate(a, b)
-  return a + b, a - b
-end
-
-local a, b = calculate(5, 23)
-print('a + b = ' .. a)
-print('a - b = ' .. b)
--- Output:
--- a + b = 28
--- a - b = -18
-</code></pre>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">calculate</span><span class="params">(a, b)</span></span></span><br><span class="line">  <span class="keyword">return</span> a + b, a - b</span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">local</span> a, b = calculate(<span class="number">5</span>, <span class="number">23</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&#x27;a + b = &#x27;</span> .. a)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&#x27;a - b = &#x27;</span> .. b)</span><br><span class="line"><span class="comment">-- Output:</span></span><br><span class="line"><span class="comment">-- a + b = 28</span></span><br><span class="line"><span class="comment">-- a - b = -18</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li><strong>不具回傳值</strong><br>
 相當於 <code>void</code></li>
 </ul>
-<pre><code class="language-lua">function greet(name)
-   if (name == 'Max') 
-   then
-      print('Hello ' .. name)
-   else
-      print('Who are you')
-   end
-end
-
-greet('someone')
--- Output:
--- Who are you
-</code></pre>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">greet</span><span class="params">(name)</span></span></span><br><span class="line">   <span class="keyword">if</span> (name == <span class="string">&#x27;Max&#x27;</span>) </span><br><span class="line">   <span class="keyword">then</span></span><br><span class="line">      <span class="built_in">print</span>(<span class="string">&#x27;Hello &#x27;</span> .. name)</span><br><span class="line">   <span class="keyword">else</span></span><br><span class="line">      <span class="built_in">print</span>(<span class="string">&#x27;Who are you&#x27;</span>)</span><br><span class="line">   <span class="keyword">end</span></span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"></span><br><span class="line">greet(<span class="string">&#x27;someone&#x27;</span>)</span><br><span class="line"><span class="comment">-- Output:</span></span><br><span class="line"><span class="comment">-- Who are you</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li><strong>傳入任意參數</strong><br>
 傳入參數以<code>逗號</code>分隔</li>
 </ul>
-<pre><code class="language-lua">function add(...)
-  local total = 0
-  for index, value in ipairs{...} do
-    total = total + value
-  end
-  
-  return total
-end
-
-print(add(1,2,3))
--- Output:
--- 6
-</code></pre>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">add</span><span class="params">(...)</span></span></span><br><span class="line">  <span class="keyword">local</span> total = <span class="number">0</span></span><br><span class="line">  <span class="keyword">for</span> index, value <span class="keyword">in</span> <span class="built_in">ipairs</span>&#123;...&#125; <span class="keyword">do</span></span><br><span class="line">    total = total + value</span><br><span class="line">  <span class="keyword">end</span></span><br><span class="line">  </span><br><span class="line">  <span class="keyword">return</span> total</span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(add(<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>))</span><br><span class="line"><span class="comment">-- Output:</span></span><br><span class="line"><span class="comment">-- 6</span></span><br></pre></td></tr></table></figure>
 <hr>
-<h4><span id="小試身手">小試身手</span></h4>
-<p>題目：<a href="https://leetcode.com/problems/two-sum/" target="_blank" rel="noopener">LeetCode 1. Two Sum</a></p>
-<pre><code class="language-lua=">function TwoSum(nums, target)
-  local table = { }
-  for index, value in ipairs(nums) do
-    if(table[target - value])
-    then
-      return table[target - value], index
-    end
-    table[value] = index
-  end
-end
-
-local nums = {3,2,4} -- Sample
-local target = 7 -- Sample
-local one,two = TwoSum(nums, target)
-
-print('[' .. one .. ',' .. two .. ']')
-
--- Input: nums = [3,2,4], target = 7
-
--- Output: [1,3]    
--- ※ Lua 的陣列索引從 1 起跳，所以原本答案是 [0,2] 會變為 [1,3]
-</code></pre>
-<h1><span id="參考">參考</span></h1>
-<p><a href="https://www.runoob.com/lua/lua-tutorial.html" target="_blank" rel="noopener">Lua 教程</a><br>
-<a href="https://opensourcedoc.com/lua-programming/function/" target="_blank" rel="noopener">撰寫和使用函式 (Function)</a><br>
-<a href="https://emilykevin.pixnet.net/blog/post/249421762-lua-%7C-pairs%E8%88%87ipairs%E7%9A%84%E5%B7%AE%E7%95%B0" target="_blank" rel="noopener">Lua | pairs與ipairs的差異</a><br>
-<a href="https://larrynung.github.io/tags/Lua/" target="_blank" rel="noopener">Tag: Lua | Level Up</a></p>
+<h4 id="小試身手">小試身手</h4>
+<p>題目：<a href="https://leetcode.com/problems/two-sum/">LeetCode 1. Two Sum</a></p>
+<figure class="highlight lua"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">TwoSum</span><span class="params">(nums, target)</span></span></span><br><span class="line">  <span class="keyword">local</span> <span class="built_in">table</span> = &#123; &#125;</span><br><span class="line">  <span class="keyword">for</span> index, value <span class="keyword">in</span> <span class="built_in">ipairs</span>(nums) <span class="keyword">do</span></span><br><span class="line">    <span class="keyword">if</span>(<span class="built_in">table</span>[target - value])</span><br><span class="line">    <span class="keyword">then</span></span><br><span class="line">      <span class="keyword">return</span> <span class="built_in">table</span>[target - value], index</span><br><span class="line">    <span class="keyword">end</span></span><br><span class="line">    <span class="built_in">table</span>[value] = index</span><br><span class="line">  <span class="keyword">end</span></span><br><span class="line"><span class="keyword">end</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">local</span> nums = &#123;<span class="number">3</span>,<span class="number">2</span>,<span class="number">4</span>&#125; <span class="comment">-- Sample</span></span><br><span class="line"><span class="keyword">local</span> target = <span class="number">7</span> <span class="comment">-- Sample</span></span><br><span class="line"><span class="keyword">local</span> one,two = TwoSum(nums, target)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&#x27;[&#x27;</span> .. one .. <span class="string">&#x27;,&#x27;</span> .. two .. <span class="string">&#x27;]&#x27;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment">-- Input: nums = [3,2,4], target = 7</span></span><br><span class="line"></span><br><span class="line"><span class="comment">-- Output: [1,3]    </span></span><br><span class="line"><span class="comment">-- ※ Lua 的陣列索引從 1 起跳，所以原本答案是 [0,2] 會變為 [1,3]</span></span><br></pre></td></tr></table></figure>
+<h1>參考</h1>
+<p><a href="https://www.runoob.com/lua/lua-tutorial.html">Lua 教程</a><br>
+<a href="https://opensourcedoc.com/lua-programming/function/">撰寫和使用函式 (Function)</a><br>
+<a href="https://emilykevin.pixnet.net/blog/post/249421762-lua-%7C-pairs%E8%88%87ipairs%E7%9A%84%E5%B7%AE%E7%95%B0">Lua | pairs與ipairs的差異</a><br>
+<a href="https://larrynung.github.io/tags/Lua/">Tag: Lua | Level Up</a></p>
 
                 
 
@@ -556,7 +439,7 @@ print('[' .. one .. ',' .. two .. ']')
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">常用資料型態</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">運算符號</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">操作符號</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">變數</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">if else</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">Loop 系列</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">7.</span> <span class="toc-nav-text">Function 系列</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">8.</span> <span class="toc-nav-text">小試身手</span></a></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#null"><span class="toc-nav-number"></span> <span class="toc-nav-text">參考</span></a>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E5%B8%B8%E7%94%A8%E8%B3%87%E6%96%99%E5%9E%8B%E6%85%8B"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">常用資料型態</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E9%81%8B%E7%AE%97%E7%AC%A6%E8%99%9F"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">運算符號</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E6%93%8D%E4%BD%9C%E7%AC%A6%E8%99%9F"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">操作符號</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E8%AE%8A%E6%95%B8"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">變數</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#if-else"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">if else</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#Loop-%E7%B3%BB%E5%88%97"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">Loop 系列</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#Function-%E7%B3%BB%E5%88%97"><span class="toc-nav-number">7.</span> <span class="toc-nav-text">Function 系列</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E5%B0%8F%E8%A9%A6%E8%BA%AB%E6%89%8B"><span class="toc-nav-number">8.</span> <span class="toc-nav-text">小試身手</span></a></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number"></span> <span class="toc-nav-text">參考</span></a>
         
         </div>
       </aside>
@@ -638,7 +521,7 @@ print('[' .. one .. ',' .. two .. ']')
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -716,7 +599,7 @@ print('[' .. one .. ',' .. two .. ']')
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -752,10 +635,14 @@ print('[' .. one .. ',' .. two .. ']')
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -784,32 +671,9 @@ print('[' .. one .. ',' .. two .. ']')
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

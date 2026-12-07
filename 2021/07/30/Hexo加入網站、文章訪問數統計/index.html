@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -135,9 +157,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -145,15 +164,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -209,37 +231,33 @@
                 ">
                 <!-- class: post-container拔除 -->
                 <p>本篇採用 <code>不蒜子計數器</code> 。</p>
-<h3><span id="第一步引用腳本">第一步：引用腳本</span></h3>
+<h3 id="第一步：引用腳本">第一步：引用腳本</h3>
 <p>將網站標籤 <code>&lt;Head&gt;</code> 引入：</p>
-<pre><code class="language-javascript=">&lt;script async src=&quot;//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js&quot;&gt;&lt;/script&gt;
-</code></pre>
-<h3><span id="第二步網站觀看數">第二步：網站觀看數</span></h3>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line">&lt;script <span class="keyword">async</span> src=<span class="string">&quot;//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js&quot;</span>&gt;&lt;/script&gt;</span><br></pre></td></tr></table></figure>
+<h3 id="第二步：網站觀看數">第二步：網站觀看數</h3>
 <p>將想要顯示網站計數的片段（footer.ejs）貼上：</p>
-<pre><code class="language-javascript=">總訪問量: &lt;span id=&quot;busuanzi_value_site_pv&quot;&gt;&lt;/span&gt;次
-</code></pre>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line">總訪問量: <span class="language-xml"><span class="tag">&lt;<span class="name">span</span> <span class="attr">id</span>=<span class="string">&quot;busuanzi_value_site_pv&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">span</span>&gt;</span></span>次</span><br></pre></td></tr></table></figure>
 <p>或</p>
-<pre><code class="language-javascript">總訪客數: &lt;span id=&quot;busuanzi_value_site_uv&quot;&gt;&lt;/span&gt;次
-</code></pre>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line">總訪客數: <span class="language-xml"><span class="tag">&lt;<span class="name">span</span> <span class="attr">id</span>=<span class="string">&quot;busuanzi_value_site_uv&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">span</span>&gt;</span></span>次</span><br></pre></td></tr></table></figure>
 <p>算法<br>
 pv： 單用戶點擊 n 篇文章，觀看數增加 n 次<br>
 uv： 單用戶點擊 n 篇文章，觀看數增加 1 次</p>
-<h3><span id="第三步文章觀看數">第三步：文章觀看數</span></h3>
+<h3 id="第三步：文章觀看數">第三步：文章觀看數</h3>
 <p>將想要顯示文章計數的片段（header.ejs）貼上：</p>
-<pre><code class="language-javascript=">文章觀看數: &lt;span id=&quot;busuanzi_value_page_pv&quot;&gt;&lt;/span&gt;
-</code></pre>
+<figure class="highlight javascript"><table><tr><td class="code"><pre><span class="line">文章觀看數: <span class="language-xml"><span class="tag">&lt;<span class="name">span</span> <span class="attr">id</span>=<span class="string">&quot;busuanzi_value_page_pv&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">span</span>&gt;</span></span></span><br></pre></td></tr></table></figure>
 <p>done.</p>
 <p>當然，後續也可添加一些 CSS 裝飾</p>
-<h3><span id="範本">範本</span></h3>
+<h3 id="範本">範本</h3>
 <p>我的網頁</p>
-<h6><span id="tags-文章觀看數">tags: 文章觀看數</span></h6>
-<p><img src="https://i.imgur.com/17kN728.jpg" alt></p>
-<h6><span id="tags-網站觀看數pv">tags: 網站觀看數（pv）</span></h6>
-<p><img src="https://i.imgur.com/dkOnxR8.jpg" alt></p>
-<h3><span id="原理">原理</span></h3>
+<h6 id="tags-文章觀看數">tags: 文章觀看數</h6>
+<p><img src="https://i.imgur.com/17kN728.jpg" alt=""></p>
+<h6 id="tags-網站觀看數（pv）">tags: 網站觀看數（pv）</h6>
+<p><img src="https://i.imgur.com/dkOnxR8.jpg" alt=""></p>
+<h3 id="原理">原理</h3>
 <p>將域名生成唯一碼後傳入第三方服務計數，每次點擊就計數一次，只要域名不變，訪問數就會一直累計。</p>
 <p>※ 要注意的是在本地端開啟時，網站訪問量數字會很大，因為大家本地端都是由 <code>http://localhost:4000/</code> 開啟，所以生成的唯一碼都相同，此情況在部屬後會恢復正常。</p>
-<h3><span id="參考">參考</span></h3>
-<p><a href="https://blog.csdn.net/weixin_46247581/article/details/105848853" target="_blank" rel="noopener">不蒜子计数器的使用</a></p>
+<h3 id="參考">參考</h3>
+<p><a href="https://blog.csdn.net/weixin_46247581/article/details/105848853">不蒜子计数器的使用</a></p>
 
                 
 
@@ -279,7 +297,7 @@ uv： 單用戶點擊 n 篇文章，觀看數增加 1 次</p>
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">第一步：引用腳本</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">第二步：網站觀看數</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">第三步：文章觀看數</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">範本</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.1.</span> <span class="toc-nav-text">tags: 文章觀看數</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.0.0.2.</span> <span class="toc-nav-text">tags: 網站觀看數（pv）</span></a></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">原理</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">參考</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E5%BC%95%E7%94%A8%E8%85%B3%E6%9C%AC"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">第一步：引用腳本</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E7%B6%B2%E7%AB%99%E8%A7%80%E7%9C%8B%E6%95%B8"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">第二步：網站觀看數</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E6%96%87%E7%AB%A0%E8%A7%80%E7%9C%8B%E6%95%B8"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">第三步：文章觀看數</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%AF%84%E6%9C%AC"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">範本</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#tags-%E6%96%87%E7%AB%A0%E8%A7%80%E7%9C%8B%E6%95%B8"><span class="toc-nav-number">4.0.0.1.</span> <span class="toc-nav-text">tags: 文章觀看數</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#tags-%E7%B6%B2%E7%AB%99%E8%A7%80%E7%9C%8B%E6%95%B8%EF%BC%88pv%EF%BC%89"><span class="toc-nav-number">4.0.0.2.</span> <span class="toc-nav-text">tags: 網站觀看數（pv）</span></a></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%8E%9F%E7%90%86"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">原理</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">參考</span></a></li></ol>
         
         </div>
       </aside>
@@ -361,7 +379,7 @@ uv： 單用戶點擊 n 篇文章，觀看數增加 1 次</p>
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -439,7 +457,7 @@ uv： 單用戶點擊 n 篇文章，觀看數增加 1 次</p>
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -475,10 +493,14 @@ uv： 單用戶點擊 n 篇文章，觀看數增加 1 次</p>
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -507,32 +529,9 @@ uv： 單用戶點擊 n 篇文章，觀看數增加 1 次</p>
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

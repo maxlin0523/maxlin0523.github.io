@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -137,9 +159,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -147,15 +166,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -210,9 +232,9 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h2><span id="前言">前言</span></h2>
+                <h2 id="前言">前言</h2>
 <p>先前 <a href="https://maxlin0523.github.io/2021/10/09/redis-in-docker/">Docker 佈署 Redis</a> 記錄如何佈署 Redis，這篇來記錄如何在 C# 串接 Redis 資料庫和一些基本的資料結構使用</p>
-<h2><span id="介紹">介紹</span></h2>
+<h2 id="介紹">介紹</h2>
 <p>Redis 是一個 open source 且 in-memory 的 NoSQL 資料庫( key-value 類型 )</p>
 <ul>
 <li><strong>特點</strong>
@@ -232,156 +254,38 @@
 </ul>
 </li>
 </ul>
-<h2><span id="下載套件與串接">下載套件與串接</span></h2>
+<h2 id="下載套件與串接">下載套件與串接</h2>
 <ul>
 <li>
 <p>下載 <code>StackExchange.Redis</code> 套件<br>
-<img src="https://i.imgur.com/86mSmgi.png" alt></p>
+<img src="https://i.imgur.com/86mSmgi.png" alt=""></p>
 </li>
 <li>
 <p>串接<br>
 ※ Redis 使用多路複用(Multiplex)，也就是單一個執行緒可以同時處理多個連線，所以沒有 connection pool 的情況，不需使用 using 來建立 &amp; 釋放</p>
 </li>
 </ul>
-<pre><code class="language-C#=">// 連線字串
-string address = &quot;127.0.0.1:6379&quot;;
-// 建立連線，不需 using
-ConnectionMultiplexer redis = ConnectionMultiplexer.Connect(address);
-// 取得實體
-IDatabase db =  redis.GetDatabase();
-</code></pre>
-<h2><span id="string">String</span></h2>
-<pre><code class="language-c#=">// 設定資料
-var stringKey = &quot;Hello&quot;;
-await db.StringSetAsync(stringKey, &quot;0523&quot;);
-
-// 取得資料
-string value = await db.StringGetAsync(stringKey);
-
-// 刪除資料
-await db.KeyDeleteAsync(stringKey);
-</code></pre>
-<h2><span id="list">List</span></h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 連線字串</span></span><br><span class="line"><span class="built_in">string</span> address = <span class="string">&quot;127.0.0.1:6379&quot;</span>;</span><br><span class="line"><span class="comment">// 建立連線，不需 using</span></span><br><span class="line">ConnectionMultiplexer redis = ConnectionMultiplexer.Connect(address);</span><br><span class="line"><span class="comment">// 取得實體</span></span><br><span class="line">IDatabase db =  redis.GetDatabase();</span><br></pre></td></tr></table></figure>
+<h2 id="String">String</h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 設定資料</span></span><br><span class="line"><span class="keyword">var</span> stringKey = <span class="string">&quot;Hello&quot;</span>;</span><br><span class="line"><span class="keyword">await</span> db.StringSetAsync(stringKey, <span class="string">&quot;0523&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取得資料</span></span><br><span class="line"><span class="built_in">string</span> <span class="keyword">value</span> = <span class="keyword">await</span> db.StringGetAsync(stringKey);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 刪除資料</span></span><br><span class="line"><span class="keyword">await</span> db.KeyDeleteAsync(stringKey);</span><br></pre></td></tr></table></figure>
+<h2 id="List">List</h2>
 <p>value 為一個 List 結構，且 Redis 的集合 Index 都是從 1 開始</p>
-<pre><code class="language-c#=">var listkey = &quot;List&quot;;
-// 從頭部加入元素
-await db.ListRightPushAsync(listkey, &quot;AAA&quot;);
-
-// 從尾部加入元素
-await db.ListLeftPushAsync(listkey, &quot;BBB&quot;);
-
-// 取出指定 Index 元素
-var indexValue = await db.ListGetByIndexAsync(listkey, 1);
-
-// 取出陣列
-var array = (await db.ListRangeAsync(listkey)).ToStringArray();
-
-// 取出子陣列，取 index 1 之後的 2 個
-var subArray = (await db.ListRangeAsync(listkey, 1, 2)).ToStringArray();
-
-// 插入多筆資料
-var insertCount = await db.ListRightPushAsync(listkey, new RedisValue[] { &quot;B&quot;, &quot;B&quot;, &quot;B&quot;, &quot;D&quot; });
-
-// 刪除特定資料，將 A 的資料全部刪除
-await db.ListRemoveAsync(listkey, &quot;A&quot;, 0);
-
-// 刪除特定資料，從頭開始刪除 1 筆 B 的資料
-await db.ListRemoveAsync(listkey, &quot;B&quot;, 1);
-
-// 刪除特定資料，從尾開始刪除 2 筆 B 的資料
-await db.ListRemoveAsync(listkey, &quot;B&quot;, -2);
-
-// 保留一段範圍的資料，取 index 1 之後的 2 個
-await db.ListTrimAsync(listkey, 1, 2);
-</code></pre>
-<h2><span id="set">Set</span></h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> listkey = <span class="string">&quot;List&quot;</span>;</span><br><span class="line"><span class="comment">// 從頭部加入元素</span></span><br><span class="line"><span class="keyword">await</span> db.ListRightPushAsync(listkey, <span class="string">&quot;AAA&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 從尾部加入元素</span></span><br><span class="line"><span class="keyword">await</span> db.ListLeftPushAsync(listkey, <span class="string">&quot;BBB&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取出指定 Index 元素</span></span><br><span class="line"><span class="keyword">var</span> indexValue = <span class="keyword">await</span> db.ListGetByIndexAsync(listkey, <span class="number">1</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取出陣列</span></span><br><span class="line"><span class="keyword">var</span> array = (<span class="keyword">await</span> db.ListRangeAsync(listkey)).ToStringArray();</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取出子陣列，取 index 1 之後的 2 個</span></span><br><span class="line"><span class="keyword">var</span> subArray = (<span class="keyword">await</span> db.ListRangeAsync(listkey, <span class="number">1</span>, <span class="number">2</span>)).ToStringArray();</span><br><span class="line"></span><br><span class="line"><span class="comment">// 插入多筆資料</span></span><br><span class="line"><span class="keyword">var</span> insertCount = <span class="keyword">await</span> db.ListRightPushAsync(listkey, <span class="keyword">new</span> RedisValue[] &#123; <span class="string">&quot;B&quot;</span>, <span class="string">&quot;B&quot;</span>, <span class="string">&quot;B&quot;</span>, <span class="string">&quot;D&quot;</span> &#125;);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 刪除特定資料，將 A 的資料全部刪除</span></span><br><span class="line"><span class="keyword">await</span> db.ListRemoveAsync(listkey, <span class="string">&quot;A&quot;</span>, <span class="number">0</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 刪除特定資料，從頭開始刪除 1 筆 B 的資料</span></span><br><span class="line"><span class="keyword">await</span> db.ListRemoveAsync(listkey, <span class="string">&quot;B&quot;</span>, <span class="number">1</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 刪除特定資料，從尾開始刪除 2 筆 B 的資料</span></span><br><span class="line"><span class="keyword">await</span> db.ListRemoveAsync(listkey, <span class="string">&quot;B&quot;</span>, <span class="number">-2</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 保留一段範圍的資料，取 index 1 之後的 2 個</span></span><br><span class="line"><span class="keyword">await</span> db.ListTrimAsync(listkey, <span class="number">1</span>, <span class="number">2</span>);</span><br></pre></td></tr></table></figure>
+<h2 id="Set">Set</h2>
 <p>value 為一個 Set，且為一個 <code>不重複</code> 的集合</p>
-<pre><code class="language-C#=">var setKey = &quot;set&quot;;
-
-// 建立一筆資料
-await db.SetAddAsync(setKey, &quot;1&quot;);
-
-// 建立多筆資料
-await db.SetAddAsync(setKey, new RedisValue[] { 1, 1, 2, 3 });
-
-// 刪除指定元素 1 的資料
-await db.SetRemoveAsync(setKey, 1);
-
-// 取得 Set 長度
-var setLength = await db.SetLengthAsync(setKey);
-
-// 取得 Set 所有元素
-var setItems = await db.SetMembersAsync(setKey);
-
-// 判斷指定元素 1 是否存在
-var itemExists = await db.SetContainsAsync(setKey, 1);
-</code></pre>
-<h2><span id="zsetsorted-set">ZSet(Sorted Set)</span></h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> setKey = <span class="string">&quot;set&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 建立一筆資料</span></span><br><span class="line"><span class="keyword">await</span> db.SetAddAsync(setKey, <span class="string">&quot;1&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 建立多筆資料</span></span><br><span class="line"><span class="keyword">await</span> db.SetAddAsync(setKey, <span class="keyword">new</span> RedisValue[] &#123; <span class="number">1</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span> &#125;);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 刪除指定元素 1 的資料</span></span><br><span class="line"><span class="keyword">await</span> db.SetRemoveAsync(setKey, <span class="number">1</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取得 Set 長度</span></span><br><span class="line"><span class="keyword">var</span> setLength = <span class="keyword">await</span> db.SetLengthAsync(setKey);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取得 Set 所有元素</span></span><br><span class="line"><span class="keyword">var</span> setItems = <span class="keyword">await</span> db.SetMembersAsync(setKey);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 判斷指定元素 1 是否存在</span></span><br><span class="line"><span class="keyword">var</span> itemExists = <span class="keyword">await</span> db.SetContainsAsync(setKey, <span class="number">1</span>);</span><br></pre></td></tr></table></figure>
+<h2 id="ZSet-Sorted-Set">ZSet(Sorted Set)</h2>
 <p>value 為一個 SortedSet，為一個 <code>排序且不重複</code> 的集合，寫入時會依照 Score 進行排序</p>
-<pre><code class="language-C#=">var sortedSetKey = &quot;sortedSet&quot;;
-// 新增一筆資料
-await db.SortedSetAddAsync(sortedSetKey, &quot;Amy&quot;, 5);
-
-// 新增多筆資料
-await db.SortedSetAddAsync(sortedSetKey, new SortedSetEntry[]
-{ 
-    new SortedSetEntry(&quot;Andy&quot;, 8),
-    new SortedSetEntry(&quot;Danny&quot;, 4)
-});
-
-// 取得 SortedSet 長度
-var sortedSetLength = await db.SortedSetLengthAsync(sortedSetKey);
-
-// 取得 SortedSet 所有元素
-var sortedSetItems = await db.SortedSetRangeByValueAsync(sortedSetKey);
-
-// 取得 SortedSet 所有元素包含分數
-var sortedSetItemsAndSorce = await db.SortedSetRangeByScoreWithScoresAsync(sortedSetKey);
-
-// 取得分數遞減排序後 Danny 的排名，默認從索引 0 開始排
-var rankDanny = await db.SortedSetRankAsync(sortedSetKey, &quot;Danny&quot;, Order.Descending);
-
-// 取得分數遞減前10名元素的排名，默認從索引 0 開始排
-var rankValues = await db.SortedSetRangeByRankAsync(sortedSetKey, start: 0, stop: 10, order: Order.Descending);
-
-// 取得分數遞減前10名元素的排名和分數，默認從索引 0 開始排
-var rankValueAndScore = await db.SortedSetRangeByScoreWithScoresAsync(sortedSetKey, start: 0, stop: 10, order: Order.Descending);
-
-// 刪除指定元素
-await db.SortedSetRemoveAsync(sortedSetKey, &quot;Andy&quot;);
-</code></pre>
-<h2><span id="hashset">HashSet</span></h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> sortedSetKey = <span class="string">&quot;sortedSet&quot;</span>;</span><br><span class="line"><span class="comment">// 新增一筆資料</span></span><br><span class="line"><span class="keyword">await</span> db.SortedSetAddAsync(sortedSetKey, <span class="string">&quot;Amy&quot;</span>, <span class="number">5</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 新增多筆資料</span></span><br><span class="line"><span class="keyword">await</span> db.SortedSetAddAsync(sortedSetKey, <span class="keyword">new</span> SortedSetEntry[]</span><br><span class="line">&#123; </span><br><span class="line">    <span class="keyword">new</span> SortedSetEntry(<span class="string">&quot;Andy&quot;</span>, <span class="number">8</span>),</span><br><span class="line">    <span class="keyword">new</span> SortedSetEntry(<span class="string">&quot;Danny&quot;</span>, <span class="number">4</span>)</span><br><span class="line">&#125;);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取得 SortedSet 長度</span></span><br><span class="line"><span class="keyword">var</span> sortedSetLength = <span class="keyword">await</span> db.SortedSetLengthAsync(sortedSetKey);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取得 SortedSet 所有元素</span></span><br><span class="line"><span class="keyword">var</span> sortedSetItems = <span class="keyword">await</span> db.SortedSetRangeByValueAsync(sortedSetKey);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取得 SortedSet 所有元素包含分數</span></span><br><span class="line"><span class="keyword">var</span> sortedSetItemsAndSorce = <span class="keyword">await</span> db.SortedSetRangeByScoreWithScoresAsync(sortedSetKey);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取得分數遞減排序後 Danny 的排名，默認從索引 0 開始排</span></span><br><span class="line"><span class="keyword">var</span> rankDanny = <span class="keyword">await</span> db.SortedSetRankAsync(sortedSetKey, <span class="string">&quot;Danny&quot;</span>, Order.Descending);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取得分數遞減前10名元素的排名，默認從索引 0 開始排</span></span><br><span class="line"><span class="keyword">var</span> rankValues = <span class="keyword">await</span> db.SortedSetRangeByRankAsync(sortedSetKey, start: <span class="number">0</span>, stop: <span class="number">10</span>, order: Order.Descending);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取得分數遞減前10名元素的排名和分數，默認從索引 0 開始排</span></span><br><span class="line"><span class="keyword">var</span> rankValueAndScore = <span class="keyword">await</span> db.SortedSetRangeByScoreWithScoresAsync(sortedSetKey, start: <span class="number">0</span>, stop: <span class="number">10</span>, order: Order.Descending);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 刪除指定元素</span></span><br><span class="line"><span class="keyword">await</span> db.SortedSetRemoveAsync(sortedSetKey, <span class="string">&quot;Andy&quot;</span>);</span><br></pre></td></tr></table></figure>
+<h2 id="HashSet">HashSet</h2>
 <p>value 為一個像是 C# Dictionary 結構</p>
-<pre><code class="language-C#=">var hashKey = &quot;hashData&quot;;
-
-// 新增資料
-await db.HashSetAsync(hashKey, new HashEntry[]
-{
-    new HashEntry (&quot;Number&quot;, &quot;1&quot;),
-    new HashEntry (&quot;Name&quot;, &quot;Max&quot;),
-    new HashEntry (&quot;Phone&quot;, &quot;3345678&quot;)
-});
-
-// 查看指定資料的所有值
-var hashSetValues = await db.HashValuesAsync(hashKey);
-
-// 查看指定資料的所有 Key
-var hashSetKeys = await db.HashKeysAsync(hashKey);
-</code></pre>
-<h2><span id="資料過期data-expired">資料過期(data expired)</span></h2>
-<pre><code class="language-C#=">// 過期時間
-var expiredTime = TimeSpan.FromSeconds(5);
-
-// 加入測試資料
-await db.StringSetAsync(&quot;sample&quot;, &quot;hello world&quot;);
-
-// 設定過期時間
-var success = await db.KeyExpireAsync(&quot;sample&quot;, expiredTime);
-</code></pre>
-<p><a href="https://github.com/maxlin0523/redis-usage" target="_blank" rel="noopener">原始碼</a></p>
-<h2><span id="參考">參考</span></h2>
-<p><a href="https://jed1978.github.io/2018/05/11/Redis-Programming-CSharp-Basic-1.html" target="_blank" rel="noopener">Redis系列 - C#存取Redis</a></p>
-<p><a href="https://www.cnblogs.com/Lulus/p/16004541.html" target="_blank" rel="noopener">.NET 6使用Redis</a></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> hashKey = <span class="string">&quot;hashData&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 新增資料</span></span><br><span class="line"><span class="keyword">await</span> db.HashSetAsync(hashKey, <span class="keyword">new</span> HashEntry[]</span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">new</span> HashEntry (<span class="string">&quot;Number&quot;</span>, <span class="string">&quot;1&quot;</span>),</span><br><span class="line">    <span class="keyword">new</span> HashEntry (<span class="string">&quot;Name&quot;</span>, <span class="string">&quot;Max&quot;</span>),</span><br><span class="line">    <span class="keyword">new</span> HashEntry (<span class="string">&quot;Phone&quot;</span>, <span class="string">&quot;3345678&quot;</span>)</span><br><span class="line">&#125;);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 查看指定資料的所有值</span></span><br><span class="line"><span class="keyword">var</span> hashSetValues = <span class="keyword">await</span> db.HashValuesAsync(hashKey);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 查看指定資料的所有 Key</span></span><br><span class="line"><span class="keyword">var</span> hashSetKeys = <span class="keyword">await</span> db.HashKeysAsync(hashKey);</span><br></pre></td></tr></table></figure>
+<h2 id="資料過期-data-expired">資料過期(data expired)</h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 過期時間</span></span><br><span class="line"><span class="keyword">var</span> expiredTime = TimeSpan.FromSeconds(<span class="number">5</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 加入測試資料</span></span><br><span class="line"><span class="keyword">await</span> db.StringSetAsync(<span class="string">&quot;sample&quot;</span>, <span class="string">&quot;hello world&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 設定過期時間</span></span><br><span class="line"><span class="keyword">var</span> success = <span class="keyword">await</span> db.KeyExpireAsync(<span class="string">&quot;sample&quot;</span>, expiredTime);</span><br></pre></td></tr></table></figure>
+<p><a href="https://github.com/maxlin0523/redis-usage">原始碼</a></p>
+<h2 id="參考">參考</h2>
+<p><a href="https://jed1978.github.io/2018/05/11/Redis-Programming-CSharp-Basic-1.html">Redis系列 - C#存取Redis</a></p>
+<p><a href="https://www.cnblogs.com/Lulus/p/16004541.html">.NET 6使用Redis</a></p>
 
                 
 
@@ -421,7 +325,7 @@ var success = await db.KeyExpireAsync(&quot;sample&quot;, expiredTime);
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">前言</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">介紹</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">下載套件與串接</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">String</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">List</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">Set</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">7.</span> <span class="toc-nav-text">ZSet(Sorted Set)</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">8.</span> <span class="toc-nav-text">HashSet</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">9.</span> <span class="toc-nav-text">資料過期(data expired)</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">10.</span> <span class="toc-nav-text">參考</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">前言</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%BB%8B%E7%B4%B9"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">介紹</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E4%B8%8B%E8%BC%89%E5%A5%97%E4%BB%B6%E8%88%87%E4%B8%B2%E6%8E%A5"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">下載套件與串接</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#String"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">String</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#List"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">List</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#Set"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">Set</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#ZSet-Sorted-Set"><span class="toc-nav-number">7.</span> <span class="toc-nav-text">ZSet(Sorted Set)</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#HashSet"><span class="toc-nav-number">8.</span> <span class="toc-nav-text">HashSet</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E8%B3%87%E6%96%99%E9%81%8E%E6%9C%9F-data-expired"><span class="toc-nav-number">9.</span> <span class="toc-nav-text">資料過期(data expired)</span></a></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-number">10.</span> <span class="toc-nav-text">參考</span></a></li></ol>
         
         </div>
       </aside>
@@ -505,7 +409,7 @@ var success = await db.KeyExpireAsync(&quot;sample&quot;, expiredTime);
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -583,7 +487,7 @@ var success = await db.KeyExpireAsync(&quot;sample&quot;, expiredTime);
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -619,10 +523,14 @@ var success = await db.KeyExpireAsync(&quot;sample&quot;, expiredTime);
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -651,32 +559,9 @@ var success = await db.KeyExpireAsync(&quot;sample&quot;, expiredTime);
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

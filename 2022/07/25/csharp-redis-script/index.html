@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -139,9 +161,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -149,15 +168,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -214,61 +236,15 @@
                 <!-- class: post-container拔除 -->
                 <p>先前大致有紀錄 <a href="/2021/10/16/luascript/">基礎 LuaScript 語法</a>、<a href="/2021/10/09/redis-in-docker/">Docker 佈署 Redis</a> 以及 <a href="/2021/12/11/redis-lua-script/">Redis 腳本</a>，接下來紀錄一下 C# 與 Redis 腳本串接方式。</p>
 <p>連線：</p>
-<pre><code class="language-c#=">var connString = &quot;localhost:6379&quot;;
-
-// 建立連線
-ConnectionMultiplexer conn = ConnectionMultiplexer.Connect(connString);
-
-// 取得 redis server 實體
-IServer redisServer = conn.GetServer(connString);
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> connString = <span class="string">&quot;localhost:6379&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 建立連線</span></span><br><span class="line">ConnectionMultiplexer conn = ConnectionMultiplexer.Connect(connString);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取得 redis server 實體</span></span><br><span class="line">IServer redisServer = conn.GetServer(connString);</span><br></pre></td></tr></table></figure>
 <p>建立資料：</p>
-<pre><code class="language-c#=">var createScript = @&quot;
-local key = KEYS[1]
-local id = ARGV[1]
-local name = ARGV[2]
-local phone = ARGV[3]
-return redis.call('HSET', key, 'Id', id, 'Name', name, 'Phone', phone)&quot;; // do redis command
-
-// 載入至 server
-var loadedScript = await LuaScript.Prepare(createScript).LoadAsync(redisServer);
-
-// 宣告入參
-var keys = new RedisKey[] { &quot;Profile:Max&quot; };
-var values = new RedisValue[] { &quot;A128996644&quot;, &quot;Max Lin&quot;, &quot;3345678&quot; };
-
-// 執行腳本
-await conn.GetDatabase().ScriptEvaluateAsync(loadedScript.Hash, keys, values);
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> createScript = <span class="string">@&quot;</span></span><br><span class="line"><span class="string">local key = KEYS[1]</span></span><br><span class="line"><span class="string">local id = ARGV[1]</span></span><br><span class="line"><span class="string">local name = ARGV[2]</span></span><br><span class="line"><span class="string">local phone = ARGV[3]</span></span><br><span class="line"><span class="string">return redis.call(&#x27;HSET&#x27;, key, &#x27;Id&#x27;, id, &#x27;Name&#x27;, name, &#x27;Phone&#x27;, phone)&quot;</span>; <span class="comment">// do redis command</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 載入至 server</span></span><br><span class="line"><span class="keyword">var</span> loadedScript = <span class="keyword">await</span> LuaScript.Prepare(createScript).LoadAsync(redisServer);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 宣告入參</span></span><br><span class="line"><span class="keyword">var</span> keys = <span class="keyword">new</span> RedisKey[] &#123; <span class="string">&quot;Profile:Max&quot;</span> &#125;;</span><br><span class="line"><span class="keyword">var</span> values = <span class="keyword">new</span> RedisValue[] &#123; <span class="string">&quot;A128996644&quot;</span>, <span class="string">&quot;Max Lin&quot;</span>, <span class="string">&quot;3345678&quot;</span> &#125;;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 執行腳本</span></span><br><span class="line"><span class="keyword">await</span> conn.GetDatabase().ScriptEvaluateAsync(loadedScript.Hash, keys, values);</span><br></pre></td></tr></table></figure>
 <p>查看：</p>
-<p><img src="https://i.imgur.com/LzT298z.png" alt></p>
+<p><img src="https://i.imgur.com/LzT298z.png" alt=""></p>
 <p>取得資料：</p>
-<pre><code class="language-C#=">var getScript = @&quot;
-local key = KEYS[1]
-return redis.call('HVALS', key)&quot;;
-
-// 載入至 server
-var loadedScript = await LuaScript.Prepare(getScript).LoadAsync(redisServer);
-
-// 執行腳本
-var result = (string[])await conn.GetDatabase().ScriptEvaluateAsync(loadedScript.Hash, new RedisKey[] { &quot;Profile:Max&quot; });
-
-var profile = result.Length == 0 ? null : new Profile
-{
-    Id = result[0],
-    Name = result[1],
-    Phone = int.Parse(result[2])
-};
-
-Console.WriteLine(&quot;Profile： &quot;);
-Console.WriteLine(profile.Id);
-Console.WriteLine(profile.Name);
-Console.WriteLine(profile.Phone);
-Console.ReadKey();
-
-</code></pre>
-<p><img src="https://i.imgur.com/3VlkWhP.png" alt></p>
-<h2><span id="補充">補充</span></h2>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> getScript = <span class="string">@&quot;</span></span><br><span class="line"><span class="string">local key = KEYS[1]</span></span><br><span class="line"><span class="string">return redis.call(&#x27;HVALS&#x27;, key)&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 載入至 server</span></span><br><span class="line"><span class="keyword">var</span> loadedScript = <span class="keyword">await</span> LuaScript.Prepare(getScript).LoadAsync(redisServer);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 執行腳本</span></span><br><span class="line"><span class="keyword">var</span> result = (<span class="built_in">string</span>[])<span class="keyword">await</span> conn.GetDatabase().ScriptEvaluateAsync(loadedScript.Hash, <span class="keyword">new</span> RedisKey[] &#123; <span class="string">&quot;Profile:Max&quot;</span> &#125;);</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> profile = result.Length == <span class="number">0</span> ? <span class="literal">null</span> : <span class="keyword">new</span> Profile</span><br><span class="line">&#123;</span><br><span class="line">    Id = result[<span class="number">0</span>],</span><br><span class="line">    Name = result[<span class="number">1</span>],</span><br><span class="line">    Phone = <span class="built_in">int</span>.Parse(result[<span class="number">2</span>])</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line">Console.WriteLine(<span class="string">&quot;Profile： &quot;</span>);</span><br><span class="line">Console.WriteLine(profile.Id);</span><br><span class="line">Console.WriteLine(profile.Name);</span><br><span class="line">Console.WriteLine(profile.Phone);</span><br><span class="line">Console.ReadKey();</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<p><img src="https://i.imgur.com/3VlkWhP.png" alt=""></p>
+<h2 id="補充">補充</h2>
 <p>在使用 lua script 執行 redis command 時，分別有兩種方式：</p>
 <ul>
 <li>redis.call</li>
@@ -314,7 +290,7 @@ Console.ReadKey();
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">補充</span></a></li></ol>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E8%A3%9C%E5%85%85"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">補充</span></a></li></ol>
         
         </div>
       </aside>
@@ -400,7 +376,7 @@ Console.ReadKey();
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -478,7 +454,7 @@ Console.ReadKey();
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -514,10 +490,14 @@ Console.ReadKey();
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -546,32 +526,9 @@ Console.ReadKey();
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

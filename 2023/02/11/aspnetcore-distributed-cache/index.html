@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -139,9 +161,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -149,15 +168,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -215,105 +237,35 @@
                 <p>如果說系統架構是多台的情況呢？例如：Load Balance，這時就適合用 <code>分散式快取</code> 。</p>
 <p>簡單來說，<code>分散式快取</code> 就是統一將快取資料存在某個 <code>儲存體</code>，當多台機器去查詢資料時，就會指向該 <code>儲存體</code> 來進行存取。</p>
 <p>這邊選用 Redis 來當作分散式快取的 <code>儲存體</code> 。</p>
-<h3><span id="在實作前">在實作前</span></h3>
+<h3 id="在實作前">在實作前</h3>
 <ol>
 <li>先將 Redis 架在 <code>localhost:6379</code> (架設可<a href="https://maxlin0523.github.io/2021/10/09/redis-in-docker/">參考</a>)，並將連線字串加入 appsettings.json</li>
 <li>將專案參考 <code>Microsoft.Extensions.Caching.StackExchangeRedis</code></li>
 </ol>
-<h3><span id="於-programcs-注入-idistributedcache">於 Program.cs 注入 IDistributedCache</span></h3>
+<h3 id="於-Program-cs-注入-IDistributedCache">於 Program.cs 注入 IDistributedCache</h3>
 <p>如下：</p>
-<pre><code class="language-C#=">// 取得 appsettings 中的 Redis 連線字串
-var redisConStr = builder.Configuration.GetSection(&quot;RedisCache:ConnectionString&quot;).Value;
-builder.Services.AddStackExchangeRedisCache(options =&gt;
-{
-    options.Configuration = redisConStr;
-});
-</code></pre>
-<h3><span id="在建構式傳入-idistributedcache-實體">在建構式傳入 IDistributedCache 實體</span></h3>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 取得 appsettings 中的 Redis 連線字串</span></span><br><span class="line"><span class="keyword">var</span> redisConStr = builder.Configuration.GetSection(<span class="string">&quot;RedisCache:ConnectionString&quot;</span>).Value;</span><br><span class="line">builder.Services.AddStackExchangeRedisCache(options =&gt;</span><br><span class="line">&#123;</span><br><span class="line">    options.Configuration = redisConStr;</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
+<h3 id="在建構式傳入-IDistributedCache-實體">在建構式傳入 IDistributedCache 實體</h3>
 <p>如下：</p>
-<pre><code class="language-c#=">private readonly IDistributedCache _distributedCache;
-
-public DistributedCacheController(IDistributedCache distributedCache)
-{
-    _distributedCache = distributedCache;
-}
-</code></pre>
-<h3><span id="取得快取資料">取得快取資料</span></h3>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">readonly</span> IDistributedCache _distributedCache;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="title">DistributedCacheController</span>(<span class="params">IDistributedCache distributedCache</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    _distributedCache = distributedCache;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="取得快取資料">取得快取資料</h3>
 <p>如下：</p>
-<pre><code class="language-C#=">var userId = 123;
-
-// 取得快取資料，不存在則返回 null
-var source = await _distributedCache.GetAsync(userId.ToString());
-if (source == null)
-{
-    throw new KeyNotFoundException();        
-}
-
-var info = JsonSerializer.Deserialize&lt;UserInfo&gt;(source);
-</code></pre>
-<h3><span id="更新快取資料">更新快取資料</span></h3>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> userId = <span class="number">123</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 取得快取資料，不存在則返回 null</span></span><br><span class="line"><span class="keyword">var</span> source = <span class="keyword">await</span> _distributedCache.GetAsync(userId.ToString());</span><br><span class="line"><span class="keyword">if</span> (source == <span class="literal">null</span>)</span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">throw</span> <span class="keyword">new</span> KeyNotFoundException();        </span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> info = JsonSerializer.Deserialize&lt;UserInfo&gt;(source);</span><br></pre></td></tr></table></figure>
+<h3 id="更新快取資料">更新快取資料</h3>
 <p>如下：</p>
-<pre><code class="language-C#=">var userId = 123;
-
-await _distributedCache.SetStringAsync(
-userId.ToString(), JsonSerializer.Serialize(info));
-</code></pre>
-<h3><span id="刪除快取資料">刪除快取資料</span></h3>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> userId = <span class="number">123</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">await</span> _distributedCache.SetStringAsync(</span><br><span class="line">userId.ToString(), JsonSerializer.Serialize(info));</span><br></pre></td></tr></table></figure>
+<h3 id="刪除快取資料">刪除快取資料</h3>
 <p>如下：</p>
-<pre><code class="language-C#=">var userId = 123;
-await _distributedCache.RemoveAsync(userId.ToString());
-</code></pre>
-<h4><span id="取得或新增快取資料">取得或新增快取資料</span></h4>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> userId = <span class="number">123</span>;</span><br><span class="line"><span class="keyword">await</span> _distributedCache.RemoveAsync(userId.ToString());</span><br></pre></td></tr></table></figure>
+<h4 id="取得或新增快取資料">取得或新增快取資料</h4>
 <p>因為個人習慣使用 <code>MemoryCache</code> 的 GetOrCreate，所以也刻了一個擴充方法：</p>
 <p>有關快取機制 <code>Absolute</code>、<code>Sliding</code> 於上一篇有介紹過了，讀者就根據使用情境來搭配使用</p>
-<pre><code class="language-c#=">var userId = 123;
-var cacheEntryOptions = new DistributedCacheEntryOptions
-{
-    // Set AbsoluteExpiration for 3 mins
-    AbsoluteExpiration = DateTimeOffset.Now.AddMinutes(3),
-    // Set SlidingExpiration for 5 s
-    SlidingExpiration = TimeSpan.FromSeconds(5)
-};
-
-var info = await _distributedCache.GetOrCreateAsync(userId.ToString(), async () =&gt; await GetUserInfoFromDbAsync(), cacheEntryOptions);
-}
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> userId = <span class="number">123</span>;</span><br><span class="line"><span class="keyword">var</span> cacheEntryOptions = <span class="keyword">new</span> DistributedCacheEntryOptions</span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// Set AbsoluteExpiration for 3 mins</span></span><br><span class="line">    AbsoluteExpiration = DateTimeOffset.Now.AddMinutes(<span class="number">3</span>),</span><br><span class="line">    <span class="comment">// Set SlidingExpiration for 5 s</span></span><br><span class="line">    SlidingExpiration = TimeSpan.FromSeconds(<span class="number">5</span>)</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> info = <span class="keyword">await</span> _distributedCache.GetOrCreateAsync(userId.ToString(), <span class="keyword">async</span> () =&gt; <span class="keyword">await</span> GetUserInfoFromDbAsync(), cacheEntryOptions);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>擴充方法代碼如下：</p>
-<pre><code class="language-c#=">public static async Task&lt;TItem&gt; GetOrCreateAsync&lt;TItem&gt;(this IDistributedCache cache, string key, Func&lt;Task&lt;TItem&gt;&gt; entity, DistributedCacheEntryOptions options = null)
-{
-    // 如果快取 options 沒傳入則自動設定預設快取
-    if (options == null)
-    {
-        options = new DistributedCacheEntryOptions()
-        {
-            // 預設 5 分鐘快取
-            AbsoluteExpiration = DateTimeOffset.Now.AddMinutes(5)
-        };
-    }
-
-    // 取得快取資料，不存在則返回 null
-    var value = await cache.GetStringAsync(key);
-    
-    // 不存在的情況
-    if (value == null)
-    {
-        // 透過傳入的委派 entity 取得 resource
-        var source = await entity();
-        
-        // 序列化 json
-        var jsonSource = JsonSerializer.Serialize(source);
-        
-        // 存入快取並同時回傳
-        await cache.SetStringAsync(key, jsonSource, options);
-        return source;
-    }
-    
-    return JsonSerializer.Deserialize&lt;TItem&gt;(value);
-}
-</code></pre>
-<h2><span id="參考">參考：</span></h2>
-<p><a href="https://github.com/maxlin0523/aspnetcore.caching.demo" target="_blank" rel="noopener">範例原始碼</a></p>
-<p><a href="https://learn.microsoft.com/zh-tw/aspnet/core/performance/caching/distributed?view=aspnetcore-7.0" target="_blank" rel="noopener">ASP.NET Core中的分散式快取</a></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">async</span> <span class="title">Task</span>&lt;<span class="title">TItem</span>&gt; <span class="title">GetOrCreateAsync</span>&lt;<span class="title">TItem</span>&gt;(<span class="params"><span class="keyword">this</span> IDistributedCache cache, <span class="built_in">string</span> key, Func&lt;Task&lt;TItem&gt;&gt; entity, DistributedCacheEntryOptions options = <span class="literal">null</span></span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// 如果快取 options 沒傳入則自動設定預設快取</span></span><br><span class="line">    <span class="keyword">if</span> (options == <span class="literal">null</span>)</span><br><span class="line">    &#123;</span><br><span class="line">        options = <span class="keyword">new</span> DistributedCacheEntryOptions()</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="comment">// 預設 5 分鐘快取</span></span><br><span class="line">            AbsoluteExpiration = DateTimeOffset.Now.AddMinutes(<span class="number">5</span>)</span><br><span class="line">        &#125;;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 取得快取資料，不存在則返回 null</span></span><br><span class="line">    <span class="keyword">var</span> <span class="keyword">value</span> = <span class="keyword">await</span> cache.GetStringAsync(key);</span><br><span class="line">    </span><br><span class="line">    <span class="comment">// 不存在的情況</span></span><br><span class="line">    <span class="keyword">if</span> (<span class="keyword">value</span> == <span class="literal">null</span>)</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// 透過傳入的委派 entity 取得 resource</span></span><br><span class="line">        <span class="keyword">var</span> source = <span class="keyword">await</span> entity();</span><br><span class="line">        </span><br><span class="line">        <span class="comment">// 序列化 json</span></span><br><span class="line">        <span class="keyword">var</span> jsonSource = JsonSerializer.Serialize(source);</span><br><span class="line">        </span><br><span class="line">        <span class="comment">// 存入快取並同時回傳</span></span><br><span class="line">        <span class="keyword">await</span> cache.SetStringAsync(key, jsonSource, options);</span><br><span class="line">        <span class="keyword">return</span> source;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">return</span> JsonSerializer.Deserialize&lt;TItem&gt;(<span class="keyword">value</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h2 id="參考：">參考：</h2>
+<p><a href="https://github.com/maxlin0523/aspnetcore.caching.demo">範例原始碼</a></p>
+<p><a href="https://learn.microsoft.com/zh-tw/aspnet/core/performance/caching/distributed?view=aspnetcore-7.0">ASP.NET Core中的分散式快取</a></p>
 
                 
 
@@ -353,7 +305,7 @@ var info = await _distributedCache.GetOrCreateAsync(userId.ToString(), async () 
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">在實作前</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">於 Program.cs 注入 IDistributedCache</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">在建構式傳入 IDistributedCache 實體</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">取得快取資料</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">更新快取資料</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">刪除快取資料</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">6.1.</span> <span class="toc-nav-text">取得或新增快取資料</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number"></span> <span class="toc-nav-text">參考：</span></a>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%9C%A8%E5%AF%A6%E4%BD%9C%E5%89%8D"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">在實作前</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E6%96%BC-Program-cs-%E6%B3%A8%E5%85%A5-IDistributedCache"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">於 Program.cs 注入 IDistributedCache</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%9C%A8%E5%BB%BA%E6%A7%8B%E5%BC%8F%E5%82%B3%E5%85%A5-IDistributedCache-%E5%AF%A6%E9%AB%94"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">在建構式傳入 IDistributedCache 實體</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%8F%96%E5%BE%97%E5%BF%AB%E5%8F%96%E8%B3%87%E6%96%99"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">取得快取資料</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E6%9B%B4%E6%96%B0%E5%BF%AB%E5%8F%96%E8%B3%87%E6%96%99"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">更新快取資料</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%88%AA%E9%99%A4%E5%BF%AB%E5%8F%96%E8%B3%87%E6%96%99"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">刪除快取資料</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E5%8F%96%E5%BE%97%E6%88%96%E6%96%B0%E5%A2%9E%E5%BF%AB%E5%8F%96%E8%B3%87%E6%96%99"><span class="toc-nav-number">6.1.</span> <span class="toc-nav-text">取得或新增快取資料</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83%EF%BC%9A"><span class="toc-nav-number"></span> <span class="toc-nav-text">參考：</span></a>
         
         </div>
       </aside>
@@ -439,7 +391,7 @@ var info = await _distributedCache.GetOrCreateAsync(userId.ToString(), async () 
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -517,7 +469,7 @@ var info = await _distributedCache.GetOrCreateAsync(userId.ToString(), async () 
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -553,10 +505,14 @@ var info = await _distributedCache.GetOrCreateAsync(userId.ToString(), async () 
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -585,32 +541,9 @@ var info = await _distributedCache.GetOrCreateAsync(userId.ToString(), async () 
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 

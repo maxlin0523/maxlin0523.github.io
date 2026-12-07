@@ -2,13 +2,13 @@
 <html lang="en">
 
 <!-- Head tag -->
-<head><meta name="generator" content="Hexo 3.9.0">
+<head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI">
+    <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="邁向全端的後端工程師">
-    <meta name="keyword" content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
+    <meta name="keyword"  content="前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework">
     <link rel="shortcut icon" href="/img/icon.png">
     <!-- Place this tag in your head or just before your close body tag. -->
     <script async defer src="https://buttons.github.io/buttons.js"></script>
@@ -24,37 +24,59 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
-    <link rel="stylesheet" href="/css/prettify.css">
+    
+<link rel="stylesheet" href="/css/prettify.css">
+
 
     <!-- 程式碼樣式 -->
-    <!-- <link rel="stylesheet" href="/css/atelier-forest-light.css"> -->
-    <link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+    <!-- 
+<link rel="stylesheet" href="/css/atelier-forest-light.css">
+ -->
+    
+<link rel="stylesheet" href="/css/atelier-dune-light.min.css">
+
     
     <!-- Bootstrap Core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
 
     <!-- Jquery -->
-    <script src="/js/jquery.min.js"></script>
+    
+<script src="/js/jquery.min.js"></script>
+
 
     <!-- Custom CSS --> 
-    <link rel="stylesheet" href="/css/beantech.min.css">
+    
+<link rel="stylesheet" href="/css/beantech.min.css">
+
     
     <!-- Pygments Highlight CSS -->
-    <link rel="stylesheet" href="/css/highlight.css">
+    
+<link rel="stylesheet" href="/css/highlight.css">
 
-    <link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/rocket.css">
+    
+<link rel="stylesheet" href="/css/widget.css">
 
-    <link rel="stylesheet" href="/css/signature.css">
 
-    <link rel="stylesheet" href="/css/toc.css">
+    
+<link rel="stylesheet" href="/css/rocket.css">
+
+
+    
+<link rel="stylesheet" href="/css/signature.css">
+
+
+    
+<link rel="stylesheet" href="/css/toc.css">
+
 
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
 
-  <link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
+  <meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Max's Blog" type="application/atom+xml">
 </head>
 
 
@@ -139,9 +161,6 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -149,15 +168,18 @@
                     
 
                         
+                    
+
+                        
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -215,84 +237,41 @@
                 <p>快取主要是將資料暫存於記憶體，方面日後調用時能有更好的回應速度以及重用性，同時也減少對資源的消耗(如：網路、Disk I/O)。</p>
 <p>舉一個適用場景：</p>
 <p>當查詢的資料 <code>不常變更</code> 時，如：<code>歷史資料</code>，其多次查詢大多結果都相同，這時就很適合把該資料存進快取，當查詢時就直接從快取獲得資料並回傳給使用方而不必透過資料庫存取，也印證了開頭提到的特點。</p>
-<h3><span id="於-programcs-注入-memorycache">於 Program.cs 注入 MemoryCache</span></h3>
+<h3 id="於-Program-cs-注入-MemoryCache">於 Program.cs 注入 MemoryCache</h3>
 <p>如下：</p>
-<pre><code class="language-C#=">builder.Services.AddMemoryCache();
-</code></pre>
-<h3><span id="在建構式傳入-imemorycache-實體">在建構式傳入 IMemoryCache 實體</span></h3>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line">builder.Services.AddMemoryCache();</span><br></pre></td></tr></table></figure>
+<h3 id="在建構式傳入-IMemoryCache-實體">在建構式傳入 IMemoryCache 實體</h3>
 <p>如下：</p>
-<pre><code class="language-c#=">private readonly IMemoryCache _memoryCache;
-
-public MemoryCacheController(IMemoryCache memoryCache)
-{
-    _memoryCache = memoryCache;
-}
-</code></pre>
-<h3><span id="新增快取資料">新增快取資料</span></h3>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">readonly</span> IMemoryCache _memoryCache;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">public</span> <span class="title">MemoryCacheController</span>(<span class="params">IMemoryCache memoryCache</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">    _memoryCache = memoryCache;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="新增快取資料">新增快取資料</h3>
 <p>※ 如新增重複 key 會直接覆蓋舊 value</p>
-<pre><code class="language-C#=">// 依 id 儲存資料於快取
-_memoryCache.Set(info.Id, info);
-</code></pre>
-<h3><span id="刪除快取資料">刪除快取資料</span></h3>
-<pre><code class="language-C#=">// 依 id 刪除快取資料
-_memoryCache.Remove(userId);
-</code></pre>
-<h3><span id="取得快取資料">取得快取資料</span></h3>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 依 id 儲存資料於快取</span></span><br><span class="line">_memoryCache.Set(info.Id, info);</span><br></pre></td></tr></table></figure>
+<h3 id="刪除快取資料">刪除快取資料</h3>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 依 id 刪除快取資料</span></span><br><span class="line">_memoryCache.Remove(userId);</span><br></pre></td></tr></table></figure>
+<h3 id="取得快取資料">取得快取資料</h3>
 <p>分幾種方式：</p>
 <ul>
 <li>單純 <code>get</code></li>
 </ul>
-<pre><code class="language-C#=">var info = _memoryCache.Get&lt;UserInfo&gt;(userId);
-if (info == null)
-{
-    // 找不到的情況
-    throw KeyNotFoundException();
-}
-
-return info;
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> info = _memoryCache.Get&lt;UserInfo&gt;(userId);</span><br><span class="line"><span class="keyword">if</span> (info == <span class="literal">null</span>)</span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// 找不到的情況</span></span><br><span class="line">    <span class="keyword">throw</span> KeyNotFoundException();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">return</span> info;</span><br></pre></td></tr></table></figure>
 <ul>
 <li><code>TryGetValue</code></li>
 </ul>
-<pre><code class="language-C#=">if (_memoryCache.TryGetValue&lt;UserInfo&gt;(userId, out var info) == false)
-{
-    // 找不到的情況
-    throw KeyNotFoundException();
-}
-return info;
-</code></pre>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">if</span> (_memoryCache.TryGetValue&lt;UserInfo&gt;(userId, <span class="keyword">out</span> <span class="keyword">var</span> info) == <span class="literal">false</span>)</span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// 找不到的情況</span></span><br><span class="line">    <span class="keyword">throw</span> KeyNotFoundException();</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">return</span> info;</span><br></pre></td></tr></table></figure>
 <ul>
 <li><code>GetOrCreate</code> (個人較常用)</li>
 </ul>
 <p>此方式支援同步(<code>GetOrCreate</code>)和非同步(<code>GetOrCreateAsync</code>)</p>
-<pre><code class="language-C#=">// 找到就直接回傳，找不到就去 GetUserInfoFromDb 取
-var info = _memoryCache.GetOrCreate(userId, (entry) =&gt;
-{
-    return GetUserInfoFromDb();
-});
-
-return info;
-</code></pre>
-<h3><span id="設定快取過期時間ttl">設定快取過期時間(TTL)</span></h3>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="comment">// 找到就直接回傳，找不到就去 GetUserInfoFromDb 取</span></span><br><span class="line"><span class="keyword">var</span> info = _memoryCache.GetOrCreate(userId, (entry) =&gt;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">return</span> GetUserInfoFromDb();</span><br><span class="line">&#125;);</span><br><span class="line"></span><br><span class="line"><span class="keyword">return</span> info;</span><br></pre></td></tr></table></figure>
+<h3 id="設定快取過期時間-TTL">設定快取過期時間(TTL)</h3>
 <p>過期機制分為：</p>
 <ul>
 <li>Absolute：設定的過期時間到了將直接刪除</li>
 <li>Sliding：在設定的過期時間內，如沒有存取將會 <code>刪除</code>，若有存取則會 <code>重置</code> 過期時間</li>
 </ul>
-<pre><code class="language-c#=">var info = _memoryCache.GetOrCreate(userId, (entry) =&gt;
-{
-    // Set AbsoluteExpiration for 1 day
-    entry.AbsoluteExpiration = DateTimeOffset.Now.AddDays(1);
-    // Set SlidingExpiration for 1 hour
-    entry.SlidingExpiration =  TimeSpan.FromHours(1);
-
-    return GetUserInfoFromDb();
-});
-
-return info;
-</code></pre>
-<h2><span id="參考">參考：</span></h2>
-<p><a href="https://github.com/maxlin0523/aspnetcore.caching.demo" target="_blank" rel="noopener">範例原始碼</a></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">var</span> info = _memoryCache.GetOrCreate(userId, (entry) =&gt;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// Set AbsoluteExpiration for 1 day</span></span><br><span class="line">    entry.AbsoluteExpiration = DateTimeOffset.Now.AddDays(<span class="number">1</span>);</span><br><span class="line">    <span class="comment">// Set SlidingExpiration for 1 hour</span></span><br><span class="line">    entry.SlidingExpiration =  TimeSpan.FromHours(<span class="number">1</span>);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> GetUserInfoFromDb();</span><br><span class="line">&#125;);</span><br><span class="line"></span><br><span class="line"><span class="keyword">return</span> info;</span><br></pre></td></tr></table></figure>
+<h2 id="參考：">參考：</h2>
+<p><a href="https://github.com/maxlin0523/aspnetcore.caching.demo">範例原始碼</a></p>
 
                 
 
@@ -332,7 +311,7 @@ return info;
         <div id="toc" class="toc-article">
         <strong class="toc-title">Contents</strong>
         
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">於 Program.cs 注入 MemoryCache</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">在建構式傳入 IMemoryCache 實體</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">新增快取資料</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">刪除快取資料</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">取得快取資料</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#null"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">設定快取過期時間(TTL)</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#null"><span class="toc-nav-number"></span> <span class="toc-nav-text">參考：</span></a>
+          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E6%96%BC-Program-cs-%E6%B3%A8%E5%85%A5-MemoryCache"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">於 Program.cs 注入 MemoryCache</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%9C%A8%E5%BB%BA%E6%A7%8B%E5%BC%8F%E5%82%B3%E5%85%A5-IMemoryCache-%E5%AF%A6%E9%AB%94"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">在建構式傳入 IMemoryCache 實體</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E6%96%B0%E5%A2%9E%E5%BF%AB%E5%8F%96%E8%B3%87%E6%96%99"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">新增快取資料</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%88%AA%E9%99%A4%E5%BF%AB%E5%8F%96%E8%B3%87%E6%96%99"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">刪除快取資料</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%8F%96%E5%BE%97%E5%BF%AB%E5%8F%96%E8%B3%87%E6%96%99"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">取得快取資料</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E8%A8%AD%E5%AE%9A%E5%BF%AB%E5%8F%96%E9%81%8E%E6%9C%9F%E6%99%82%E9%96%93-TTL"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">設定快取過期時間(TTL)</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83%EF%BC%9A"><span class="toc-nav-number"></span> <span class="toc-nav-text">參考：</span></a>
         
         </div>
       </aside>
@@ -418,7 +397,7 @@ return info;
 </script>
 <!-- anchor-js, Doc:http://bryanbraun.github.io/anchorjs/ -->
 <!--<script>
-    async("https://cdn.bootcss.com/anchor-js/1.1.1/anchor.min.js",function(){
+    async("https://cdn.jsdelivr.net/npm/anchor-js@1.2.1/anchor.min.js",function(){
         anchors.options = {
           visible: 'hover',
           placement: 'left',
@@ -496,7 +475,7 @@ return info;
                     <span id="busuanzi_container_site_pv">
                         <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
                     </span>                 
-                    <br>Copyright &copy; Max Lin 2025<br>Powered by Hexo - Theme by BeanTech<br>
+                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
                     <span id="sitetime"></span>
                 </p>
             </div>
@@ -532,10 +511,14 @@ return info;
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
+
 <script src="/js/bootstrap.min.js"></script>
 
+
 <!-- Custom Theme JavaScript -->
+
 <script src="/js/hux-blog.min.js"></script>
+
 
 
 <!-- async load function -->
@@ -564,32 +547,9 @@ return info;
     }
 </script>
 
-<!--fastClick.js -->
-<script>
-    async("https://cdn.bootcss.com/fastclick/1.0.6/fastclick.min.js", function(){
-        var $nav = document.querySelector("nav");
-        if($nav) FastClick.attach($nav);
-    })
-</script>
 
 
 <!-- Google Analytics -->
-
-
-<script>
-    // dynamic User by Hux
-    var _gaId = 'UA-XXXXXXXX-X';
-    var _gaDomain = 'yoursite';
-
-    // Originial
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-    ga('create', _gaId, _gaDomain);
-    ga('send', 'pageview');
-</script>
 
 
 
