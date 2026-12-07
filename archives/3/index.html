@@ -144,7 +144,17 @@
                     <li>
                         <a href="/">Home</a>
                     </li>
+                    <li>
+                        <a href="/travel/">Travel</a>
+                    </li>
 
+                    
+
+                        
+                        <li>
+                            <a href="/archive/">Archives</a>
+                        </li>
+                        
                     
 
                         
@@ -153,13 +163,6 @@
                         
                         <li>
                             <a href="/about/">About</a>
-                        </li>
-                        
-                    
-
-                        
-                        <li>
-                            <a href="/archive/">Archives</a>
                         </li>
                         
                     
@@ -225,6 +228,25 @@
             ">
             
                 <!-- Main Content -->
+
+<!-- Tech / Travel switch -->
+<style>
+    .section-tabs { display: flex; gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; }
+    .section-tabs a {
+        display: inline-block; padding: 10px 22px; border: 1px solid #ddd; border-radius: 999px;
+        font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #404040; text-decoration: none;
+        transition: all .2s;
+    }
+    .section-tabs a:hover { border-color: #404040; text-decoration: none; }
+    .section-tabs a.active { background: #404040; border-color: #404040; color: #fff; }
+    @media (max-width: 767px) { .section-tabs { margin-top: 20px; } }
+</style>
+<ul class="section-tabs">
+    <li><a href="/" class="active">💻 技術筆記</a></li>
+    <li><a href="/travel/" class="">✈️ 旅遊紀錄</a></li>
+</ul>
+
+
 
 
 <div class="post-preview">
@@ -666,17 +688,17 @@ var num = 3345678;var result = $&quot;我的電話: &#123;num&#125;&quot;;
     <div class="tags">
         
             
-        
-            
             <a href="/tags/#Debug" title="Debug" rel="2">Debug</a>
             
         
             
         
             
-            <a href="/tags/#General" title="General" rel="6">General</a>
+        
             
         
+            
+            <a href="/tags/#General" title="General" rel="6">General</a>
             
         
             
