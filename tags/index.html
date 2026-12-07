@@ -31,7 +31,6 @@
     <link rel="canonical" href="https://maxlin0523.github.io/tags/">
 
     <!-- 不蒜子 觀看人次計數 -->
-    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
     <!-- google pretty print -->
     
@@ -148,6 +147,7 @@
             <button type="button" class="theme-toggle theme-toggle-mobile visible-xs" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
                 <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
             </button>
+            <button type="button" class="search-toggle search-toggle-mobile visible-xs" aria-label="搜尋文章" title="搜尋文章 ( / )">🔍</button>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -164,7 +164,12 @@
                     </li>
 
                     
+                    
 
+                        
+                        <li>
+                            <a href="/archive/">Archives</a>
+                        </li>
                         
                     
 
@@ -177,17 +182,16 @@
 
                         
                         <li>
-                            <a href="/archive/">Archives</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
 
                         
-                        <li>
-                            <a href="/about/">About</a>
-                        </li>
-                        
                     
+                    <li class="hidden-xs">
+                        <button type="button" class="search-toggle search-toggle-desktop" aria-label="搜尋文章" title="搜尋文章 ( / 或 Ctrl+K )">🔍</button>
+                    </li>
                     <li class="hidden-xs">
                         <button type="button" class="theme-toggle theme-toggle-desktop" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
                             <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
@@ -249,6 +253,125 @@
 </script>
 
 
+    <!-- Site search: opens from the 🔍 button, "/" or Ctrl+K; searches /search.json in the browser -->
+<div id="site-search" class="site-search" role="dialog" aria-modal="true" aria-label="搜尋文章" hidden>
+  <div class="site-search-backdrop" data-close></div>
+  <div class="site-search-panel">
+    <div class="site-search-bar">
+      <input id="site-search-input" type="search" placeholder="搜尋文章標題、內容或標籤…" autocomplete="off" spellcheck="false">
+      <button type="button" class="site-search-close" data-close aria-label="關閉">Esc</button>
+    </div>
+    <ul id="site-search-results" class="site-search-results"></ul>
+    <p id="site-search-hint" class="site-search-hint">輸入關鍵字開始搜尋</p>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('site-search');
+  var input = document.getElementById('site-search-input');
+  var list = document.getElementById('site-search-results');
+  var hint = document.getElementById('site-search-hint');
+  var index = null, loading = null, active = -1;
+
+  function load() {
+    if (index) return Promise.resolve(index);
+    if (!loading) {
+      loading = fetch('/search.json')
+        .then(function (r) { return r.json(); })
+        .then(function (d) { index = d; return d; });
+    }
+    return loading;
+  }
+  function esc(s) {
+    return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  function mark(s, terms) {
+    var out = esc(s);
+    terms.forEach(function (t) {
+      out = out.replace(new RegExp('(' + esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>');
+    });
+    return out;
+  }
+  function snippet(text, terms) {
+    var lower = text.toLowerCase(), at = -1;
+    terms.forEach(function (t) { var i = lower.indexOf(t); if (i > -1 && (at < 0 || i < at)) at = i; });
+    if (at < 0) return text.slice(0, 80) + (text.length > 80 ? '…' : '');
+    var start = Math.max(0, at - 30);
+    return (start ? '…' : '') + text.slice(start, start + 90) + (start + 90 < text.length ? '…' : '');
+  }
+  function search(q) {
+    var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) { list.innerHTML = ''; hint.textContent = '輸入關鍵字開始搜尋'; hint.hidden = false; return; }
+    load().then(function (posts) {
+      var hits = posts.map(function (p) {
+        var title = p.title.toLowerCase(), tags = p.tags.join(' ').toLowerCase(), text = p.text.toLowerCase(), score = 0;
+        for (var i = 0; i < terms.length; i++) {
+          var t = terms[i], s = 0;
+          if (title.indexOf(t) > -1) s += 10;
+          if (tags.indexOf(t) > -1) s += 5;
+          if (text.indexOf(t) > -1) s += 1;
+          if (!s) return null;           // every term must match somewhere
+          score += s;
+        }
+        return { p: p, score: score };
+      }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 20);
+
+      active = hits.length ? 0 : -1;
+      list.innerHTML = hits.map(function (h, i) {
+        var p = h.p;
+        return '<li' + (i === 0 ? ' class="is-active"' : '') + '><a href="' + p.url + '">' +
+          '<span class="site-search-title">' + mark(p.title, terms) + '</span>' +
+          '<span class="site-search-meta">' + p.date + (p.travel ? ' · ✈️ 旅遊紀錄' : ' · 💻 技術筆記') +
+          (p.tags.length ? ' · ' + esc(p.tags.join(', ')) : '') + '</span>' +
+          '<span class="site-search-snippet">' + mark(snippet(p.text, terms), terms) + '</span></a></li>';
+      }).join('');
+      hint.hidden = hits.length > 0;
+      hint.textContent = '找不到「' + q + '」相關的文章';
+    });
+  }
+  function move(step) {
+    var items = list.querySelectorAll('li');
+    if (!items.length) return;
+    if (active > -1) items[active].classList.remove('is-active');
+    active = (active + step + items.length) % items.length;
+    items[active].classList.add('is-active');
+    items[active].scrollIntoView({ block: 'nearest' });
+  }
+  function open() {
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    input.focus();
+    input.select();
+    load();
+  }
+  function close() {
+    box.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  input.addEventListener('input', function () { search(input.value.trim()); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') {
+      var a = list.querySelectorAll('li a')[active];
+      if (a) location.href = a.href;
+    }
+  });
+  box.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) close(); });
+  document.addEventListener('keydown', function (e) {
+    var typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
+    if (e.key === 'Escape' && !box.hidden) close();
+    else if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) {
+      e.preventDefault();
+      open();
+    }
+  });
+  [].forEach.call(document.querySelectorAll('.search-toggle'), function (b) { b.addEventListener('click', open); });
+})();
+</script>
+
+
     <!-- Main Content -->
     <!-- Main Content -->
 <div class="container">
@@ -257,15 +380,15 @@
             <!-- 标签云 -->
             <div id='tag_cloud' class="tags">
                 
-                    <a href="#Debug" title="Debug" rel="2">Debug</a>
-                
-                    <a href="#Hexo" title="Hexo" rel="1">Hexo</a>
-                
                     <a href="#UnitTest" title="UnitTest" rel="1">UnitTest</a>
                 
                     <a href="#General" title="General" rel="6">General</a>
                 
+                    <a href="#Hexo" title="Hexo" rel="1">Hexo</a>
+                
                     <a href="#Message Queue" title="Message Queue" rel="1">Message Queue</a>
+                
+                    <a href="#Debug" title="Debug" rel="2">Debug</a>
                 
                     <a href="#AspNetCore" title="AspNetCore" rel="3">AspNetCore</a>
                 
@@ -285,9 +408,9 @@
                 
                     <a href="#Chrome" title="Chrome" rel="1">Chrome</a>
                 
-                    <a href="#Algorithm" title="Algorithm" rel="1">Algorithm</a>
-                
                     <a href="#Docker" title="Docker" rel="1">Docker</a>
+                
+                    <a href="#Algorithm" title="Algorithm" rel="1">Algorithm</a>
                 
                     <a href="#Design Patterns" title="Design Patterns" rel="3">Design Patterns</a>
                 
@@ -295,65 +418,6 @@
 
             <!-- 标签列表 -->
 
-            
-            <div class="one-tag-list">
-                <span class="fa fa-tag listing-seperator" id="Debug">
-                    <span class="tag-text">Debug</span>
-                </span>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
-                     <a href="/2021/07/07/Dapper 批次執行出現 Sql Exception/">
-                        <h2 class="post-title">
-                            The sql exception occurred in Dapper's batch execution
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
-                     <a href="/2022/04/09/winform-across-threads/">
-                        <h2 class="post-title">
-                            Winform 控制項跨執行緒作業無效
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-            </div>
-            
-            <div class="one-tag-list">
-                <span class="fa fa-tag listing-seperator" id="Hexo">
-                    <span class="tag-text">Hexo</span>
-                </span>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
-                     <a href="/2021/07/30/Hexo加入網站、文章訪問數統計/">
-                        <h2 class="post-title">
-                            Hexo counts visitors
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-            </div>
             
             <div class="one-tag-list">
                 <span class="fa fa-tag listing-seperator" id="UnitTest">
@@ -402,21 +466,6 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2025/03/23/jwt/">
-                        <h2 class="post-title">
-                            JWT
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
                      <a href="/2022/11/15/hash-encryption/">
                         <h2 class="post-title">
                             Hash & Encryption
@@ -432,9 +481,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2021/05/22/相依性注入－DI-IoC/">
+                     <a href="/2025/03/23/jwt/">
                         <h2 class="post-title">
-                            Dependency Injection and Inversion of Control
+                            JWT
                         </h2>
                         
                     </a>
@@ -472,6 +521,43 @@
                 </div>
                 <hr>
                 
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
+                     <a href="/2021/05/22/相依性注入－DI-IoC/">
+                        <h2 class="post-title">
+                            Dependency Injection and Inversion of Control
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
+            </div>
+            
+            <div class="one-tag-list">
+                <span class="fa fa-tag listing-seperator" id="Hexo">
+                    <span class="tag-text">Hexo</span>
+                </span>
+                
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
+                     <a href="/2021/07/30/Hexo加入網站、文章訪問數統計/">
+                        <h2 class="post-title">
+                            Hexo counts visitors
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
             </div>
             
             <div class="one-tag-list">
@@ -497,8 +583,8 @@
             </div>
             
             <div class="one-tag-list">
-                <span class="fa fa-tag listing-seperator" id="AspNetCore">
-                    <span class="tag-text">AspNetCore</span>
+                <span class="fa fa-tag listing-seperator" id="Debug">
+                    <span class="tag-text">Debug</span>
                 </span>
                 
                   <!-- <li class="listing-item">
@@ -506,9 +592,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2023/02/11/aspnetcore-cache/">
+                     <a href="/2021/07/07/Dapper 批次執行出現 Sql Exception/">
                         <h2 class="post-title">
-                            ASP.NET Core Cache
+                            The sql exception occurred in Dapper's batch execution
                         </h2>
                         
                     </a>
@@ -521,9 +607,46 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
+                     <a href="/2022/04/09/winform-across-threads/">
+                        <h2 class="post-title">
+                            Winform 控制項跨執行緒作業無效
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
+            </div>
+            
+            <div class="one-tag-list">
+                <span class="fa fa-tag listing-seperator" id="AspNetCore">
+                    <span class="tag-text">AspNetCore</span>
+                </span>
+                
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
                      <a href="/2023/02/11/aspnetcore-distributed-cache/">
                         <h2 class="post-title">
                             ASP.NET Core Distributed Cache
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
+                     <a href="/2023/02/11/aspnetcore-cache/">
+                        <h2 class="post-title">
+                            ASP.NET Core Cache
                         </h2>
                         
                     </a>
@@ -558,9 +681,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2023/02/11/aspnetcore-cache/">
+                     <a href="/2023/02/11/aspnetcore-distributed-cache/">
                         <h2 class="post-title">
-                            ASP.NET Core Cache
+                            ASP.NET Core Distributed Cache
                         </h2>
                         
                     </a>
@@ -573,9 +696,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2023/02/11/aspnetcore-distributed-cache/">
+                     <a href="/2023/02/11/aspnetcore-cache/">
                         <h2 class="post-title">
-                            ASP.NET Core Distributed Cache
+                            ASP.NET Core Cache
                         </h2>
                         
                     </a>
@@ -595,9 +718,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2023/02/11/aspnetcore-cache/">
+                     <a href="/2023/02/11/aspnetcore-distributed-cache/">
                         <h2 class="post-title">
-                            ASP.NET Core Cache
+                            ASP.NET Core Distributed Cache
                         </h2>
                         
                     </a>
@@ -610,9 +733,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2023/02/11/aspnetcore-distributed-cache/">
+                     <a href="/2023/02/11/aspnetcore-cache/">
                         <h2 class="post-title">
-                            ASP.NET Core Distributed Cache
+                            ASP.NET Core Cache
                         </h2>
                         
                     </a>
@@ -782,9 +905,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2023/11/21/mongodb-read-preference/">
+                     <a href="/2022/06/08/mongodb-aggregation-pipeline/">
                         <h2 class="post-title">
-                            MongoDB Read Preference
+                            MongoDB Aggregation Pipeline
                         </h2>
                         
                     </a>
@@ -797,9 +920,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2022/06/08/mongodb-aggregation-pipeline/">
+                     <a href="/2023/11/21/mongodb-read-preference/">
                         <h2 class="post-title">
-                            MongoDB Aggregation Pipeline
+                            MongoDB Read Preference
                         </h2>
                         
                     </a>
@@ -849,21 +972,6 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2022/06/15/redis-usage/">
-                        <h2 class="post-title">
-                            C# 串接 Redis
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
                      <a href="/2021/10/09/redis-in-docker/">
                         <h2 class="post-title">
                             Docker 佈署 Redis
@@ -882,6 +990,21 @@
                      <a href="/2021/12/11/redis-lua-script/">
                         <h2 class="post-title">
                             Redis 腳本
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
+                     <a href="/2022/06/15/redis-usage/">
+                        <h2 class="post-title">
+                            C# 串接 Redis
                         </h2>
                         
                     </a>
@@ -1025,28 +1148,6 @@
             </div>
             
             <div class="one-tag-list">
-                <span class="fa fa-tag listing-seperator" id="Algorithm">
-                    <span class="tag-text">Algorithm</span>
-                </span>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
-                     <a href="/2022/02/16/random-sort/">
-                        <h2 class="post-title">
-                            C# 陣列亂數排序(洗牌) - Fisher-Yates Shuffle
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-            </div>
-            
-            <div class="one-tag-list">
                 <span class="fa fa-tag listing-seperator" id="Docker">
                     <span class="tag-text">Docker</span>
                 </span>
@@ -1059,6 +1160,28 @@
                      <a href="/2021/10/09/redis-in-docker/">
                         <h2 class="post-title">
                             Docker 佈署 Redis
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
+            </div>
+            
+            <div class="one-tag-list">
+                <span class="fa fa-tag listing-seperator" id="Algorithm">
+                    <span class="tag-text">Algorithm</span>
+                </span>
+                
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
+                     <a href="/2022/02/16/random-sort/">
+                        <h2 class="post-title">
+                            C# 陣列亂數排序(洗牌) - Fisher-Yates Shuffle
                         </h2>
                         
                     </a>
@@ -1146,7 +1269,7 @@
                 <ul class="list-inline text-center">
                 
                     <li>
-                        <a href="/atom.xml">
+                        <a href="/atom.xml" aria-label="RSS 訂閱" title="RSS 訂閱">
                             <span class="fa-stack fa-lg">
                                 <i class="fa fa-circle fa-stack-2x"></i>
                                 <i class="fa fa-rss fa-stack-1x fa-inverse"></i>
@@ -1157,7 +1280,7 @@
 
                 
                     <li>
-                        <a target="_blank"  href="https://github.com/maxlin0523">
+                        <a target="_blank" rel="noopener" href="https://github.com/maxlin0523" aria-label="GitHub" title="GitHub">
                             <span class="fa-stack fa-lg">
                                 <i class="fa fa-circle fa-stack-2x"></i>
                                 <i class="fa fa-github fa-stack-1x fa-inverse"></i>
@@ -1168,7 +1291,7 @@
 
                 
                     <li>
-                        <a target="_blank"  href="https://www.linkedin.com/in/maxlin0523/">
+                        <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/maxlin0523/" aria-label="LinkedIn" title="LinkedIn">
                             <span class="fa-stack fa-lg">
                                 <i class="fa fa-circle fa-stack-2x"></i>
                                 <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
@@ -1179,42 +1302,12 @@
 
                 </ul>
                 <p class="copyright text-muted">
-                    <span id="busuanzi_container_site_pv">
-                        <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
-                    </span>                 
-                    <br>Copyright &copy; Max Lin 2026<br>Powered by Hexo - Theme by BeanTech<br>
-                    <span id="sitetime"></span>
+                    &copy; 2021&ndash;2026 Max Lin
+                    <span class="powered-by">Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> · Theme <a href="https://github.com/YenYuHsuan/hexo-theme-beantech" target="_blank" rel="noopener">BeanTech</a></span>
                 </p>
             </div>
         </div>
     </div>
-    <script language=javascript>
-        function siteTime() {
-            window.setTimeout("siteTime()", 1000);
-            var seconds = 1000;
-            var minutes = seconds * 60;
-            var hours = minutes * 60;
-            var days = hours * 24;
-            var years = days * 365;
-            var today = new Date();
-            var todayYear = today.getFullYear();
-            var todayMonth = today.getMonth() + 1;
-            var todayDate = today.getDate();
-            var todayHour = today.getHours();
-            var todayMinute = today.getMinutes();
-            var todaySecond = today.getSeconds();
-            var t1 = Date.UTC(2021, 07, 25, 00, 02, 42);
-            var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
-            var diff = t2 - t1;
-            var diffYears = Math.floor(diff / years);
-            var diffDays = Math.floor((diff / days) - diffYears * 365);
-            var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
-            var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
-            var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
-            document.getElementById("sitetime").innerHTML = "網站已運行：" + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 時 " + diffMinutes + " 分 " + diffSeconds + " 秒";
-        }
-        siteTime();
-    </script>
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
@@ -1268,7 +1361,7 @@
 
 
 
-	<a id="rocket" href="#top" class=""></a>
+	<a id="rocket" href="#top" class="" aria-label="回到頂端" title="回到頂端"></a>
 	<script type="text/javascript" src="/js/totop.js?v=1.0.0" async=""></script>
     <script type="text/javascript" src="/js/toc.js?v=1.0.0" async=""></script>
 <!-- Image to hack wechat -->

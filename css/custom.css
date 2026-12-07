@@ -122,7 +122,7 @@ html[data-theme="dark"] .intro-header::after {
 .intro-header > * { position: relative; z-index: 1; }
 
 /* ---------- theme toggle ---------- */
-.theme-toggle {
+.theme-toggle, .search-toggle {
   background: none;
   border: 0;
   padding: 0 4px;
@@ -131,15 +131,126 @@ html[data-theme="dark"] .intro-header::after {
   color: inherit;
   cursor: pointer;
 }
-.theme-toggle-mobile { float: right; margin: 15px 6px 0 0; }
-@media (min-width: 768px) { .theme-toggle-mobile { display: none !important; } }
+.theme-toggle-mobile, .search-toggle-mobile { float: right; margin: 15px 6px 0 0; }
+@media (min-width: 768px) { .theme-toggle-mobile, .search-toggle-mobile { display: none !important; } }
 @media (min-width: 768px) {
-  .navbar-custom .nav .theme-toggle { padding: 20px 15px; }
+  .navbar-custom .nav .theme-toggle, .navbar-custom .nav .search-toggle { padding: 20px 10px; }
 }
-.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle:focus-visible, .search-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .theme-toggle .icon-sun { display: none; }
 html[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
 html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 /* Keep jumped-to headings clear of the fixed navbar */
 #pages h1[id], #pages h2[id], #pages h3[id], #pages h4[id] { scroll-margin-top: 70px; }
+
+/* ---------- back-to-top: simple round button instead of the Iron Man sprite ---------- */
+#rocket,
+#rocket:hover,
+#rocket.launch {
+  background: var(--bg-soft) !important;
+  background-image: none !important;
+}
+#rocket {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  color: var(--text-muted);
+}
+#rocket::before {
+  /* chevron pointing up */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 12px;
+  height: 12px;
+  border-left: 2px solid currentColor;
+  border-top: 2px solid currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+#rocket:hover {
+  color: var(--link);
+  border-color: var(--link);
+}
+#rocket i { display: none; }
+
+/* ---------- code blocks on phones: wrap long lines instead of hiding them off to the side ---------- */
+@media (max-width: 767px) {
+  #pages .table-responsive { border: 0; overflow-x: visible; }
+  #pages .table-responsive > .table { width: 100%; table-layout: fixed; margin-bottom: 0; }
+  #pages td.code { white-space: normal; }
+  #pages pre,
+  #pages pre li,
+  #pages pre code {
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  #pages pre { font-size: 12px; }
+}
+
+/* ---------- site search (layout/_partial/search.ejs) ---------- */
+.site-search[hidden] { display: none; }
+.site-search { position: fixed; inset: 0; z-index: 2000; }
+.site-search-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .45); }
+.site-search-panel {
+  position: relative;
+  max-width: 640px;
+  margin: 10vh auto 0;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
+  overflow: hidden;
+}
+.site-search-bar { display: flex; align-items: center; border-bottom: 1px solid var(--border); }
+.site-search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 16px 18px;
+  font-size: 17px;
+  background: transparent;
+  color: var(--text);
+}
+.site-search-close {
+  margin-right: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.site-search-results { list-style: none; margin: 0; padding: 0; max-height: 60vh; overflow-y: auto; }
+.site-search-results a {
+  display: block;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+.site-search-results li.is-active a, .site-search-results a:hover { background: var(--bg-soft); }
+.site-search-title { display: block; font-weight: 600; color: var(--heading); }
+.site-search-meta { display: block; margin-top: 2px; font-size: 12px; color: var(--text-faint); }
+.site-search-snippet { display: block; margin-top: 4px; font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+.site-search mark { padding: 0 1px; background: rgba(255, 200, 0, .45); color: inherit; border-radius: 2px; }
+.site-search-hint { margin: 0; padding: 16px 18px; font-size: 14px; color: var(--text-faint); }
+@media (max-width: 767px) {
+  .site-search-panel { margin: 0; max-width: none; height: 100%; border-radius: 0; border: 0; }
+  .site-search-results { max-height: calc(100% - 60px); }
+}
+
+/* ---------- footer ---------- */
+footer .copyright { line-height: 1.9; }
+footer .powered-by { display: block; font-size: 12px; opacity: .8; }
+footer .powered-by a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+footer .list-inline .fa-stack .fa-circle { transition: color .2s; }
+footer .list-inline a:hover .fa-circle,
+footer .list-inline a:focus-visible .fa-circle { color: var(--link); }
