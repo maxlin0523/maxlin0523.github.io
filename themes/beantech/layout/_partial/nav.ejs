@@ -13,6 +13,7 @@
             <button type="button" class="theme-toggle theme-toggle-mobile visible-xs" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
                 <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
             </button>
+            <button type="button" class="search-toggle search-toggle-mobile visible-xs" aria-label="搜尋文章" title="搜尋文章 ( / )">🔍</button>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -36,6 +37,9 @@
                         </li>
                         <% } %>
                     <% }); %>
+                    <li class="hidden-xs">
+                        <button type="button" class="search-toggle search-toggle-desktop" aria-label="搜尋文章" title="搜尋文章 ( / 或 Ctrl+K )">🔍</button>
+                    </li>
                     <li class="hidden-xs">
                         <button type="button" class="theme-toggle theme-toggle-desktop" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
                             <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
