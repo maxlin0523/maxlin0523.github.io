@@ -148,6 +148,16 @@
                     
 
                         
+                    
+
+                        
+                        <li>
+                            <a href="/about/">About</a>
+                        </li>
+                        
+                    
+
+                        
                         <li>
                             <a href="/archive/">Archives</a>
                         </li>
@@ -155,18 +165,8 @@
                     
 
                         
-                    
-
-                        
                         <li>
                             <a href="/tags/">Tags</a>
-                        </li>
-                        
-                    
-
-                        
-                        <li>
-                            <a href="/about/">About</a>
                         </li>
                         
                     
@@ -216,15 +216,15 @@
             <!-- 标签云 -->
             <div id='tag_cloud' class="tags">
                 
+                    <a href="#Hexo" title="Hexo" rel="1">Hexo</a>
+                
+                    <a href="#Debug" title="Debug" rel="2">Debug</a>
+                
                     <a href="#UnitTest" title="UnitTest" rel="1">UnitTest</a>
                 
                     <a href="#General" title="General" rel="6">General</a>
                 
-                    <a href="#Hexo" title="Hexo" rel="1">Hexo</a>
-                
                     <a href="#Message Queue" title="Message Queue" rel="1">Message Queue</a>
-                
-                    <a href="#Debug" title="Debug" rel="2">Debug</a>
                 
                     <a href="#AspNetCore" title="AspNetCore" rel="3">AspNetCore</a>
                 
@@ -242,11 +242,11 @@
                 
                     <a href="#System Design" title="System Design" rel="2">System Design</a>
                 
+                    <a href="#Chrome" title="Chrome" rel="1">Chrome</a>
+                
                     <a href="#Algorithm" title="Algorithm" rel="1">Algorithm</a>
                 
                     <a href="#Docker" title="Docker" rel="1">Docker</a>
-                
-                    <a href="#Chrome" title="Chrome" rel="1">Chrome</a>
                 
                     <a href="#Design Patterns" title="Design Patterns" rel="3">Design Patterns</a>
                 
@@ -254,6 +254,65 @@
 
             <!-- 标签列表 -->
 
+            
+            <div class="one-tag-list">
+                <span class="fa fa-tag listing-seperator" id="Hexo">
+                    <span class="tag-text">Hexo</span>
+                </span>
+                
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
+                     <a href="/2021/07/30/Hexo加入網站、文章訪問數統計/">
+                        <h2 class="post-title">
+                            Hexo counts visitors
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
+            </div>
+            
+            <div class="one-tag-list">
+                <span class="fa fa-tag listing-seperator" id="Debug">
+                    <span class="tag-text">Debug</span>
+                </span>
+                
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
+                     <a href="/2021/07/07/Dapper 批次執行出現 Sql Exception/">
+                        <h2 class="post-title">
+                            The sql exception occurred in Dapper's batch execution
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
+                     <a href="/2022/04/09/winform-across-threads/">
+                        <h2 class="post-title">
+                            Winform 控制項跨執行緒作業無效
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
+            </div>
             
             <div class="one-tag-list">
                 <span class="fa fa-tag listing-seperator" id="UnitTest">
@@ -302,9 +361,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2025/03/23/jwt/">
+                     <a href="/2022/11/15/hash-encryption/">
                         <h2 class="post-title">
-                            JWT
+                            Hash & Encryption
                         </h2>
                         
                     </a>
@@ -317,9 +376,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2022/11/15/hash-encryption/">
+                     <a href="/2025/03/23/jwt/">
                         <h2 class="post-title">
-                            Hash & Encryption
+                            JWT
                         </h2>
                         
                     </a>
@@ -347,21 +406,6 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2021/05/22/相依性注入－DI-IoC/">
-                        <h2 class="post-title">
-                            Dependency Injection and Inversion of Control
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
                      <a href="/2021/05/30/相依性注入－DI-IoC範例/">
                         <h2 class="post-title">
                             DI and IoC Sample
@@ -372,21 +416,14 @@
                 </div>
                 <hr>
                 
-            </div>
-            
-            <div class="one-tag-list">
-                <span class="fa fa-tag listing-seperator" id="Hexo">
-                    <span class="tag-text">Hexo</span>
-                </span>
-                
                   <!-- <li class="listing-item">
                   <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2021/07/30/Hexo加入網站、文章訪問數統計/">
+                     <a href="/2021/05/22/相依性注入－DI-IoC/">
                         <h2 class="post-title">
-                            Hexo counts visitors
+                            Dependency Injection and Inversion of Control
                         </h2>
                         
                     </a>
@@ -419,43 +456,6 @@
             </div>
             
             <div class="one-tag-list">
-                <span class="fa fa-tag listing-seperator" id="Debug">
-                    <span class="tag-text">Debug</span>
-                </span>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
-                     <a href="/2021/07/07/Dapper 批次執行出現 Sql Exception/">
-                        <h2 class="post-title">
-                            The sql exception occurred in Dapper's batch execution
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
-                     <a href="/2022/04/09/winform-across-threads/">
-                        <h2 class="post-title">
-                            Winform 控制項跨執行緒作業無效
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-            </div>
-            
-            <div class="one-tag-list">
                 <span class="fa fa-tag listing-seperator" id="AspNetCore">
                     <span class="tag-text">AspNetCore</span>
                 </span>
@@ -465,9 +465,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2023/02/11/aspnetcore-cache/">
+                     <a href="/2023/02/11/aspnetcore-distributed-cache/">
                         <h2 class="post-title">
-                            ASP.NET Core Cache
+                            ASP.NET Core Distributed Cache
                         </h2>
                         
                     </a>
@@ -480,9 +480,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2023/02/11/aspnetcore-distributed-cache/">
+                     <a href="/2023/02/11/aspnetcore-cache/">
                         <h2 class="post-title">
-                            ASP.NET Core Distributed Cache
+                            ASP.NET Core Cache
                         </h2>
                         
                     </a>
@@ -517,6 +517,21 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
+                     <a href="/2023/02/11/aspnetcore-distributed-cache/">
+                        <h2 class="post-title">
+                            ASP.NET Core Distributed Cache
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
                      <a href="/2023/02/11/aspnetcore-cache/">
                         <h2 class="post-title">
                             ASP.NET Core Cache
@@ -526,6 +541,13 @@
                     <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
                 </div>
                 <hr>
+                
+            </div>
+            
+            <div class="one-tag-list">
+                <span class="fa fa-tag listing-seperator" id="C#">
+                    <span class="tag-text">C#</span>
+                </span>
                 
                   <!-- <li class="listing-item">
                   <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
@@ -541,13 +563,6 @@
                     <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
                 </div>
                 <hr>
-                
-            </div>
-            
-            <div class="one-tag-list">
-                <span class="fa fa-tag listing-seperator" id="C#">
-                    <span class="tag-text">C#</span>
-                </span>
                 
                   <!-- <li class="listing-item">
                   <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
@@ -572,21 +587,6 @@
                      <a href="/2021/08/03/boxing-Unboxing/">
                         <h2 class="post-title">
                             C# Boxing and Unboxing
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
-                     <a href="/2023/02/11/aspnetcore-distributed-cache/">
-                        <h2 class="post-title">
-                            ASP.NET Core Distributed Cache
                         </h2>
                         
                     </a>
@@ -756,9 +756,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2023/11/21/mongodb-read-preference/">
+                     <a href="/2023/11/21/mongodb-sharded-cluster/">
                         <h2 class="post-title">
-                            MongoDB Read Preference
+                            MongoDB Sharded Cluster
                         </h2>
                         
                     </a>
@@ -771,9 +771,9 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2023/11/21/mongodb-sharded-cluster/">
+                     <a href="/2023/11/21/mongodb-read-preference/">
                         <h2 class="post-title">
-                            MongoDB Sharded Cluster
+                            MongoDB Read Preference
                         </h2>
                         
                     </a>
@@ -808,21 +808,6 @@
                   <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
                   </li> -->
                  <div class="post-preview">
-                     <a href="/2021/10/09/redis-in-docker/">
-                        <h2 class="post-title">
-                            Docker 佈署 Redis
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
                      <a href="/2022/06/15/redis-usage/">
                         <h2 class="post-title">
                             C# 串接 Redis
@@ -841,6 +826,21 @@
                      <a href="/2021/12/11/redis-lua-script/">
                         <h2 class="post-title">
                             Redis 腳本
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
+                     <a href="/2021/10/09/redis-in-docker/">
+                        <h2 class="post-title">
+                            Docker 佈署 Redis
                         </h2>
                         
                     </a>
@@ -962,6 +962,28 @@
             </div>
             
             <div class="one-tag-list">
+                <span class="fa fa-tag listing-seperator" id="Chrome">
+                    <span class="tag-text">Chrome</span>
+                </span>
+                
+                  <!-- <li class="listing-item">
+                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
+                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+                  </li> -->
+                 <div class="post-preview">
+                     <a href="/2021/11/18/new-chrome/">
+                        <h2 class="post-title">
+                            Google Chrome 建立獨立環境
+                        </h2>
+                        
+                    </a>
+                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
+                </div>
+                <hr>
+                
+            </div>
+            
+            <div class="one-tag-list">
                 <span class="fa fa-tag listing-seperator" id="Algorithm">
                     <span class="tag-text">Algorithm</span>
                 </span>
@@ -996,28 +1018,6 @@
                      <a href="/2021/10/09/redis-in-docker/">
                         <h2 class="post-title">
                             Docker 佈署 Redis
-                        </h2>
-                        
-                    </a>
-                    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                </div>
-                <hr>
-                
-            </div>
-            
-            <div class="one-tag-list">
-                <span class="fa fa-tag listing-seperator" id="Chrome">
-                    <span class="tag-text">Chrome</span>
-                </span>
-                
-                  <!-- <li class="listing-item">
-                  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                  </li> -->
-                 <div class="post-preview">
-                     <a href="/2021/11/18/new-chrome/">
-                        <h2 class="post-title">
-                            Google Chrome 建立獨立環境
                         </h2>
                         
                     </a>
