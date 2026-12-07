@@ -74,6 +74,29 @@ layout: layout
                     </div>
                 <% } %>
                 <!-- disqus comment end -->
+
+                <!-- giscus comment start (GitHub Discussions) -->
+                <% if(config.giscus && config.giscus.repo) { %>
+                    <div class="comment" style="margin-top: 40px;">
+                        <script src="https://giscus.app/client.js"
+                            data-repo="<%= config.giscus.repo %>"
+                            data-repo-id="<%= config.giscus.repo_id %>"
+                            data-category="<%= config.giscus.category %>"
+                            data-category-id="<%= config.giscus.category_id %>"
+                            data-mapping="pathname"
+                            data-strict="1"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="top"
+                            data-theme="light"
+                            data-lang="<%= config.giscus.lang || 'zh-TW' %>"
+                            data-loading="lazy"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                    </div>
+                <% } %>
+                <!-- giscus comment end -->
             </div>
             
             <!-- Tabe of Content -->

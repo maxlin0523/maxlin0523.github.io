@@ -56,6 +56,13 @@ anchorjs: true                          # if you want to customize anchor. check
 
 # Disqus settings
 # disqus_username:
+# Comments: giscus (GitHub Discussions) — https://giscus.app
+giscus:
+  repo: maxlin0523/maxlin0523.github.io
+  repo_id: MDEwOlJlcG9zaXRvcnkzODkxNzY2MjM=
+  category: Announcements
+  category_id: DIC_kwDOFzJdL84CN8KD
+  lang: zh-TW
 
 # Duoshuo settings
 # duoshuo_username: kaijun
