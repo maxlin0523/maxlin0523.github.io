@@ -29,7 +29,19 @@
                         <a href="<%= config.root %>">Home</a>
                     </li>
 
-                    <% site.pages.forEach(function(page){ %>
+                    <%
+                    // site.pages has no stable order (it follows file-load order), so pin it.
+                    // Pages not listed here go last, by title.
+                    var navOrder = ['archive/', 'tags/', 'about/'];
+                    function navRank(p) {
+                        var i = navOrder.indexOf(p.path.replace('index.html', ''));
+                        return i < 0 ? navOrder.length : i;
+                    }
+                    var navPages = site.pages.toArray().sort(function (a, b) {
+                        return navRank(a) - navRank(b) || String(a.title).localeCompare(String(b.title));
+                    });
+                    %>
+                    <% navPages.forEach(function(page){ %>
 
                         <% if(page.title){ %>
                         <li>
