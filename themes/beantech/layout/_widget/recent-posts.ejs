@@ -1,0 +1,12 @@
+<% if (site.posts.length){ %>
+  <h5>近期貼文</h3>
+  <div class="widget">
+    <ul>
+      <% site.posts.sort('date', -1).filter(function(post){ return !post.categories.some(function(c){ return c.name === '旅遊'; }); }).limit(5).each(function(post){ %>
+        <li>
+          <a href="<%- url_for(post.path) %>"><%= post.title || '(no title)' %></a>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>

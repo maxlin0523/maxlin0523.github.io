@@ -1,0 +1,77 @@
+---
+layout: page
+---
+<!-- Main Content -->
+
+<!-- Tech / Travel switch -->
+<style>
+    .section-tabs { display: flex; gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; }
+    .section-tabs a {
+        display: inline-block; padding: 10px 22px; border: 1px solid #ddd; border-radius: 999px;
+        font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #404040; text-decoration: none;
+        transition: all .2s;
+    }
+    .section-tabs a:hover { border-color: #404040; text-decoration: none; }
+    .section-tabs a.active { background: #404040; border-color: #404040; color: #fff; }
+    @media (max-width: 767px) { .section-tabs { margin-top: 20px; } }
+</style>
+<ul class="section-tabs">
+    <li><a href="<%- config.root %>" class="<%= page.__travel ? '' : 'active' %>">💻 技術筆記</a></li>
+    <li><a href="<%- config.root %>travel/" class="<%= page.__travel ? 'active' : '' %>">✈️ 旅遊紀錄</a></li>
+</ul>
+
+<% if (!page.posts.length) { %>
+<p class="post-content-preview">還沒有文章，敬請期待。</p>
+<% } %>
+
+<% page.posts.each(function(post){ %>
+<div class="post-preview">
+
+    <a href="<%- config.root %><%- post.path %>">
+        <h2 class="post-title">
+            <%- post.title || "Untitled" %>
+        </h2>
+        <h3 class="post-subtitle">
+            <%- post.subtitle || "" %>
+        </h3>
+        <div class="post-content-preview">
+            <%- truncate(strip_html(post.content), {length: 100, omission: '...'}) %>...
+        </div>
+    </a>
+    <% if (config.home_posts_tag){%>
+        <p class="post-meta" style="margin: 10px 0;">
+            Posted by <%- post.author || config.author %> on
+            <%= post.date.format(config.date_format) %>
+        </p>
+        <div class="tags">
+            <% post.tags.forEach(function(tag){ %>
+              <a href="<%= config.root %>tags/#<%= tag.name %>" title="<%= tag.name %>"><%= tag.name %></a>
+            <% }) %>
+        </div>
+    <%} else {%>
+        <p class="post-meta">
+            Posted by <%- post.author || config.author %> on
+            <%= post.date.format(config.date_format) %>
+        </p>
+    <%}%>
+
+</div>
+<hr>
+<% }); %>
+
+
+<!-- Pager -->
+
+<ul class="pager">
+    <% if (page.next){ %>
+        <li class="previous">
+            <a href="<%- config.root %><%- page.next_link %>">&larr; Previous</a>
+        </li>
+    <% } %>
+    <% if (page.prev){ %>
+        <li class="next">
+            <a href="<%- config.root %><%- page.prev_link %>">Next &rarr;</a>
+        </li>
+    <% } %>
+</ul>
+
