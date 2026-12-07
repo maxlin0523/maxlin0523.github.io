@@ -246,3 +246,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   .site-search-panel { margin: 0; max-width: none; height: 100%; border-radius: 0; border: 0; }
   .site-search-results { max-height: calc(100% - 60px); }
 }
+
+/* ---------- footer ---------- */
+footer .copyright { line-height: 1.9; }
+footer .powered-by { display: block; font-size: 12px; opacity: .8; }
+footer .powered-by a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+footer .list-inline .fa-stack .fa-circle { transition: color .2s; }
+footer .list-inline a:hover .fa-circle,
+footer .list-inline a:focus-visible .fa-circle { color: var(--link); }

@@ -16,7 +16,7 @@
                 <ul class="list-inline text-center">
                 <% if (config.RSS) { %>
                     <li>
-                        <a href="<%= config.root + 'atom.xml' %>">
+                        <a href="<%= config.root + 'atom.xml' %>" aria-label="RSS 訂閱" title="RSS 訂閱">
                             <span class="fa-stack fa-lg">
                                 <i class="fa fa-circle fa-stack-2x"></i>
                                 <i class="fa fa-rss fa-stack-1x fa-inverse"></i>
@@ -27,7 +27,7 @@
 
                 <% if (config.github_username) { %>
                     <li>
-                        <a target="_blank"  href="https://github.com/<%= config.github_username %>">
+                        <a target="_blank" rel="noopener" href="https://github.com/<%= config.github_username %>" aria-label="GitHub" title="GitHub">
                             <span class="fa-stack fa-lg">
                                 <i class="fa fa-circle fa-stack-2x"></i>
                                 <i class="fa fa-github fa-stack-1x fa-inverse"></i>
@@ -38,7 +38,7 @@
 
                 <% if (config.linkedin_username) { %>
                     <li>
-                        <a target="_blank"  href="https://www.linkedin.com/in/<%= config.linkedin_username %>/">
+                        <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/<%= config.linkedin_username %>/" aria-label="LinkedIn" title="LinkedIn">
                             <span class="fa-stack fa-lg">
                                 <i class="fa fa-circle fa-stack-2x"></i>
                                 <i class="fab fa-linkedin-in fa-stack-1x fa-inverse"></i>
@@ -49,42 +49,12 @@
 
                 </ul>
                 <p class="copyright text-muted">
-                    <span id="busuanzi_container_site_pv">
-                        <i class="fas fa-eye"></i> : <span id="busuanzi_value_site_uv"></span>
-                    </span>                 
-                    <br>Copyright &copy; <%= config.author %> <%= new Date().getFullYear() %><br>Powered by Hexo - Theme by BeanTech<br>
-                    <span id="sitetime"></span>
+                    &copy; 2021&ndash;<%= new Date().getFullYear() %> <%= config.author %>
+                    <span class="powered-by">Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> · Theme <a href="https://github.com/YenYuHsuan/hexo-theme-beantech" target="_blank" rel="noopener">BeanTech</a></span>
                 </p>
             </div>
         </div>
     </div>
-    <script language=javascript>
-        function siteTime() {
-            window.setTimeout("siteTime()", 1000);
-            var seconds = 1000;
-            var minutes = seconds * 60;
-            var hours = minutes * 60;
-            var days = hours * 24;
-            var years = days * 365;
-            var today = new Date();
-            var todayYear = today.getFullYear();
-            var todayMonth = today.getMonth() + 1;
-            var todayDate = today.getDate();
-            var todayHour = today.getHours();
-            var todayMinute = today.getMinutes();
-            var todaySecond = today.getSeconds();
-            var t1 = Date.UTC(2021, 07, 25, 00, 02, 42);
-            var t2 = Date.UTC(todayYear, todayMonth, todayDate, todayHour, todayMinute, todaySecond);
-            var diff = t2 - t1;
-            var diffYears = Math.floor(diff / years);
-            var diffDays = Math.floor((diff / days) - diffYears * 365);
-            var diffHours = Math.floor((diff - (diffYears * 365 + diffDays) * days) / hours);
-            var diffMinutes = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours) / minutes);
-            var diffSeconds = Math.floor((diff - (diffYears * 365 + diffDays) * days - diffHours * hours - diffMinutes * minutes) / seconds);
-            document.getElementById("sitetime").innerHTML = "網站已運行：" + diffYears + " 年 " + diffDays + " 天 " + diffHours + " 時 " + diffMinutes + " 分 " + diffSeconds + " 秒";
-        }
-        siteTime();
-    </script>
 </footer>
 
 <!-- Bootstrap Core JavaScript -->
