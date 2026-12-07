@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-TW">
 
 <!-- Head tag -->
 <head>
     <meta charset="utf-8">
+    <!-- Apply the saved (or system) light/dark theme before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,6 +82,11 @@
 <link rel="stylesheet" href="/css/toc.css">
 
 
+    <!-- Site overrides: contrast and light/dark theme (keep last) -->
+    
+<link rel="stylesheet" href="/css/custom.css">
+
+
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
@@ -114,8 +129,7 @@
                         <h1>Adapter Pattern</h1>
                         <h2 class="subheading"></h2>
                         <span class="meta">
-                            Posted by Max Lin on
-                            2021-06-27 <!--（
+                            <time datetime="2021-06-27">2021-06-27</time> <!--（
                             <span class="busuanzi-value" id="busuanzi_value_page_pv"></span> Views） -->
                         </span>
                     </div>
@@ -139,6 +153,9 @@
                 <span class="icon-bar"></span>
             </button>
             <a class="navbar-brand" href="/">Max&#39;s Blog</a>
+            <button type="button" class="theme-toggle theme-toggle-mobile visible-xs" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+            </button>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -152,9 +169,6 @@
                 <ul class="nav navbar-nav navbar-right">
                     <li>
                         <a href="/">Home</a>
-                    </li>
-                    <li>
-                        <a href="/travel/">Travel</a>
                     </li>
 
                     
@@ -171,18 +185,22 @@
 
                         
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
-                    
+                    <li class="hidden-xs">
+                        <button type="button" class="theme-toggle theme-toggle-desktop" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                            <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -190,6 +208,25 @@
     </div>
     <!-- /.container -->
 </nav>
+<script>
+    // Light/dark toggle: remember the choice and keep giscus comments in sync
+    (function () {
+        function apply(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+            }
+        }
+        [].forEach.call(document.querySelectorAll('.theme-toggle'), function (btn) {
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                apply(next);
+            });
+        });
+    })();
+</script>
 <script>
     // Drop Bootstarp low-performance Navbar
     // Use customize navbar with high-quality material design animation
@@ -233,9 +270,9 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h1>介紹</h1>
+                <h1 id="介紹">介紹</h1>
 <p>中譯為轉接器模式，是一種結構型的設計模式( Design Pattern )，而實際上就是一個轉接器概念，將兩個彼此不相容的類別藉由一個轉接器類別轉換使彼此達到相容，進而一起完成任務。</p>
-<h1>現實情境</h1>
+<h1 id="現實情境">現實情境</h1>
 <p>假設你有一台 PC 主機用了 <code>DVI</code> 連接螢幕，但某天螢幕壞了無法運作，幸運的是朋友最近要換螢幕所以決定把舊螢幕送你，不幸的是那個螢幕是 <code>HDMI</code> 接口，而你的主機也只能相容 <code>DVI</code> 接口<br>
 單兵如何處置？<br>
 .<br>
@@ -248,7 +285,7 @@
 <li>使用 <code>HDMI to DVI</code> 的轉接器</li>
 </ol>
 <p>該如何選擇？</p>
-<h1>把現實情境套用到軟體設計</h1>
+<h1 id="把現實情境套用到軟體設計">把現實情境套用到軟體設計</h1>
 <p>其實主機跟螢幕就是兩個不相容的類別，有發現什麼嗎？</p>
 <p>方法 1：需改動到現有主機類別內部的設計<br>
 方法 2：打掉重練，等於重新設計了一個符合 <code>DVI</code> 接口的螢幕類別<br>
@@ -256,7 +293,7 @@
 <p><code>OCP</code> 定義：對擴充開放對修改封閉，意思是我們應該在不修改既有程式的情況下去擴充新的功能。<br>
 看起來就只剩方法 3 了。<br>
 沒錯！它就是今天的主角 <strong>轉接器模式( Adapter Pattern )</strong></p>
-<h1>把軟體設計情境套用到實作</h1>
+<h1 id="把軟體設計情境套用到實作">把軟體設計情境套用到實作</h1>
 <p>首先，開啟 <code>Console Application</code> 專案<br>
 建立主機類別 <code>MyHost</code> 以及螢幕類別 <code>MyScreen</code></p>
 <h6 id="MyHost：只相容-DVI-接口並帶入建構式參數，設有Open方法">MyHost：只相容 DVI 接口並帶入建構式參數，設有Open方法</h6>
@@ -302,7 +339,7 @@
 <h3 id="這樣就實現轉接功能囉！">這樣就實現轉接功能囉！</h3>
 <h6 id="範例成員">範例成員</h6>
 <p><img src="https://i.imgur.com/hlcbTFM.png" alt=""></p>
-<h1>總結</h1>
+<h1 id="總結">總結</h1>
 <p>如此一來，我們只需建立 <code>Adapter</code> 類別即可完成轉接器功能，並不會更動到原有設計，也印證了前面說的 <code>OCP</code> 原則。</p>
 <p>範例原始碼：<a href="https://github.com/maxlin0523/AdapterPatternSample">https://github.com/maxlin0523/AdapterPatternSample</a></p>
 
@@ -334,22 +371,65 @@
                 <!-- disqus comment start -->
                 
                 <!-- disqus comment end -->
+
+                <!-- giscus comment start (GitHub Discussions) -->
+                
+                    <div class="comment" style="margin-top: 40px;">
+                        <script id="giscus-script" src="https://giscus.app/client.js"
+                            data-repo="maxlin0523/maxlin0523.github.io"
+                            data-repo-id="MDEwOlJlcG9zaXRvcnkzODkxNzY2MjM="
+                            data-category="Announcements"
+                            data-category-id="DIC_kwDOFzJdL84CN8KD"
+                            data-mapping="pathname"
+                            data-strict="1"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="top"
+                            data-theme="light"
+                            data-lang="zh-TW"
+                            data-loading="lazy"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                        <script>
+                            // giscus reads data-theme when it loads; match the current site theme
+                            document.getElementById('giscus-script').setAttribute('data-theme',
+                                document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+                        </script>
+                    </div>
+                
+                <!-- giscus comment end -->
             </div>
             
             <!-- Tabe of Content -->
-            <!-- Table of Contents 
+            <!-- Table of Contents: shown beside the post on wide screens once the header is scrolled past -->
 
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">Contents</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">介紹</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">現實情境</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">把現實情境套用到軟體設計</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">把軟體設計情境套用到實作</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#MyHost%EF%BC%9A%E5%8F%AA%E7%9B%B8%E5%AE%B9-DVI-%E6%8E%A5%E5%8F%A3%E4%B8%A6%E5%B8%B6%E5%85%A5%E5%BB%BA%E6%A7%8B%E5%BC%8F%E5%8F%83%E6%95%B8%EF%BC%8C%E8%A8%AD%E6%9C%89Open%E6%96%B9%E6%B3%95"><span class="toc-nav-number">4.0.0.0.0.1.</span> <span class="toc-nav-text">MyHost：只相容 DVI 接口並帶入建構式參數，設有Open方法</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#MyScreen%EF%BC%9A%E8%9E%A2%E5%B9%95%E7%82%BA-DVI-%E8%A6%8F%E6%A0%BC%EF%BC%8C%E8%A8%AD%E6%9C%89Connect%E6%96%B9%E6%B3%95"><span class="toc-nav-number">4.0.0.0.0.2.</span> <span class="toc-nav-text">MyScreen：螢幕為 DVI 規格，設有Connect方法</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#IDIV"><span class="toc-nav-number">4.0.0.0.0.3.</span> <span class="toc-nav-text">IDIV</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E8%BC%B8%E5%87%BA"><span class="toc-nav-number">4.0.0.0.0.4.</span> <span class="toc-nav-text">輸出</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#MyScreen-Connect-%E5%AF%A6%E4%BD%9C%E6%94%B9%E7%82%BA"><span class="toc-nav-number">4.0.0.0.0.5.</span> <span class="toc-nav-text">MyScreen Connect 實作改為</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E8%BC%B8%E5%87%BA-2"><span class="toc-nav-number">4.0.0.0.0.6.</span> <span class="toc-nav-text">輸出</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%A2%9E%E5%8A%A0-NewScreen-%E4%B8%A6%E4%B8%94%E7%82%BA-HDMI-%E8%A6%8F%E6%A0%BC%EF%BC%8C%E8%A8%AD%E6%9C%89%E6%96%B9%E6%B3%95-Connect"><span class="toc-nav-number">4.0.0.0.0.7.</span> <span class="toc-nav-text">增加 NewScreen 並且為 HDMI 規格，設有方法 Connect</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#IHDMI"><span class="toc-nav-number">4.0.0.0.0.8.</span> <span class="toc-nav-text">IHDMI</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E8%BC%B8%E5%87%BA-3"><span class="toc-nav-number">4.0.0.0.0.9.</span> <span class="toc-nav-text">輸出</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%BB%BA%E7%AB%8B-Adapter-%E9%A1%9E%E5%88%A5"><span class="toc-nav-number">4.0.0.0.0.10.</span> <span class="toc-nav-text">建立 Adapter 類別</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E8%BC%B8%E5%87%BA-4"><span class="toc-nav-number">4.0.0.0.0.11.</span> <span class="toc-nav-text">輸出</span></a></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%80%99%E6%A8%A3%E5%B0%B1%E5%AF%A6%E7%8F%BE%E8%BD%89%E6%8E%A5%E5%8A%9F%E8%83%BD%E5%9B%89%EF%BC%81"><span class="toc-nav-number">4.0.1.</span> <span class="toc-nav-text">這樣就實現轉接功能囉！</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E7%AF%84%E4%BE%8B%E6%88%90%E5%93%A1"><span class="toc-nav-number">4.0.1.0.0.1.</span> <span class="toc-nav-text">範例成員</span></a></li></ol></li></ol></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">總結</span></a></li></ol>
-        
-        </div>
-      </aside>
-    
- -->
+  <aside id="post-toc" class="post-toc" aria-label="Contents">
+    <strong class="post-toc-title">目錄</strong>
+    <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E4%BB%8B%E7%B4%B9"><span class="toc-nav-text">介紹</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E7%8F%BE%E5%AF%A6%E6%83%85%E5%A2%83"><span class="toc-nav-text">現實情境</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E6%8A%8A%E7%8F%BE%E5%AF%A6%E6%83%85%E5%A2%83%E5%A5%97%E7%94%A8%E5%88%B0%E8%BB%9F%E9%AB%94%E8%A8%AD%E8%A8%88"><span class="toc-nav-text">把現實情境套用到軟體設計</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E6%8A%8A%E8%BB%9F%E9%AB%94%E8%A8%AD%E8%A8%88%E6%83%85%E5%A2%83%E5%A5%97%E7%94%A8%E5%88%B0%E5%AF%A6%E4%BD%9C"><span class="toc-nav-text">把軟體設計情境套用到實作</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%80%99%E6%A8%A3%E5%B0%B1%E5%AF%A6%E7%8F%BE%E8%BD%89%E6%8E%A5%E5%8A%9F%E8%83%BD%E5%9B%89%EF%BC%81"><span class="toc-nav-text">這樣就實現轉接功能囉！</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E7%B8%BD%E7%B5%90"><span class="toc-nav-text">總結</span></a></li></ol>
+  </aside>
+  <script>
+  (function () {
+    var toc = document.getElementById('post-toc');
+    var header = document.querySelector('.intro-header');
+    var links = [].slice.call(toc.querySelectorAll('a.toc-nav-link[href^="#"]'));
+    var targets = links.map(function (a) {
+      return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    });
+    function update() {
+      var past = header ? header.getBoundingClientRect().bottom < 60 : true;
+      toc.classList.toggle('is-visible', past);
+      var current = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+  </script>
+
+
                 
             <!-- Sidebar Container -->
             <div class="
@@ -373,35 +453,9 @@
 
                 <!-- Friends Blog -->
                 
-                <hr>
-                <h5>推薦</h5>
-                <ul class="list-inline">
-
-                    
-                        <li><a href="https://www.ruanyifeng.com/blog/" target="_blank">阮一峰的网络日志</a></li>
-                    
-                        <li><a href="https://blog.darkthread.net/" target="_blank">黑暗執行緒</a></li>
-                    
-                        <li><a href="https://columns.chicken-house.net/categories/" target="_blank">安德魯的部落格</a></li>
-                    
-                        <li><a href="https://blog.yowko.com/" target="_blank">Yowko&#39;s Notes</a></li>
-                    
-                </ul>
-                
 
                  <!-- videos Blog -->
-                 
-                    <hr>
-                    <h5>好視頻</h5>
-                    <ul class="list-inline">
-    
-                        
-                            <li><a href="https://www.youtube.com/c/HackBear%E6%B3%B0%E7%91%9E">HackBear 泰瑞</a></li>
-                        
-                            <li><a href="https://www.youtube.com/channel/UC7GawUG3AC47M5gJZsvyflg">Untyped 對啊我是工程師</a></li>
-                        
-                    </ul>
-                                    
+                                     
             </div>
         </div>
     </div>

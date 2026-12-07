@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-TW">
 
 <!-- Head tag -->
 <head>
     <meta charset="utf-8">
+    <!-- Apply the saved (or system) light/dark theme before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,6 +82,11 @@
 <link rel="stylesheet" href="/css/toc.css">
 
 
+    <!-- Site overrides: contrast and light/dark theme (keep last) -->
+    
+<link rel="stylesheet" href="/css/custom.css">
+
+
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
@@ -130,6 +145,9 @@
                 <span class="icon-bar"></span>
             </button>
             <a class="navbar-brand" href="/">Max&#39;s Blog</a>
+            <button type="button" class="theme-toggle theme-toggle-mobile visible-xs" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+            </button>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -143,9 +161,6 @@
                 <ul class="nav navbar-nav navbar-right">
                     <li>
                         <a href="/">Home</a>
-                    </li>
-                    <li>
-                        <a href="/travel/">Travel</a>
                     </li>
 
                     
@@ -162,18 +177,22 @@
 
                         
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
-                    
+                    <li class="hidden-xs">
+                        <button type="button" class="theme-toggle theme-toggle-desktop" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                            <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -181,6 +200,25 @@
     </div>
     <!-- /.container -->
 </nav>
+<script>
+    // Light/dark toggle: remember the choice and keep giscus comments in sync
+    (function () {
+        function apply(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+            }
+        }
+        [].forEach.call(document.querySelectorAll('.theme-toggle'), function (btn) {
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                apply(next);
+            });
+        });
+    })();
+</script>
 <script>
     // Drop Bootstarp low-performance Navbar
     // Use customize navbar with high-quality material design animation
@@ -233,12 +271,12 @@
 <style>
     .section-tabs { display: flex; gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; }
     .section-tabs a {
-        display: inline-block; padding: 10px 22px; border: 1px solid #ddd; border-radius: 999px;
-        font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #404040; text-decoration: none;
+        display: inline-block; padding: 10px 22px; border: 1px solid var(--border, #ddd); border-radius: 999px;
+        font-size: 15px; font-weight: 700; letter-spacing: 1px; color: var(--text, #404040); text-decoration: none;
         transition: all .2s;
     }
-    .section-tabs a:hover { border-color: #404040; text-decoration: none; }
-    .section-tabs a.active { background: #404040; border-color: #404040; color: #fff; }
+    .section-tabs a:hover { border-color: var(--text, #404040); text-decoration: none; }
+    .section-tabs a.active { background: var(--heading, #404040); border-color: var(--heading, #404040); color: var(--bg, #fff); }
     @media (max-width: 767px) { .section-tabs { margin-top: 20px; } }
 </style>
 <ul class="section-tabs">
@@ -265,8 +303,7 @@
     </a>
     
         <p class="post-meta" style="margin: 10px 0;">
-            Posted by Max Lin on
-            2025-03-23
+            <time datetime="2025-03-23">2025-03-23</time>
         </p>
         <div class="tags">
             
@@ -302,8 +339,7 @@ Tuple
     </a>
     
         <p class="post-meta" style="margin: 10px 0;">
-            Posted by Max Lin on
-            2024-01-05
+            <time datetime="2024-01-05">2024-01-05</time>
         </p>
         <div class="tags">
             
@@ -332,8 +368,7 @@ Tuple
     </a>
     
         <p class="post-meta" style="margin: 10px 0;">
-            Posted by Max Lin on
-            2023-11-22
+            <time datetime="2023-11-22">2023-11-22</time>
         </p>
         <div class="tags">
             
@@ -363,8 +398,7 @@ Tuple
     </a>
     
         <p class="post-meta" style="margin: 10px 0;">
-            Posted by Max Lin on
-            2023-11-21
+            <time datetime="2023-11-21">2023-11-21</time>
         </p>
         <div class="tags">
             
@@ -394,8 +428,7 @@ primary
     </a>
     
         <p class="post-meta" style="margin: 10px 0;">
-            Posted by Max Lin on
-            2023-11-21
+            <time datetime="2023-11-21">2023-11-21</time>
         </p>
         <div class="tags">
             
@@ -423,8 +456,7 @@ primary
     </a>
     
         <p class="post-meta" style="margin: 10px 0;">
-            Posted by Max Lin on
-            2023-02-11
+            <time datetime="2023-02-11">2023-02-11</time>
         </p>
         <div class="tags">
             
@@ -457,8 +489,7 @@ primary
     </a>
     
         <p class="post-meta" style="margin: 10px 0;">
-            Posted by Max Lin on
-            2023-02-11
+            <time datetime="2023-02-11">2023-02-11</time>
         </p>
         <div class="tags">
             
@@ -492,8 +523,7 @@ primary
     </a>
     
         <p class="post-meta" style="margin: 10px 0;">
-            Posted by Max Lin on
-            2023-01-12
+            <time datetime="2023-01-12">2023-01-12</time>
         </p>
         <div class="tags">
             
@@ -519,8 +549,7 @@ primary
     </a>
     
         <p class="post-meta" style="margin: 10px 0;">
-            Posted by Max Lin on
-            2022-11-15
+            <time datetime="2022-11-15">2022-11-15</time>
         </p>
         <div class="tags">
             
@@ -552,8 +581,7 @@ primary
     </a>
     
         <p class="post-meta" style="margin: 10px 0;">
-            Posted by Max Lin on
-            2022-11-13
+            <time datetime="2022-11-13">2022-11-13</time>
         </p>
         <div class="tags">
             
@@ -683,17 +711,17 @@ primary
     <div class="tags">
         
             
+        
+            
             <a href="/tags/#Debug" title="Debug" rel="2">Debug</a>
             
         
             
         
             
-        
-            
-        
-            
             <a href="/tags/#General" title="General" rel="6">General</a>
+            
+        
             
         
             

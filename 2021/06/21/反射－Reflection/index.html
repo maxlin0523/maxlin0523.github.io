@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-TW">
 
 <!-- Head tag -->
 <head>
     <meta charset="utf-8">
+    <!-- Apply the saved (or system) light/dark theme before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,6 +82,11 @@
 <link rel="stylesheet" href="/css/toc.css">
 
 
+    <!-- Site overrides: contrast and light/dark theme (keep last) -->
+    
+<link rel="stylesheet" href="/css/custom.css">
+
+
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
@@ -114,8 +129,7 @@
                         <h1>C# Reflection</h1>
                         <h2 class="subheading"></h2>
                         <span class="meta">
-                            Posted by Max Lin on
-                            2021-06-21 <!--（
+                            <time datetime="2021-06-21">2021-06-21</time> <!--（
                             <span class="busuanzi-value" id="busuanzi_value_page_pv"></span> Views） -->
                         </span>
                     </div>
@@ -139,6 +153,9 @@
                 <span class="icon-bar"></span>
             </button>
             <a class="navbar-brand" href="/">Max&#39;s Blog</a>
+            <button type="button" class="theme-toggle theme-toggle-mobile visible-xs" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+            </button>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -152,9 +169,6 @@
                 <ul class="nav navbar-nav navbar-right">
                     <li>
                         <a href="/">Home</a>
-                    </li>
-                    <li>
-                        <a href="/travel/">Travel</a>
                     </li>
 
                     
@@ -171,18 +185,22 @@
 
                         
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
-                    
+                    <li class="hidden-xs">
+                        <button type="button" class="theme-toggle theme-toggle-desktop" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                            <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -190,6 +208,25 @@
     </div>
     <!-- /.container -->
 </nav>
+<script>
+    // Light/dark toggle: remember the choice and keep giscus comments in sync
+    (function () {
+        function apply(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+            }
+        }
+        [].forEach.call(document.querySelectorAll('.theme-toggle'), function (btn) {
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                apply(next);
+            });
+        });
+    })();
+</script>
 <script>
     // Drop Bootstarp low-performance Navbar
     // Use customize navbar with high-quality material design animation
@@ -233,14 +270,14 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h1>介紹</h1>
+                <h1 id="介紹">介紹</h1>
 <p>反射 (Reflection) 會提供 <code>Type</code> 型別的物件，用來封裝組件、模組和型別。您可以使用反射來動態建立型別的執行個體、將型別繫結至現有物件，或從現有物件取得型別，並叫用其方法或存取其欄位和屬性（<a href="https://docs.microsoft.com/zh-tw/previous-versions/ms173183(v=vs.80)?redirectedfrom=MSDN">出自MSDN</a>）</p>
 <p>簡單來說</p>
 <p>只要把類別物件轉換成 <code>Type</code> 型別，藉由 <code>Type</code> 型別，可以反射出類別物件本身或其內部成員的各種資訊。例如：方法、屬性、欄位、建構式、資料型態、存取修飾詞（如 <code>public</code>/<code>private</code> ）．．．等，如果是透過實體物件轉換的情況，實體物件成員的賦值也是可以取得的。<br>
 總之，在這個物件能呼叫到的成員大都可以透過反射取得，甚至無法直接呼叫的私有成員也可以。</p>
 <p>可以看到 <code>Type</code> 提供的屬性數量（多到爆XD），若要反射出那麼多的資訊，勢必會犧牲掉效能，就好比你需要查某個生字的單詞造句，所以需要利用一本字典查詢，但那本字典同時也建了所有生字的單詞造句供你使用。</p>
 <p>效能問題可<a href="https://www.gushiciku.cn/pl/2s9p/zh-tw">參考</a></p>
-<h1>基本範例</h1>
+<h1 id="基本範例">基本範例</h1>
 <h6 id="定義一個要測試的類別，有公開屬性、公開方法、私有方法">定義一個要測試的類別，有公開屬性、公開方法、私有方法</h6>
 <p><img src="https://i.imgur.com/ks8XFUa.png" alt=""></p>
 <h6 id="反射類別內所有公開屬性">反射類別內所有公開屬性</h6>
@@ -256,7 +293,7 @@
 <img src="https://i.imgur.com/U18dg0c.png" alt=""></p>
 <p>如此一來就能輕鬆反射出非公開方法！<br>
 當然，想要哪些存取範圍都可以自定義 Bindflags 參數去搜尋，詳細請<a href="https://blog.csdn.net/qq_32452623/article/details/53401890">參考</a></p>
-<h1>應用範例(使用SQL Server)</h1>
+<h1 id="應用範例-使用SQL-Server">應用範例(使用SQL Server)</h1>
 <p>當我們使用 Dapper 做 CRUD 時，常常需要組裝 SQL 語法參數，而當要做的資料表或資料表欄位很多時，就會覺得很麻煩要一個個打上去，這時候就是使用反射的時機<br>
 直接開始實作！</p>
 <h6 id="定義要測試的資料表">定義要測試的資料表</h6>
@@ -287,7 +324,7 @@
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">新增</span><br><span class="line">INSERT INTO dbo.NBA</span><br><span class="line">(</span><br><span class="line">PlayerName,</span><br><span class="line">PlayerNumber,</span><br><span class="line">LeagueTeam,</span><br><span class="line">Position</span><br><span class="line">)</span><br><span class="line">VALUES</span><br><span class="line">(</span><br><span class="line">@PlayerName,</span><br><span class="line">@PlayerNumber,</span><br><span class="line">@LeagueTeam,</span><br><span class="line">@Position</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">查詢</span><br><span class="line">SELECT</span><br><span class="line">PlayerName,</span><br><span class="line">PlayerNumber,</span><br><span class="line">LeagueTeam,</span><br><span class="line">Position</span><br><span class="line">FROM dbo.NBA</span><br><span class="line">WHERE LeagueTeam = @LeagueTeam</span><br><span class="line"></span><br><span class="line">修改</span><br><span class="line">UPDATE dbo.NBA</span><br><span class="line">SET</span><br><span class="line">LeagueTeam = @LeagueTeam,</span><br><span class="line">Position = @Position</span><br><span class="line">WHERE PlayerName = @PlayerName</span><br><span class="line">AND PlayerNumber = @PlayerNumber</span><br><span class="line"></span><br><span class="line">刪除</span><br><span class="line">DELETE FROM dbo.NBA</span><br><span class="line">WHERE PlayerName = @PlayerName</span><br></pre></td></tr></table></figure>
 <p>範例原始碼：<a href="https://github.com/maxlin0523/ReflectionSample">https://github.com/maxlin0523/ReflectionSample</a></p>
 <p>還可參考另一篇<a href="https://maxlin0523.github.io/2021/05/16/%E5%88%86%E5%B1%A4%E6%9E%B6%E6%A7%8B%EF%BC%8DLayered%20Architecture/">分層架構</a>， <code>Repository</code> 層就是應用 <code>Dapper</code> + <code>Reflection</code> 。</p>
-<h1>參考</h1>
+<h1 id="參考">參考</h1>
 <p><a href="https://www.runoob.com/csharp/csharp-reflection.html">C# 反射（Reflection）</a></p>
 
                 
@@ -318,22 +355,65 @@
                 <!-- disqus comment start -->
                 
                 <!-- disqus comment end -->
+
+                <!-- giscus comment start (GitHub Discussions) -->
+                
+                    <div class="comment" style="margin-top: 40px;">
+                        <script id="giscus-script" src="https://giscus.app/client.js"
+                            data-repo="maxlin0523/maxlin0523.github.io"
+                            data-repo-id="MDEwOlJlcG9zaXRvcnkzODkxNzY2MjM="
+                            data-category="Announcements"
+                            data-category-id="DIC_kwDOFzJdL84CN8KD"
+                            data-mapping="pathname"
+                            data-strict="1"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="top"
+                            data-theme="light"
+                            data-lang="zh-TW"
+                            data-loading="lazy"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                        <script>
+                            // giscus reads data-theme when it loads; match the current site theme
+                            document.getElementById('giscus-script').setAttribute('data-theme',
+                                document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+                        </script>
+                    </div>
+                
+                <!-- giscus comment end -->
             </div>
             
             <!-- Tabe of Content -->
-            <!-- Table of Contents 
+            <!-- Table of Contents: shown beside the post on wide screens once the header is scrolled past -->
 
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">Contents</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">介紹</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">基本範例</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%AE%9A%E7%BE%A9%E4%B8%80%E5%80%8B%E8%A6%81%E6%B8%AC%E8%A9%A6%E7%9A%84%E9%A1%9E%E5%88%A5%EF%BC%8C%E6%9C%89%E5%85%AC%E9%96%8B%E5%B1%AC%E6%80%A7%E3%80%81%E5%85%AC%E9%96%8B%E6%96%B9%E6%B3%95%E3%80%81%E7%A7%81%E6%9C%89%E6%96%B9%E6%B3%95"><span class="toc-nav-number">2.0.0.0.0.1.</span> <span class="toc-nav-text">定義一個要測試的類別，有公開屬性、公開方法、私有方法</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%8F%8D%E5%B0%84%E9%A1%9E%E5%88%A5%E5%85%A7%E6%89%80%E6%9C%89%E5%85%AC%E9%96%8B%E5%B1%AC%E6%80%A7"><span class="toc-nav-number">2.0.0.0.0.2.</span> <span class="toc-nav-text">反射類別內所有公開屬性</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%8F%8D%E5%B0%84%E9%A1%9E%E5%88%A5%E5%85%A7%E6%89%80%E6%9C%89%E5%85%AC%E9%96%8B%E6%96%B9%E6%B3%95"><span class="toc-nav-number">2.0.0.0.0.3.</span> <span class="toc-nav-text">反射類別內所有公開方法</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E9%A9%97%E8%AD%89%E5%AE%9A%E7%BE%A9%E7%9A%84%E5%85%AC%E9%96%8B%E6%88%90%E5%93%A1%E5%92%8C%E5%8F%8D%E5%B0%84%E6%98%AF%E5%90%A6%E4%B8%80%E6%A8%A3"><span class="toc-nav-number">2.0.0.0.0.4.</span> <span class="toc-nav-text">驗證定義的公開成員和反射是否一樣</span></a></li></ol></li></ol></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">應用範例(使用SQL Server)</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%AE%9A%E7%BE%A9%E8%A6%81%E6%B8%AC%E8%A9%A6%E7%9A%84%E8%B3%87%E6%96%99%E8%A1%A8"><span class="toc-nav-number">3.0.0.0.0.1.</span> <span class="toc-nav-text">定義要測試的資料表</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%90%8D%E7%A8%B1%EF%BC%9ANBA"><span class="toc-nav-number">3.0.0.0.0.2.</span> <span class="toc-nav-text">名稱：NBA</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E6%AC%84%E4%BD%8D%EF%BC%9APlayerName%E3%80%81PlayerNumber%E3%80%81LeagueTeam%E3%80%81Position"><span class="toc-nav-number">3.0.0.0.0.3.</span> <span class="toc-nav-text">欄位：PlayerName、PlayerNumber、LeagueTeam、Position</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E6%88%91%E5%80%91%E5%8F%AF%E4%BB%A5%E5%AE%9A%E7%BE%A9%E4%B8%80%E5%80%8B%E9%A1%9E%E5%88%A5%E8%88%87%E8%B3%87%E6%96%99%E8%A1%A8%E5%90%8D%E7%A8%B1%E6%AC%84%E4%BD%8D%E4%B8%80%E8%87%B4"><span class="toc-nav-number">3.0.0.0.0.4.</span> <span class="toc-nav-text">我們可以定義一個類別與資料表名稱欄位一致</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%BB%BA%E7%AB%8B%EF%BC%88-SqlCommand-cs-%EF%BC%89"><span class="toc-nav-number">3.0.0.0.0.5.</span> <span class="toc-nav-text">建立（ SqlCommand.cs ）</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#Insert"><span class="toc-nav-number">3.0.0.0.0.6.</span> <span class="toc-nav-text">Insert</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#Select"><span class="toc-nav-number">3.0.0.0.0.7.</span> <span class="toc-nav-text">Select</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#Update"><span class="toc-nav-number">3.0.0.0.0.8.</span> <span class="toc-nav-text">Update</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#Delete"><span class="toc-nav-number">3.0.0.0.0.9.</span> <span class="toc-nav-text">Delete</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E6%B8%AC%E8%A9%A6"><span class="toc-nav-number">3.0.0.0.0.10.</span> <span class="toc-nav-text">測試</span></a></li></ol></li></ol></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">參考</span></a></li></ol>
-        
-        </div>
-      </aside>
-    
- -->
+  <aside id="post-toc" class="post-toc" aria-label="Contents">
+    <strong class="post-toc-title">目錄</strong>
+    <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E4%BB%8B%E7%B4%B9"><span class="toc-nav-text">介紹</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E5%9F%BA%E6%9C%AC%E7%AF%84%E4%BE%8B"><span class="toc-nav-text">基本範例</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E6%87%89%E7%94%A8%E7%AF%84%E4%BE%8B-%E4%BD%BF%E7%94%A8SQL-Server"><span class="toc-nav-text">應用範例(使用SQL Server)</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-text">參考</span></a></li></ol>
+  </aside>
+  <script>
+  (function () {
+    var toc = document.getElementById('post-toc');
+    var header = document.querySelector('.intro-header');
+    var links = [].slice.call(toc.querySelectorAll('a.toc-nav-link[href^="#"]'));
+    var targets = links.map(function (a) {
+      return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    });
+    function update() {
+      var past = header ? header.getBoundingClientRect().bottom < 60 : true;
+      toc.classList.toggle('is-visible', past);
+      var current = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+  </script>
+
+
                 
             <!-- Sidebar Container -->
             <div class="
@@ -357,35 +437,9 @@
 
                 <!-- Friends Blog -->
                 
-                <hr>
-                <h5>推薦</h5>
-                <ul class="list-inline">
-
-                    
-                        <li><a href="https://www.ruanyifeng.com/blog/" target="_blank">阮一峰的网络日志</a></li>
-                    
-                        <li><a href="https://blog.darkthread.net/" target="_blank">黑暗執行緒</a></li>
-                    
-                        <li><a href="https://columns.chicken-house.net/categories/" target="_blank">安德魯的部落格</a></li>
-                    
-                        <li><a href="https://blog.yowko.com/" target="_blank">Yowko&#39;s Notes</a></li>
-                    
-                </ul>
-                
 
                  <!-- videos Blog -->
-                 
-                    <hr>
-                    <h5>好視頻</h5>
-                    <ul class="list-inline">
-    
-                        
-                            <li><a href="https://www.youtube.com/c/HackBear%E6%B3%B0%E7%91%9E">HackBear 泰瑞</a></li>
-                        
-                            <li><a href="https://www.youtube.com/channel/UC7GawUG3AC47M5gJZsvyflg">Untyped 對啊我是工程師</a></li>
-                        
-                    </ul>
-                                    
+                                     
             </div>
         </div>
     </div>

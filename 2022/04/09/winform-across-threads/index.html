@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-TW">
 
 <!-- Head tag -->
 <head>
     <meta charset="utf-8">
+    <!-- Apply the saved (or system) light/dark theme before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,6 +82,11 @@
 <link rel="stylesheet" href="/css/toc.css">
 
 
+    <!-- Site overrides: contrast and light/dark theme (keep last) -->
+    
+<link rel="stylesheet" href="/css/custom.css">
+
+
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
@@ -114,8 +129,7 @@
                         <h1>Winform 控制項跨執行緒作業無效</h1>
                         <h2 class="subheading"></h2>
                         <span class="meta">
-                            Posted by Max Lin on
-                            2022-04-09 <!--（
+                            <time datetime="2022-04-09">2022-04-09</time> <!--（
                             <span class="busuanzi-value" id="busuanzi_value_page_pv"></span> Views） -->
                         </span>
                     </div>
@@ -139,6 +153,9 @@
                 <span class="icon-bar"></span>
             </button>
             <a class="navbar-brand" href="/">Max&#39;s Blog</a>
+            <button type="button" class="theme-toggle theme-toggle-mobile visible-xs" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+            </button>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -152,9 +169,6 @@
                 <ul class="nav navbar-nav navbar-right">
                     <li>
                         <a href="/">Home</a>
-                    </li>
-                    <li>
-                        <a href="/travel/">Travel</a>
                     </li>
 
                     
@@ -171,18 +185,22 @@
 
                         
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
-                    
+                    <li class="hidden-xs">
+                        <button type="button" class="theme-toggle theme-toggle-desktop" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                            <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -190,6 +208,25 @@
     </div>
     <!-- /.container -->
 </nav>
+<script>
+    // Light/dark toggle: remember the choice and keep giscus comments in sync
+    (function () {
+        function apply(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+            }
+        }
+        [].forEach.call(document.querySelectorAll('.theme-toggle'), function (btn) {
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                apply(next);
+            });
+        });
+    })();
+</script>
 <script>
     // Drop Bootstarp low-performance Navbar
     // Use customize navbar with high-quality material design animation
@@ -285,22 +322,65 @@
                 <!-- disqus comment start -->
                 
                 <!-- disqus comment end -->
+
+                <!-- giscus comment start (GitHub Discussions) -->
+                
+                    <div class="comment" style="margin-top: 40px;">
+                        <script id="giscus-script" src="https://giscus.app/client.js"
+                            data-repo="maxlin0523/maxlin0523.github.io"
+                            data-repo-id="MDEwOlJlcG9zaXRvcnkzODkxNzY2MjM="
+                            data-category="Announcements"
+                            data-category-id="DIC_kwDOFzJdL84CN8KD"
+                            data-mapping="pathname"
+                            data-strict="1"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="top"
+                            data-theme="light"
+                            data-lang="zh-TW"
+                            data-loading="lazy"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                        <script>
+                            // giscus reads data-theme when it loads; match the current site theme
+                            document.getElementById('giscus-script').setAttribute('data-theme',
+                                document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+                        </script>
+                    </div>
+                
+                <!-- giscus comment end -->
             </div>
             
             <!-- Tabe of Content -->
-            <!-- Table of Contents 
+            <!-- Table of Contents: shown beside the post on wide screens once the header is scrolled past -->
 
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">Contents</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%A4%BA%E4%BE%8B"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">示例</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E8%A7%A3%E6%B1%BA%E6%96%B9%E5%BC%8F"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">解決方式</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">參考</span></a></li></ol>
-        
-        </div>
-      </aside>
-    
- -->
+  <aside id="post-toc" class="post-toc" aria-label="Contents">
+    <strong class="post-toc-title">目錄</strong>
+    <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%A4%BA%E4%BE%8B"><span class="toc-nav-text">示例</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E8%A7%A3%E6%B1%BA%E6%96%B9%E5%BC%8F"><span class="toc-nav-text">解決方式</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-text">參考</span></a></li></ol>
+  </aside>
+  <script>
+  (function () {
+    var toc = document.getElementById('post-toc');
+    var header = document.querySelector('.intro-header');
+    var links = [].slice.call(toc.querySelectorAll('a.toc-nav-link[href^="#"]'));
+    var targets = links.map(function (a) {
+      return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    });
+    function update() {
+      var past = header ? header.getBoundingClientRect().bottom < 60 : true;
+      toc.classList.toggle('is-visible', past);
+      var current = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+  </script>
+
+
                 
             <!-- Sidebar Container -->
             <div class="
@@ -324,35 +404,9 @@
 
                 <!-- Friends Blog -->
                 
-                <hr>
-                <h5>推薦</h5>
-                <ul class="list-inline">
-
-                    
-                        <li><a href="https://www.ruanyifeng.com/blog/" target="_blank">阮一峰的网络日志</a></li>
-                    
-                        <li><a href="https://blog.darkthread.net/" target="_blank">黑暗執行緒</a></li>
-                    
-                        <li><a href="https://columns.chicken-house.net/categories/" target="_blank">安德魯的部落格</a></li>
-                    
-                        <li><a href="https://blog.yowko.com/" target="_blank">Yowko&#39;s Notes</a></li>
-                    
-                </ul>
-                
 
                  <!-- videos Blog -->
-                 
-                    <hr>
-                    <h5>好視頻</h5>
-                    <ul class="list-inline">
-    
-                        
-                            <li><a href="https://www.youtube.com/c/HackBear%E6%B3%B0%E7%91%9E">HackBear 泰瑞</a></li>
-                        
-                            <li><a href="https://www.youtube.com/channel/UC7GawUG3AC47M5gJZsvyflg">Untyped 對啊我是工程師</a></li>
-                        
-                    </ul>
-                                    
+                                     
             </div>
         </div>
     </div>

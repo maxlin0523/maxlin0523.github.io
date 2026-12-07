@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-TW">
 
 <!-- Head tag -->
 <head>
     <meta charset="utf-8">
+    <!-- Apply the saved (or system) light/dark theme before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,6 +82,11 @@
 <link rel="stylesheet" href="/css/toc.css">
 
 
+    <!-- Site overrides: contrast and light/dark theme (keep last) -->
+    
+<link rel="stylesheet" href="/css/custom.css">
+
+
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
@@ -114,8 +129,7 @@
                         <h1>Microservices Pattern</h1>
                         <h2 class="subheading"></h2>
                         <span class="meta">
-                            Posted by Max Lin on
-                            2022-11-13 <!--（
+                            <time datetime="2022-11-13">2022-11-13</time> <!--（
                             <span class="busuanzi-value" id="busuanzi_value_page_pv"></span> Views） -->
                         </span>
                     </div>
@@ -139,6 +153,9 @@
                 <span class="icon-bar"></span>
             </button>
             <a class="navbar-brand" href="/">Max&#39;s Blog</a>
+            <button type="button" class="theme-toggle theme-toggle-mobile visible-xs" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+            </button>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -152,9 +169,6 @@
                 <ul class="nav navbar-nav navbar-right">
                     <li>
                         <a href="/">Home</a>
-                    </li>
-                    <li>
-                        <a href="/travel/">Travel</a>
                     </li>
 
                     
@@ -171,18 +185,22 @@
 
                         
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
-                    
+                    <li class="hidden-xs">
+                        <button type="button" class="theme-toggle theme-toggle-desktop" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                            <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -190,6 +208,25 @@
     </div>
     <!-- /.container -->
 </nav>
+<script>
+    // Light/dark toggle: remember the choice and keep giscus comments in sync
+    (function () {
+        function apply(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+            }
+        }
+        [].forEach.call(document.querySelectorAll('.theme-toggle'), function (btn) {
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                apply(next);
+            });
+        });
+    })();
+</script>
 <script>
     // Drop Bootstarp low-performance Navbar
     // Use customize navbar with high-quality material design animation
@@ -340,22 +377,65 @@
                 <!-- disqus comment start -->
                 
                 <!-- disqus comment end -->
+
+                <!-- giscus comment start (GitHub Discussions) -->
+                
+                    <div class="comment" style="margin-top: 40px;">
+                        <script id="giscus-script" src="https://giscus.app/client.js"
+                            data-repo="maxlin0523/maxlin0523.github.io"
+                            data-repo-id="MDEwOlJlcG9zaXRvcnkzODkxNzY2MjM="
+                            data-category="Announcements"
+                            data-category-id="DIC_kwDOFzJdL84CN8KD"
+                            data-mapping="pathname"
+                            data-strict="1"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="top"
+                            data-theme="light"
+                            data-lang="zh-TW"
+                            data-loading="lazy"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                        <script>
+                            // giscus reads data-theme when it loads; match the current site theme
+                            document.getElementById('giscus-script').setAttribute('data-theme',
+                                document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+                        </script>
+                    </div>
+                
+                <!-- giscus comment end -->
             </div>
             
             <!-- Tabe of Content -->
-            <!-- Table of Contents 
+            <!-- Table of Contents: shown beside the post on wide screens once the header is scrolled past -->
 
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">Contents</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E4%BD%95%E8%AC%82%E4%B8%80%E7%B5%84%E6%9C%8D%E5%8B%99"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">何謂一組服務</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#X%EF%BC%9A%E5%9C%A8%E5%A4%9A%E5%80%8B%E5%AF%A6%E4%BE%8B%E4%B9%8B%E9%96%93%E5%AF%A6%E7%8F%BE%E8%AB%8B%E6%B1%82%E7%9A%84%E8%B2%A0%E8%BC%89%E5%B9%B3%E8%A1%A1"><span class="toc-nav-number">1.1.</span> <span class="toc-nav-text">Ｘ：在多個實例之間實現請求的負載平衡</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#Y%EF%BC%9A%E6%A0%B9%E6%93%9A%E5%8A%9F%E8%83%BD%E5%B0%87%E6%87%89%E7%94%A8%E7%A8%8B%E5%BC%8F%E6%8B%86%E5%88%86"><span class="toc-nav-number">1.2.</span> <span class="toc-nav-text">Ｙ：根據功能將應用程式拆分</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#Z%EF%BC%9A%E6%A0%B9%E6%93%9A%E8%AB%8B%E6%B1%82%E7%9A%84%E5%B1%AC%E6%80%A7%E8%B7%AF%E7%94%B1"><span class="toc-nav-number">1.3.</span> <span class="toc-nav-text">Ｚ：根據請求的屬性路由</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E7%B5%90%E5%90%88"><span class="toc-nav-number">1.4.</span> <span class="toc-nav-text">結合</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%89%B9%E6%80%A7%EF%BC%9A"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">特性：</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%84%AA%E5%8B%A2"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">優勢</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E4%BD%BF%E5%A4%A7%E5%9E%8B%E8%A4%87%E9%9B%9C%E7%9A%84%E6%87%89%E7%94%A8%E7%A8%8B%E5%BC%8F%E5%8F%AF%E4%BB%A5-CI-CD"><span class="toc-nav-number">3.1.</span> <span class="toc-nav-text">使大型複雜的應用程式可以 CI&#x2F;CD</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E6%AF%8F%E5%80%8B%E6%9C%8D%E5%8B%99%E7%9B%B8%E5%B0%8D%E8%BC%83%E5%B0%8F%EF%BC%8C%E5%AE%B9%E6%98%93%E7%B6%AD%E8%AD%B7"><span class="toc-nav-number">3.2.</span> <span class="toc-nav-text">每個服務相對較小，容易維護</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E6%9C%8D%E5%8B%99%E5%8F%AF%E4%BB%A5%E7%8D%A8%E7%AB%8B%E6%93%B4%E5%B1%95%E6%88%96%E9%83%A8%E5%B1%AC"><span class="toc-nav-number">3.3.</span> <span class="toc-nav-text">服務可以獨立擴展或部屬</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E6%9B%B4%E5%AE%B9%E6%98%93%E6%8E%A1%E7%B4%8D%E6%96%B0%E7%9A%84%E6%8A%80%E8%A1%93"><span class="toc-nav-number">3.4.</span> <span class="toc-nav-text">更容易採納新的技術</span></a></li><li class="toc-nav-item toc-nav-level-4"><a class="toc-nav-link" href="#%E6%9B%B4%E5%A5%BD%E7%9A%84%E5%AE%B9%E9%8C%AF%E6%80%A7"><span class="toc-nav-number">3.5.</span> <span class="toc-nav-text">更好的容錯性</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%8A%A3%E5%8B%A2"><span class="toc-nav-number"></span> <span class="toc-nav-text">劣勢</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">參考</span></a></li></ol>
-        
-        </div>
-      </aside>
-    
- -->
+  <aside id="post-toc" class="post-toc" aria-label="Contents">
+    <strong class="post-toc-title">目錄</strong>
+    <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E4%BD%95%E8%AC%82%E4%B8%80%E7%B5%84%E6%9C%8D%E5%8B%99"><span class="toc-nav-text">何謂一組服務</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%89%B9%E6%80%A7%EF%BC%9A"><span class="toc-nav-text">特性：</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%84%AA%E5%8B%A2"><span class="toc-nav-text">優勢</span></a></li></ol></li><li class="toc-nav-item toc-nav-level-2"><a class="toc-nav-link" href="#%E5%8A%A3%E5%8B%A2"><span class="toc-nav-text">劣勢</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-text">參考</span></a></li></ol>
+  </aside>
+  <script>
+  (function () {
+    var toc = document.getElementById('post-toc');
+    var header = document.querySelector('.intro-header');
+    var links = [].slice.call(toc.querySelectorAll('a.toc-nav-link[href^="#"]'));
+    var targets = links.map(function (a) {
+      return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    });
+    function update() {
+      var past = header ? header.getBoundingClientRect().bottom < 60 : true;
+      toc.classList.toggle('is-visible', past);
+      var current = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+  </script>
+
+
                 
             <!-- Sidebar Container -->
             <div class="
@@ -379,35 +459,9 @@
 
                 <!-- Friends Blog -->
                 
-                <hr>
-                <h5>推薦</h5>
-                <ul class="list-inline">
-
-                    
-                        <li><a href="https://www.ruanyifeng.com/blog/" target="_blank">阮一峰的网络日志</a></li>
-                    
-                        <li><a href="https://blog.darkthread.net/" target="_blank">黑暗執行緒</a></li>
-                    
-                        <li><a href="https://columns.chicken-house.net/categories/" target="_blank">安德魯的部落格</a></li>
-                    
-                        <li><a href="https://blog.yowko.com/" target="_blank">Yowko&#39;s Notes</a></li>
-                    
-                </ul>
-                
 
                  <!-- videos Blog -->
-                 
-                    <hr>
-                    <h5>好視頻</h5>
-                    <ul class="list-inline">
-    
-                        
-                            <li><a href="https://www.youtube.com/c/HackBear%E6%B3%B0%E7%91%9E">HackBear 泰瑞</a></li>
-                        
-                            <li><a href="https://www.youtube.com/channel/UC7GawUG3AC47M5gJZsvyflg">Untyped 對啊我是工程師</a></li>
-                        
-                    </ul>
-                                    
+                                     
             </div>
         </div>
     </div>

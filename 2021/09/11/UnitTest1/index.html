@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-TW">
 
 <!-- Head tag -->
 <head>
     <meta charset="utf-8">
+    <!-- Apply the saved (or system) light/dark theme before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,6 +82,11 @@
 <link rel="stylesheet" href="/css/toc.css">
 
 
+    <!-- Site overrides: contrast and light/dark theme (keep last) -->
+    
+<link rel="stylesheet" href="/css/custom.css">
+
+
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
@@ -116,8 +131,7 @@
                         <h1>UnitTest</h1>
                         <h2 class="subheading"></h2>
                         <span class="meta">
-                            Posted by Max Lin on
-                            2021-09-11 <!--（
+                            <time datetime="2021-09-11">2021-09-11</time> <!--（
                             <span class="busuanzi-value" id="busuanzi_value_page_pv"></span> Views） -->
                         </span>
                     </div>
@@ -141,6 +155,9 @@
                 <span class="icon-bar"></span>
             </button>
             <a class="navbar-brand" href="/">Max&#39;s Blog</a>
+            <button type="button" class="theme-toggle theme-toggle-mobile visible-xs" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+            </button>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -154,9 +171,6 @@
                 <ul class="nav navbar-nav navbar-right">
                     <li>
                         <a href="/">Home</a>
-                    </li>
-                    <li>
-                        <a href="/travel/">Travel</a>
                     </li>
 
                     
@@ -173,18 +187,22 @@
 
                         
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
-                    
+                    <li class="hidden-xs">
+                        <button type="button" class="theme-toggle theme-toggle-desktop" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                            <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -192,6 +210,25 @@
     </div>
     <!-- /.container -->
 </nav>
+<script>
+    // Light/dark toggle: remember the choice and keep giscus comments in sync
+    (function () {
+        function apply(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+            }
+        }
+        [].forEach.call(document.querySelectorAll('.theme-toggle'), function (btn) {
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                apply(next);
+            });
+        });
+    })();
+</script>
 <script>
     // Drop Bootstarp low-performance Navbar
     // Use customize navbar with high-quality material design animation
@@ -235,7 +272,7 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h1>單元測試</h1>
+                <h1 id="單元測試">單元測試</h1>
 <p>單元測試（Unit Test）就是將模組（dll）裡的最小單位分成若干個測試案例來進行測試，最小單位為一個方法，透過將方法的每個行為都拆分成一個個測試情境，並依情境進行單元測試撰寫確保所有行為的運行結果都符合開發者預期。</p>
 <p>如：</p>
 <figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">class</span> Test</span></span><br><span class="line"><span class="function">    <span class="keyword">public</span> <span class="built_in">string</span> <span class="title">Greet</span>(<span class="params"><span class="built_in">string</span> name</span>)</span></span><br><span class="line">    &#123;</span><br><span class="line">        <span class="keyword">if</span> (<span class="built_in">string</span>.IsNullOrEmpty(name))</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="keyword">return</span> <span class="string">&quot;who are you? &quot;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">            </span><br><span class="line">        <span class="keyword">return</span> <span class="string">$&quot;Hi <span class="subst">&#123;name&#125;</span>, nice to meet you.&quot;</span>;</span><br><span class="line">   &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
@@ -246,7 +283,7 @@
 <li>當參數 name 符合格式時，應回傳 Hi xxx, nice to meet you.</li>
 </ol>
 <p>後續範例會以此方法示範</p>
-<h1>單元測試的特性</h1>
+<h1 id="單元測試的特性">單元測試的特性</h1>
 <ul>
 <li>快速</li>
 </ul>
@@ -277,7 +314,7 @@
 <blockquote>
 <p>寫完程式馬上就能進行測試</p>
 </blockquote>
-<h1>建立單元測試專案</h1>
+<h1 id="建立單元測試專案">建立單元測試專案</h1>
 <p>首先，方法右鍵點擊 <code>建立單元測試</code>，或是由方案自行加入 <code>單元測試專案</code>　皆行</p>
 <p><img src="https://i.imgur.com/uRB1nPa.jpg" alt=""></p>
 <p>預設框架為 MSTest 2，這邊按 <code>確定</code></p>
@@ -286,7 +323,7 @@
 <p><img src="https://i.imgur.com/nNNAfTt.jpg" alt=""></p>
 <p>執行測試後會失敗，因為預設為 <code>Assert.Fail</code>，可以從測試總管 Test Explorer 檢視測試訊息</p>
 <p><img src="https://i.imgur.com/T8dzRr6.jpg" alt=""></p>
-<h1>如何撰寫單元測試？</h1>
+<h1 id="如何撰寫單元測試？">如何撰寫單元測試？</h1>
 <p>撰寫方式遵循 <code>3A原則</code> 分別是 <code>Arrange</code>、<code>Act</code>、<code>Assert</code></p>
 <p>定義如下：</p>
 <ul>
@@ -307,7 +344,7 @@
 <blockquote>
 <p>驗證測試與預期結果。</p>
 </blockquote>
-<h1>實作</h1>
+<h1 id="實作">實作</h1>
 <p>測試方法名稱以 <code>測試方法_行為的情境_行為反應的結果</code> 去命名。</p>
 <p>寫法如下：</p>
 <figure class="highlight c#"><table><tr><td class="code"><pre><span class="line">[<span class="meta">TestClass()</span>]</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title">TestTests</span></span><br><span class="line">&#123;</span><br><span class="line">    [<span class="meta">TestMethod()</span>]</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> Greet_當參數name為Null_應回傳Who_are_you()</span><br><span class="line">    &#123;</span><br><span class="line">        <span class="comment">// Arrange</span></span><br><span class="line">        <span class="keyword">var</span> sut = <span class="keyword">new</span> Test();</span><br><span class="line">        <span class="keyword">var</span> expected = <span class="string">&quot;who are you? &quot;</span>;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// Act</span></span><br><span class="line">        <span class="keyword">var</span> actual = sut.Greet(<span class="literal">null</span>);</span><br><span class="line"></span><br><span class="line">        <span class="comment">// Assert</span></span><br><span class="line">        Assert.AreEqual(expected, actual);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
@@ -317,7 +354,7 @@
 <figure class="highlight c#"><table><tr><td class="code"><pre><span class="line">[<span class="meta">TestMethod()</span>]</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">void</span> Greet_當參數name符合格式_應回傳正確訊息()</span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// Arrange</span></span><br><span class="line">    <span class="keyword">var</span> sut = <span class="keyword">new</span> Test();</span><br><span class="line">    <span class="keyword">var</span> expected = <span class="string">&quot;Hi Max, nice to meet you.&quot;</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Act</span></span><br><span class="line">    <span class="keyword">var</span> actual = sut.Greet(<span class="string">&quot;Max&quot;</span>);</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Assert</span></span><br><span class="line">    Assert.AreEqual(expected, actual);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>這樣就完成 <code>Greet</code> 功能的測試了，之後點選上方 <code>測試</code> -&gt; <code>執行所有測試</code> 就可查看結果</p>
 <p><img src="https://i.imgur.com/IkrNSFw.png" alt=""></p>
-<h1>參考</h1>
+<h1 id="參考">參考</h1>
 <p><a href="https://dotblogs.com.tw/hatelove/2011/12/18/meaning-of-unit-test">[測試]單元測試的意義</a><br>
 <a href="https://progressbar.tw/posts/11">[C#][Unit Test] 01. 軟體上線就等於今晚不用回家? 學&quot;單元測試&quot;可能有辦法挽救您的婚姻。</a></p>
 
@@ -349,22 +386,65 @@
                 <!-- disqus comment start -->
                 
                 <!-- disqus comment end -->
+
+                <!-- giscus comment start (GitHub Discussions) -->
+                
+                    <div class="comment" style="margin-top: 40px;">
+                        <script id="giscus-script" src="https://giscus.app/client.js"
+                            data-repo="maxlin0523/maxlin0523.github.io"
+                            data-repo-id="MDEwOlJlcG9zaXRvcnkzODkxNzY2MjM="
+                            data-category="Announcements"
+                            data-category-id="DIC_kwDOFzJdL84CN8KD"
+                            data-mapping="pathname"
+                            data-strict="1"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="top"
+                            data-theme="light"
+                            data-lang="zh-TW"
+                            data-loading="lazy"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                        <script>
+                            // giscus reads data-theme when it loads; match the current site theme
+                            document.getElementById('giscus-script').setAttribute('data-theme',
+                                document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+                        </script>
+                    </div>
+                
+                <!-- giscus comment end -->
             </div>
             
             <!-- Tabe of Content -->
-            <!-- Table of Contents 
+            <!-- Table of Contents: shown beside the post on wide screens once the header is scrolled past -->
 
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">Contents</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">單元測試</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">單元測試的特性</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">建立單元測試專案</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">如何撰寫單元測試？</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">5.</span> <span class="toc-nav-text">實作</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">6.</span> <span class="toc-nav-text">參考</span></a></li></ol>
-        
-        </div>
-      </aside>
-    
- -->
+  <aside id="post-toc" class="post-toc" aria-label="Contents">
+    <strong class="post-toc-title">目錄</strong>
+    <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E5%96%AE%E5%85%83%E6%B8%AC%E8%A9%A6"><span class="toc-nav-text">單元測試</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E5%96%AE%E5%85%83%E6%B8%AC%E8%A9%A6%E7%9A%84%E7%89%B9%E6%80%A7"><span class="toc-nav-text">單元測試的特性</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E5%BB%BA%E7%AB%8B%E5%96%AE%E5%85%83%E6%B8%AC%E8%A9%A6%E5%B0%88%E6%A1%88"><span class="toc-nav-text">建立單元測試專案</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E5%A6%82%E4%BD%95%E6%92%B0%E5%AF%AB%E5%96%AE%E5%85%83%E6%B8%AC%E8%A9%A6%EF%BC%9F"><span class="toc-nav-text">如何撰寫單元測試？</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E5%AF%A6%E4%BD%9C"><span class="toc-nav-text">實作</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-text">參考</span></a></li></ol>
+  </aside>
+  <script>
+  (function () {
+    var toc = document.getElementById('post-toc');
+    var header = document.querySelector('.intro-header');
+    var links = [].slice.call(toc.querySelectorAll('a.toc-nav-link[href^="#"]'));
+    var targets = links.map(function (a) {
+      return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    });
+    function update() {
+      var past = header ? header.getBoundingClientRect().bottom < 60 : true;
+      toc.classList.toggle('is-visible', past);
+      var current = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+  </script>
+
+
                 
             <!-- Sidebar Container -->
             <div class="
@@ -390,35 +470,9 @@
 
                 <!-- Friends Blog -->
                 
-                <hr>
-                <h5>推薦</h5>
-                <ul class="list-inline">
-
-                    
-                        <li><a href="https://www.ruanyifeng.com/blog/" target="_blank">阮一峰的网络日志</a></li>
-                    
-                        <li><a href="https://blog.darkthread.net/" target="_blank">黑暗執行緒</a></li>
-                    
-                        <li><a href="https://columns.chicken-house.net/categories/" target="_blank">安德魯的部落格</a></li>
-                    
-                        <li><a href="https://blog.yowko.com/" target="_blank">Yowko&#39;s Notes</a></li>
-                    
-                </ul>
-                
 
                  <!-- videos Blog -->
-                 
-                    <hr>
-                    <h5>好視頻</h5>
-                    <ul class="list-inline">
-    
-                        
-                            <li><a href="https://www.youtube.com/c/HackBear%E6%B3%B0%E7%91%9E">HackBear 泰瑞</a></li>
-                        
-                            <li><a href="https://www.youtube.com/channel/UC7GawUG3AC47M5gJZsvyflg">Untyped 對啊我是工程師</a></li>
-                        
-                    </ul>
-                                    
+                                     
             </div>
         </div>
     </div>

@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-TW">
 
 <!-- Head tag -->
 <head>
     <meta charset="utf-8">
+    <!-- Apply the saved (or system) light/dark theme before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,6 +82,11 @@
 <link rel="stylesheet" href="/css/toc.css">
 
 
+    <!-- Site overrides: contrast and light/dark theme (keep last) -->
+    
+<link rel="stylesheet" href="/css/custom.css">
+
+
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
@@ -114,8 +129,7 @@
                         <h1>Composite Pattern</h1>
                         <h2 class="subheading"></h2>
                         <span class="meta">
-                            Posted by Max Lin on
-                            2021-07-03 <!--（
+                            <time datetime="2021-07-03">2021-07-03</time> <!--（
                             <span class="busuanzi-value" id="busuanzi_value_page_pv"></span> Views） -->
                         </span>
                     </div>
@@ -139,6 +153,9 @@
                 <span class="icon-bar"></span>
             </button>
             <a class="navbar-brand" href="/">Max&#39;s Blog</a>
+            <button type="button" class="theme-toggle theme-toggle-mobile visible-xs" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+            </button>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -152,9 +169,6 @@
                 <ul class="nav navbar-nav navbar-right">
                     <li>
                         <a href="/">Home</a>
-                    </li>
-                    <li>
-                        <a href="/travel/">Travel</a>
                     </li>
 
                     
@@ -171,18 +185,22 @@
 
                         
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
-                    
+                    <li class="hidden-xs">
+                        <button type="button" class="theme-toggle theme-toggle-desktop" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                            <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -190,6 +208,25 @@
     </div>
     <!-- /.container -->
 </nav>
+<script>
+    // Light/dark toggle: remember the choice and keep giscus comments in sync
+    (function () {
+        function apply(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+            }
+        }
+        [].forEach.call(document.querySelectorAll('.theme-toggle'), function (btn) {
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                apply(next);
+            });
+        });
+    })();
+</script>
 <script>
     // Drop Bootstarp low-performance Navbar
     // Use customize navbar with high-quality material design animation
@@ -233,12 +270,12 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h1>介紹</h1>
+                <h1 id="介紹">介紹</h1>
 <p>中譯 <code>組合模式</code>，又稱部分整體模式，是一種結構型的設計模式（Design Pattern），主要以樹狀結構 <code>Tree</code> 的方式呈現物件之間的關係。</p>
 <p>何謂樹狀結構？</p>
 <p>是一種模擬現實生活中樹枝和樹葉的資料結構，例如：文件資料夾、公司組織圖、賽程表、權限．．．等具有階層關係的資料結構，最底層物件稱為「<strong>樹葉－Leaf</strong>」，而有任何一個子層的物件都稱為「<strong>樹枝－Composite</strong>」。</p>
 <p>組合模式概念也類似鏈結串列 <code>LinkedList</code> ，每個 <code>ListNode</code> 都存有自己的值和下層 <code>ListNode</code> 的資料，且層層遞歸，所以使用場景會是一個具有階層關係的群體組織，而實作上則有分 <code>安全型</code>、<code>透明型</code> 兩種模式，兩者差別文末會再簡單說明，這篇將用透明型組合模式進行實作。</p>
-<h1>實作（透明型）</h1>
+<h1 id="實作（透明型）">實作（透明型）</h1>
 <h6 id="定義部門組織圖">定義部門組織圖</h6>
 <p><img src="https://i.imgur.com/UTjFVy0.png" alt=""></p>
 <p>開啟 <code>Console Application</code> 專案</p>
@@ -260,7 +297,7 @@
 <p><img src="https://i.imgur.com/MhiEQl6.png" alt=""></p>
 <h3 id="由此可看出樹狀結構是由最頂層物件-Teddy-涵蓋，並層層包覆。">由此可看出樹狀結構是由最頂層物件 ( Teddy ) 涵蓋，並層層包覆。</h3>
 <p>範例原始碼： <a href="https://github.com/maxlin0523/CompositePatternSample">https://github.com/maxlin0523/CompositePatternSample</a></p>
-<h1>透明型 V.S. 安全型</h1>
+<h1 id="透明型-V-S-安全型">透明型 V.S. 安全型</h1>
 <ul>
 <li>
 <p>透明型 ( Uniformity )：<br>
@@ -271,7 +308,7 @@
 基本上跟透明型相反，彌補了缺點但也損失其優點的部分，安全型則會區分成樹枝樹葉兩種元件，樹枝層給予實作 <code>Add &amp; Remove</code> 方法，樹葉層則不允許，所以不能由相同抽象類產生，需稍微加工，結構相對不夠透明，但使用上較為安全，符合 <code>SOLID－ISP</code>。</p>
 </li>
 </ul>
-<h1>參考</h1>
+<h1 id="參考">參考</h1>
 <p><a href="https://www.gushiciku.cn/pl/pPh1/zh-tw">設計模式系列之組合模式(Composite Pattern) — — 樹形結構的處理</a><br>
 <a href="https://www.runoob.com/design-pattern/composite-pattern.html">菜鳥教程-组合模式</a></p>
 
@@ -303,22 +340,65 @@
                 <!-- disqus comment start -->
                 
                 <!-- disqus comment end -->
+
+                <!-- giscus comment start (GitHub Discussions) -->
+                
+                    <div class="comment" style="margin-top: 40px;">
+                        <script id="giscus-script" src="https://giscus.app/client.js"
+                            data-repo="maxlin0523/maxlin0523.github.io"
+                            data-repo-id="MDEwOlJlcG9zaXRvcnkzODkxNzY2MjM="
+                            data-category="Announcements"
+                            data-category-id="DIC_kwDOFzJdL84CN8KD"
+                            data-mapping="pathname"
+                            data-strict="1"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="top"
+                            data-theme="light"
+                            data-lang="zh-TW"
+                            data-loading="lazy"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                        <script>
+                            // giscus reads data-theme when it loads; match the current site theme
+                            document.getElementById('giscus-script').setAttribute('data-theme',
+                                document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+                        </script>
+                    </div>
+                
+                <!-- giscus comment end -->
             </div>
             
             <!-- Tabe of Content -->
-            <!-- Table of Contents 
+            <!-- Table of Contents: shown beside the post on wide screens once the header is scrolled past -->
 
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">Contents</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">介紹</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">實作（透明型）</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%AE%9A%E7%BE%A9%E9%83%A8%E9%96%80%E7%B5%84%E7%B9%94%E5%9C%96"><span class="toc-nav-number">2.0.0.0.0.1.</span> <span class="toc-nav-text">定義部門組織圖</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%AE%9A%E7%BE%A9%E5%93%A1%E5%B7%A5%E9%A1%9E%E5%88%A5%E7%9A%84%E5%9F%BA%E5%BA%95%E9%A1%9E-BaseEmployee"><span class="toc-nav-number">2.0.0.0.0.2.</span> <span class="toc-nav-text">定義員工類別的基底類 BaseEmployee</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%AE%9A%E7%BE%A9%E8%81%B7%E4%BD%8D-Position-%E5%88%97%E8%88%89"><span class="toc-nav-number">2.0.0.0.0.3.</span> <span class="toc-nav-text">定義職位 Position 列舉</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%AE%9A%E7%BE%A9%E5%BA%95%E5%B1%A4%E5%93%A1%E5%B7%A5%E9%A1%9E%EF%BC%9A%E6%A8%B9%E8%91%89%E5%B1%A4-%E4%B8%8D%E5%8F%AF%E5%AF%A6%E4%BD%9C-Add-Remove-%EF%BC%8C%E7%B9%BC%E6%89%BF-BaseEmployee"><span class="toc-nav-number">2.0.0.0.0.4.</span> <span class="toc-nav-text">定義底層員工類：樹葉層 ( 不可實作 Add &amp; Remove )，繼承 BaseEmployee</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%AE%9A%E7%BE%A9%E9%9D%9E%E5%BA%95%E5%B1%A4%E5%93%A1%E5%B7%A5%E9%A1%9E%EF%BC%9A%E6%A8%B9%E6%9E%9D%E5%B1%A4-%E5%8F%AF%E5%AF%A6%E4%BD%9C-Add-Remove-%EF%BC%8C%E7%B9%BC%E6%89%BF-BaseEmployee-%EF%BC%8C%E4%B8%94%E5%A4%9A%E4%BA%86%E5%AD%98%E6%94%BE%E5%AD%90%E5%B1%A4%E7%9A%84-List"><span class="toc-nav-number">2.0.0.0.0.5.</span> <span class="toc-nav-text">定義非底層員工類：樹枝層 ( 可實作 Add &amp; Remove )，繼承 BaseEmployee ，且多了存放子層的 List</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%9C%A8-Program-cs-%E4%BE%9D%E5%B1%A4%E7%B4%9A%E5%BB%BA%E7%AB%8B%E5%90%84%E5%80%8B%E5%93%A1%E5%B7%A5"><span class="toc-nav-number">2.0.0.0.0.6.</span> <span class="toc-nav-text">在 Program.cs 依層級建立各個員工</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E4%B8%B2%E8%81%AF%E5%87%BA%E5%9C%96%E7%89%87%E4%B8%8A%E7%9A%84%E9%83%A8%E9%96%80%E7%B5%84%E7%B9%94%EF%BC%8C%E4%B8%A6%E5%B0%87%E7%B5%90%E6%9E%9C%E8%BD%89%E7%82%BA-Json-%E6%A0%BC%E5%BC%8F"><span class="toc-nav-number">2.0.0.0.0.7.</span> <span class="toc-nav-text">串聯出圖片上的部門組織，並將結果轉為 Json 格式</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E6%9F%A5%E7%9C%8B%E7%B5%90%E6%9E%9C-%EF%BC%88%E9%80%99%E4%BB%80%E9%BA%BC%E9%AC%BC%EF%BC%9F%EF%BC%89"><span class="toc-nav-number">2.0.0.0.0.8.</span> <span class="toc-nav-text">查看結果 （這什麼鬼？）</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E4%BB%A5-Json-Viewer-Notepad-%E6%93%B4%E4%BB%B6-%E6%9F%A5%E7%9C%8B%E7%B5%90%E6%9E%9C"><span class="toc-nav-number">2.0.0.0.0.9.</span> <span class="toc-nav-text">以 Json Viewer (Notepad++擴件) 查看結果</span></a></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%94%B1%E6%AD%A4%E5%8F%AF%E7%9C%8B%E5%87%BA%E6%A8%B9%E7%8B%80%E7%B5%90%E6%A7%8B%E6%98%AF%E7%94%B1%E6%9C%80%E9%A0%82%E5%B1%A4%E7%89%A9%E4%BB%B6-Teddy-%E6%B6%B5%E8%93%8B%EF%BC%8C%E4%B8%A6%E5%B1%A4%E5%B1%A4%E5%8C%85%E8%A6%86%E3%80%82"><span class="toc-nav-number">2.0.1.</span> <span class="toc-nav-text">由此可看出樹狀結構是由最頂層物件 ( Teddy ) 涵蓋，並層層包覆。</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">透明型 V.S. 安全型</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">參考</span></a></li></ol>
-        
-        </div>
-      </aside>
-    
- -->
+  <aside id="post-toc" class="post-toc" aria-label="Contents">
+    <strong class="post-toc-title">目錄</strong>
+    <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E4%BB%8B%E7%B4%B9"><span class="toc-nav-text">介紹</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E5%AF%A6%E4%BD%9C%EF%BC%88%E9%80%8F%E6%98%8E%E5%9E%8B%EF%BC%89"><span class="toc-nav-text">實作（透明型）</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%94%B1%E6%AD%A4%E5%8F%AF%E7%9C%8B%E5%87%BA%E6%A8%B9%E7%8B%80%E7%B5%90%E6%A7%8B%E6%98%AF%E7%94%B1%E6%9C%80%E9%A0%82%E5%B1%A4%E7%89%A9%E4%BB%B6-Teddy-%E6%B6%B5%E8%93%8B%EF%BC%8C%E4%B8%A6%E5%B1%A4%E5%B1%A4%E5%8C%85%E8%A6%86%E3%80%82"><span class="toc-nav-text">由此可看出樹狀結構是由最頂層物件 ( Teddy ) 涵蓋，並層層包覆。</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E9%80%8F%E6%98%8E%E5%9E%8B-V-S-%E5%AE%89%E5%85%A8%E5%9E%8B"><span class="toc-nav-text">透明型 V.S. 安全型</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E5%8F%83%E8%80%83"><span class="toc-nav-text">參考</span></a></li></ol>
+  </aside>
+  <script>
+  (function () {
+    var toc = document.getElementById('post-toc');
+    var header = document.querySelector('.intro-header');
+    var links = [].slice.call(toc.querySelectorAll('a.toc-nav-link[href^="#"]'));
+    var targets = links.map(function (a) {
+      return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    });
+    function update() {
+      var past = header ? header.getBoundingClientRect().bottom < 60 : true;
+      toc.classList.toggle('is-visible', past);
+      var current = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+  </script>
+
+
                 
             <!-- Sidebar Container -->
             <div class="
@@ -342,35 +422,9 @@
 
                 <!-- Friends Blog -->
                 
-                <hr>
-                <h5>推薦</h5>
-                <ul class="list-inline">
-
-                    
-                        <li><a href="https://www.ruanyifeng.com/blog/" target="_blank">阮一峰的网络日志</a></li>
-                    
-                        <li><a href="https://blog.darkthread.net/" target="_blank">黑暗執行緒</a></li>
-                    
-                        <li><a href="https://columns.chicken-house.net/categories/" target="_blank">安德魯的部落格</a></li>
-                    
-                        <li><a href="https://blog.yowko.com/" target="_blank">Yowko&#39;s Notes</a></li>
-                    
-                </ul>
-                
 
                  <!-- videos Blog -->
-                 
-                    <hr>
-                    <h5>好視頻</h5>
-                    <ul class="list-inline">
-    
-                        
-                            <li><a href="https://www.youtube.com/c/HackBear%E6%B3%B0%E7%91%9E">HackBear 泰瑞</a></li>
-                        
-                            <li><a href="https://www.youtube.com/channel/UC7GawUG3AC47M5gJZsvyflg">Untyped 對啊我是工程師</a></li>
-                        
-                    </ul>
-                                    
+                                     
             </div>
         </div>
     </div>

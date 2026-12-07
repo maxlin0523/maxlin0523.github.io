@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant-TW">
 
 <!-- Head tag -->
 <head>
     <meta charset="utf-8">
+    <!-- Apply the saved (or system) light/dark theme before first paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+            } catch (e) {}
+        })();
+    </script>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="google-site-verification" content="xBT4GhYoi5qRD5tr338pgPM5OWHHIDR6mNg1a3euekI" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,6 +82,11 @@
 <link rel="stylesheet" href="/css/toc.css">
 
 
+    <!-- Site overrides: contrast and light/dark theme (keep last) -->
+    
+<link rel="stylesheet" href="/css/custom.css">
+
+
     <!-- <link href="https://cdn.staticfile.org/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"> -->
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/96542121e6.js" crossorigin="anonymous"></script>
@@ -114,8 +129,7 @@
                         <h1>Object Oriented Programming</h1>
                         <h2 class="subheading"></h2>
                         <span class="meta">
-                            Posted by Max Lin on
-                            2021-06-12 <!--（
+                            <time datetime="2021-06-12">2021-06-12</time> <!--（
                             <span class="busuanzi-value" id="busuanzi_value_page_pv"></span> Views） -->
                         </span>
                     </div>
@@ -139,6 +153,9 @@
                 <span class="icon-bar"></span>
             </button>
             <a class="navbar-brand" href="/">Max&#39;s Blog</a>
+            <button type="button" class="theme-toggle theme-toggle-mobile visible-xs" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+            </button>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -152,9 +169,6 @@
                 <ul class="nav navbar-nav navbar-right">
                     <li>
                         <a href="/">Home</a>
-                    </li>
-                    <li>
-                        <a href="/travel/">Travel</a>
                     </li>
 
                     
@@ -171,18 +185,22 @@
 
                         
                         <li>
-                            <a href="/about/">About</a>
+                            <a href="/tags/">Tags</a>
                         </li>
                         
                     
 
                         
                         <li>
-                            <a href="/tags/">Tags</a>
+                            <a href="/about/">About</a>
                         </li>
                         
                     
-                    
+                    <li class="hidden-xs">
+                        <button type="button" class="theme-toggle theme-toggle-desktop" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                            <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -190,6 +208,25 @@
     </div>
     <!-- /.container -->
 </nav>
+<script>
+    // Light/dark toggle: remember the choice and keep giscus comments in sync
+    (function () {
+        function apply(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+            }
+        }
+        [].forEach.call(document.querySelectorAll('.theme-toggle'), function (btn) {
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                apply(next);
+            });
+        });
+    })();
+</script>
 <script>
     // Drop Bootstarp low-performance Navbar
     // Use customize navbar with high-quality material design animation
@@ -233,7 +270,7 @@
                 col-md-10 col-md-offset-1
                 ">
                 <!-- class: post-container拔除 -->
-                <h1>類別(Class)與物件(Object)</h1>
+                <h1 id="類別-Class-與物件-Object">類別(Class)與物件(Object)</h1>
 <h3 id="類別">類別</h3>
 <p>類別就像一個抽象空間，你可以把想像到的成員都定義在類別裡面，包含屬性、方法．．．等，可以想像一個「<strong>車</strong>」的類別，而在想像的空間裡你想怎麼變化都行。例如：定義車有 20 個輪子還是車可以有飛的動作，任何的抽象想法都可以藉由類別去定義，由你自行發揮。<br>
 Ex：<br>
@@ -247,7 +284,7 @@ Ex：<br>
 Ex：<br>
 <img src="https://i.imgur.com/j8NgJUq.png" alt=""></p>
 <p><img src="https://i.imgur.com/yIamWx0.png" alt=""></p>
-<h1>三大特性</h1>
+<h1 id="三大特性">三大特性</h1>
 <h3 id="封裝（Encapsulation）">封裝（Encapsulation）</h3>
 <p>把一個物件成員裝在一個空間裡面，概念就好比方法，把程式要執行的邏輯裝在一個函式裡面，就代表著使用的人只需要呼叫這個方法取得結果，而不用去了解方法內部寫的邏輯，例如：我們要開燈時只需按下開關，電燈就能亮了，而不用去理解背後線路是如何去設計實現的，也就是把背後線路原理封裝在開關上，而我們只需要去呼叫開關，即可實現開關燈功能，也就是說，只要封裝內的功能符合期待的結果即可，呼叫端只負責用。</p>
 <p>Ex：<br>
@@ -275,13 +312,13 @@ Ex：<br>
 <p><img src="https://i.imgur.com/BCmlDca.png" alt=""></p>
 <h6 id="多載">多載</h6>
 <p><img src="https://i.imgur.com/b3Cnp9T.png" alt=""></p>
-<h1>總結</h1>
+<h1 id="總結">總結</h1>
 <p>由此可見，使用物件導向設計對程式碼有著良好的擴展及靈活性還可以減少程式碼的重用，也對我們在開發上帶來莫大的便利。</p>
 <blockquote>
 <p>安德魯的部落格曾留言提到過：「OOP 的核心就是善用封裝、繼承、多型的機制，讓程式碼能夠盡可能的模擬現實世界怎麼處理事情的，讓你的系統運作盡量貼近實際的世界。」</p>
 </blockquote>
 <p>讓我覺得非常貼切，在這邊分享給大家。</p>
-<h1>心得</h1>
+<h1 id="心得">心得</h1>
 <p>隨著寫程式也寫了一年多，覺得 OOP 就是個理所當然的東西，雖然時刻都在接觸，但被問到物件導向是什麼？卻也講不出個所以然，藉此文整理知識順便讓自己更加了解什麼是 OOP！</p>
 
                 
@@ -312,22 +349,65 @@ Ex：<br>
                 <!-- disqus comment start -->
                 
                 <!-- disqus comment end -->
+
+                <!-- giscus comment start (GitHub Discussions) -->
+                
+                    <div class="comment" style="margin-top: 40px;">
+                        <script id="giscus-script" src="https://giscus.app/client.js"
+                            data-repo="maxlin0523/maxlin0523.github.io"
+                            data-repo-id="MDEwOlJlcG9zaXRvcnkzODkxNzY2MjM="
+                            data-category="Announcements"
+                            data-category-id="DIC_kwDOFzJdL84CN8KD"
+                            data-mapping="pathname"
+                            data-strict="1"
+                            data-reactions-enabled="1"
+                            data-emit-metadata="0"
+                            data-input-position="top"
+                            data-theme="light"
+                            data-lang="zh-TW"
+                            data-loading="lazy"
+                            crossorigin="anonymous"
+                            async>
+                        </script>
+                        <script>
+                            // giscus reads data-theme when it loads; match the current site theme
+                            document.getElementById('giscus-script').setAttribute('data-theme',
+                                document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+                        </script>
+                    </div>
+                
+                <!-- giscus comment end -->
             </div>
             
             <!-- Tabe of Content -->
-            <!-- Table of Contents 
+            <!-- Table of Contents: shown beside the post on wide screens once the header is scrolled past -->
 
-    
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title">Contents</strong>
-        
-          <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">1.</span> <span class="toc-nav-text">類別(Class)與物件(Object)</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%A1%9E%E5%88%A5"><span class="toc-nav-number">1.0.1.</span> <span class="toc-nav-text">類別</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-5"><a class="toc-nav-link" href="#%E9%97%9C%E6%96%BC%E9%A1%9E%E5%88%A5%E6%88%90%E5%93%A1%E7%9A%84%E5%AE%9A%E7%BE%A9"><span class="toc-nav-number">1.0.1.0.1.</span> <span class="toc-nav-text">關於類別成員的定義</span></a></li><li class="toc-nav-item toc-nav-level-5"><a class="toc-nav-link" href="#%E5%B1%AC%E6%80%A7%EF%BC%9A%E9%A1%9E%E5%88%A5%E5%8E%9F%E7%94%9F%E7%9A%84%E7%94%A2%E7%89%A9%E3%80%82%E5%B0%B1%E5%83%8F%E4%BA%BA%E9%A1%9E%E7%9A%84%E5%9B%9B%E8%82%A2%E8%B7%9F%E4%BA%94%E5%AE%98%E5%B1%AC%E6%96%BC%E5%8E%9F%E7%94%9F%E7%9A%84%EF%BC%8C%E8%80%8C%E5%9B%9B%E8%82%A2%E3%80%81%E4%BA%94%E5%AE%98%E5%B0%B1%E6%98%AF%E4%BA%BA%E9%A1%9E%E7%9A%84%E5%B1%AC%E6%80%A7%E3%80%82"><span class="toc-nav-number">1.0.1.0.2.</span> <span class="toc-nav-text">屬性：類別原生的產物。就像人類的四肢跟五官屬於原生的，而四肢、五官就是人類的屬性。</span></a></li><li class="toc-nav-item toc-nav-level-5"><a class="toc-nav-link" href="#%E6%96%B9%E6%B3%95%EF%BC%9A%E9%A1%9E%E5%88%A5%E7%9A%84%E8%A1%8C%E7%82%BA%E5%8B%95%E4%BD%9C%E3%80%82%E5%B0%B1%E5%83%8F%E4%BA%BA%E9%A1%9E%E6%9C%89%E8%91%97%E6%9C%83%E8%B7%91%E6%9C%83%E8%B7%B3%E7%9A%84%E8%A1%8C%E7%82%BA%EF%BC%8C%E8%80%8C%E8%B7%91%E3%80%81%E8%B7%B3%E5%B0%B1%E6%98%AF%E4%BA%BA%E9%A1%9E%E7%9A%84%E6%96%B9%E6%B3%95%E3%80%82"><span class="toc-nav-number">1.0.1.0.3.</span> <span class="toc-nav-text">方法：類別的行為動作。就像人類有著會跑會跳的行為，而跑、跳就是人類的方法。</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%89%A9%E4%BB%B6"><span class="toc-nav-number">1.0.2.</span> <span class="toc-nav-text">物件</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">2.</span> <span class="toc-nav-text">三大特性</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%B0%81%E8%A3%9D%EF%BC%88Encapsulation%EF%BC%89"><span class="toc-nav-number">2.0.1.</span> <span class="toc-nav-text">封裝（Encapsulation）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%B9%BC%E6%89%BF%EF%BC%88Inheritance%EF%BC%89"><span class="toc-nav-number">2.0.2.</span> <span class="toc-nav-text">繼承（Inheritance）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%A4%9A%E5%9E%8B%EF%BC%88Polymorphism%EF%BC%89"><span class="toc-nav-number">2.0.3.</span> <span class="toc-nav-text">多型（Polymorphism）</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E8%A6%86%E5%AF%AB"><span class="toc-nav-number">2.0.3.0.0.1.</span> <span class="toc-nav-text">覆寫</span></a></li><li class="toc-nav-item toc-nav-level-6"><a class="toc-nav-link" href="#%E5%A4%9A%E8%BC%89"><span class="toc-nav-number">2.0.3.0.0.2.</span> <span class="toc-nav-text">多載</span></a></li></ol></li></ol></li></ol></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">3.</span> <span class="toc-nav-text">總結</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link"><span class="toc-nav-number">4.</span> <span class="toc-nav-text">心得</span></a></li></ol>
-        
-        </div>
-      </aside>
-    
- -->
+  <aside id="post-toc" class="post-toc" aria-label="Contents">
+    <strong class="post-toc-title">目錄</strong>
+    <ol class="toc-nav"><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E9%A1%9E%E5%88%A5-Class-%E8%88%87%E7%89%A9%E4%BB%B6-Object"><span class="toc-nav-text">類別(Class)與物件(Object)</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E9%A1%9E%E5%88%A5"><span class="toc-nav-text">類別</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%89%A9%E4%BB%B6"><span class="toc-nav-text">物件</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E4%B8%89%E5%A4%A7%E7%89%B9%E6%80%A7"><span class="toc-nav-text">三大特性</span></a><ol class="toc-nav-child"><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%B0%81%E8%A3%9D%EF%BC%88Encapsulation%EF%BC%89"><span class="toc-nav-text">封裝（Encapsulation）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E7%B9%BC%E6%89%BF%EF%BC%88Inheritance%EF%BC%89"><span class="toc-nav-text">繼承（Inheritance）</span></a></li><li class="toc-nav-item toc-nav-level-3"><a class="toc-nav-link" href="#%E5%A4%9A%E5%9E%8B%EF%BC%88Polymorphism%EF%BC%89"><span class="toc-nav-text">多型（Polymorphism）</span></a></li></ol></li></ol></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E7%B8%BD%E7%B5%90"><span class="toc-nav-text">總結</span></a></li><li class="toc-nav-item toc-nav-level-1"><a class="toc-nav-link" href="#%E5%BF%83%E5%BE%97"><span class="toc-nav-text">心得</span></a></li></ol>
+  </aside>
+  <script>
+  (function () {
+    var toc = document.getElementById('post-toc');
+    var header = document.querySelector('.intro-header');
+    var links = [].slice.call(toc.querySelectorAll('a.toc-nav-link[href^="#"]'));
+    var targets = links.map(function (a) {
+      return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    });
+    function update() {
+      var past = header ? header.getBoundingClientRect().bottom < 60 : true;
+      toc.classList.toggle('is-visible', past);
+      var current = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+  </script>
+
+
                 
             <!-- Sidebar Container -->
             <div class="
@@ -351,35 +431,9 @@ Ex：<br>
 
                 <!-- Friends Blog -->
                 
-                <hr>
-                <h5>推薦</h5>
-                <ul class="list-inline">
-
-                    
-                        <li><a href="https://www.ruanyifeng.com/blog/" target="_blank">阮一峰的网络日志</a></li>
-                    
-                        <li><a href="https://blog.darkthread.net/" target="_blank">黑暗執行緒</a></li>
-                    
-                        <li><a href="https://columns.chicken-house.net/categories/" target="_blank">安德魯的部落格</a></li>
-                    
-                        <li><a href="https://blog.yowko.com/" target="_blank">Yowko&#39;s Notes</a></li>
-                    
-                </ul>
-                
 
                  <!-- videos Blog -->
-                 
-                    <hr>
-                    <h5>好視頻</h5>
-                    <ul class="list-inline">
-    
-                        
-                            <li><a href="https://www.youtube.com/c/HackBear%E6%B3%B0%E7%91%9E">HackBear 泰瑞</a></li>
-                        
-                            <li><a href="https://www.youtube.com/channel/UC7GawUG3AC47M5gJZsvyflg">Untyped 對啊我是工程師</a></li>
-                        
-                    </ul>
-                                    
+                                     
             </div>
         </div>
     </div>
