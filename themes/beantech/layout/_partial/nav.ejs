@@ -10,6 +10,9 @@
                 <span class="icon-bar"></span>
             </button>
             <a class="navbar-brand" href="<%= config.root %>"><%= config.title %></a>
+            <button type="button" class="theme-toggle theme-toggle-mobile visible-xs" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+            </button>
         </div>
 
         <!-- Collect the nav links, forms, and other content for toggling -->
@@ -33,6 +36,11 @@
                         </li>
                         <% } %>
                     <% }); %>
+                    <li class="hidden-xs">
+                        <button type="button" class="theme-toggle theme-toggle-desktop" aria-label="切換深色／淺色模式" title="切換深色／淺色模式">
+                            <span class="icon-moon">🌙</span><span class="icon-sun">☀️</span>
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -40,6 +48,25 @@
     </div>
     <!-- /.container -->
 </nav>
+<script>
+    // Light/dark toggle: remember the choice and keep giscus comments in sync
+    (function () {
+        function apply(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (frame) {
+                frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+            }
+        }
+        [].forEach.call(document.querySelectorAll('.theme-toggle'), function (btn) {
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                apply(next);
+            });
+        });
+    })();
+</script>
 <script>
     // Drop Bootstarp low-performance Navbar
     // Use customize navbar with high-quality material design animation

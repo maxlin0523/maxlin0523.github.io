@@ -7,12 +7,12 @@ layout: page
 <style>
     .section-tabs { display: flex; gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; }
     .section-tabs a {
-        display: inline-block; padding: 10px 22px; border: 1px solid #ddd; border-radius: 999px;
-        font-size: 15px; font-weight: 700; letter-spacing: 1px; color: #404040; text-decoration: none;
+        display: inline-block; padding: 10px 22px; border: 1px solid var(--border, #ddd); border-radius: 999px;
+        font-size: 15px; font-weight: 700; letter-spacing: 1px; color: var(--text, #404040); text-decoration: none;
         transition: all .2s;
     }
-    .section-tabs a:hover { border-color: #404040; text-decoration: none; }
-    .section-tabs a.active { background: #404040; border-color: #404040; color: #fff; }
+    .section-tabs a:hover { border-color: var(--text, #404040); text-decoration: none; }
+    .section-tabs a.active { background: var(--heading, #404040); border-color: var(--heading, #404040); color: var(--bg, #fff); }
     @media (max-width: 767px) { .section-tabs { margin-top: 20px; } }
 </style>
 <ul class="section-tabs">
@@ -40,8 +40,7 @@ layout: page
     </a>
     <% if (config.home_posts_tag){%>
         <p class="post-meta" style="margin: 10px 0;">
-            Posted by <%- post.author || config.author %> on
-            <%= post.date.format(config.date_format) %>
+            <time datetime="<%= post.date.format('YYYY-MM-DD') %>"><%= post.date.format(config.date_format) %></time>
         </p>
         <div class="tags">
             <% post.tags.forEach(function(tag){ %>
@@ -50,8 +49,7 @@ layout: page
         </div>
     <%} else {%>
         <p class="post-meta">
-            Posted by <%- post.author || config.author %> on
-            <%= post.date.format(config.date_format) %>
+            <time datetime="<%= post.date.format('YYYY-MM-DD') %>"><%= post.date.format(config.date_format) %></time>
         </p>
     <%}%>
 

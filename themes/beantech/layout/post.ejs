@@ -78,7 +78,7 @@ layout: layout
                 <!-- giscus comment start (GitHub Discussions) -->
                 <% if(config.giscus && config.giscus.repo) { %>
                     <div class="comment" style="margin-top: 40px;">
-                        <script src="https://giscus.app/client.js"
+                        <script id="giscus-script" src="https://giscus.app/client.js"
                             data-repo="<%= config.giscus.repo %>"
                             data-repo-id="<%= config.giscus.repo_id %>"
                             data-category="<%= config.giscus.category %>"
@@ -93,6 +93,11 @@ layout: layout
                             data-loading="lazy"
                             crossorigin="anonymous"
                             async>
+                        </script>
+                        <script>
+                            // giscus reads data-theme when it loads; match the current site theme
+                            document.getElementById('giscus-script').setAttribute('data-theme',
+                                document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
                         </script>
                     </div>
                 <% } %>
@@ -123,7 +128,7 @@ layout: layout
                 <% }%>
 
                 <!-- Friends Blog -->
-                <% if(config.friends) { %>
+                <% if(config.friends && (theme.widgets || []).indexOf('friends-blog') > -1) { %>
                 <hr>
                 <h5>推薦</h5>
                 <ul class="list-inline">
@@ -135,7 +140,7 @@ layout: layout
                 <% }%>
 
                  <!-- videos Blog -->
-                 <% if(config.videos) { %>
+                 <% if(config.videos && (theme.widgets || []).indexOf('videos-blog') > -1) { %>
                     <hr>
                     <h5>好視頻</h5>
                     <ul class="list-inline">
