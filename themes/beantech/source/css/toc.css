@@ -1,0 +1,64 @@
+/* Post table of contents: fixed to the right of the 750px article column on wide screens */
+.post-toc {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .post-toc {
+    display: block;
+    position: fixed;
+    top: 90px;
+    left: calc(50% + 400px);
+    width: min(240px, calc(50% - 430px));
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+    padding-left: 14px;
+    border-left: 2px solid var(--border, #eee);
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s, visibility .25s;
+    z-index: 10;
+  }
+  .post-toc.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.post-toc-title {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--text-muted, #666);
+}
+
+.post-toc ol,
+.post-toc li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-toc ol ol {
+  padding-left: 12px;
+}
+
+.post-toc .toc-nav-link {
+  display: block;
+  padding: 3px 0;
+  color: var(--text-muted, #666);
+  text-decoration: none;
+}
+
+.post-toc .toc-nav-link:hover,
+.post-toc .toc-nav-link.is-active {
+  color: var(--link, #0085a1);
+  text-decoration: none;
+}
+
+.post-toc .toc-nav-link.is-active {
+  font-weight: 700;
+}

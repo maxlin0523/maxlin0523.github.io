@@ -197,6 +197,9 @@ markdown:
     linkify: true
     typographer: true
     quotes: '“”‘’'
+  # Give # (h1) headings ids too, so every TOC entry links somewhere
+  anchors:
+    level: 1
   
 # Extensions
 ## Plugins: https://hexo.io/plugins/

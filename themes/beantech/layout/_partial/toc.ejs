@@ -1,15 +1,27 @@
-<!-- Table of Contents 
-<% if (page.catalog) { %>
-    <% if (is_post()){ %>
-      <aside id="sidebar">
-        <div id="toc" class="toc-article">
-        <strong class="toc-title"><%= __('Contents') %></strong>
-        <% if (toc(page.content) != ""){ %>
-          <%- toc(page.content, { "class": "toc-nav" }) %>
-        <% } else { %>
-          <ol class="nav"><%= __('none') %></ol>
-        <% } %>
-        </div>
-      </aside>
-    <% } %>
-<% } %> -->
+<!-- Table of Contents: shown beside the post on wide screens once the header is scrolled past -->
+<% if (page.catalog && is_post() && toc(page.content) != "") { %>
+  <aside id="post-toc" class="post-toc" aria-label="<%= __('Contents') %>">
+    <strong class="post-toc-title">目錄</strong>
+    <%- toc(page.content, { class: "toc-nav", list_number: false, max_depth: 3 }) %>
+  </aside>
+  <script>
+  (function () {
+    var toc = document.getElementById('post-toc');
+    var header = document.querySelector('.intro-header');
+    var links = [].slice.call(toc.querySelectorAll('a.toc-nav-link[href^="#"]'));
+    var targets = links.map(function (a) {
+      return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    });
+    function update() {
+      var past = header ? header.getBoundingClientRect().bottom < 60 : true;
+      toc.classList.toggle('is-visible', past);
+      var current = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+  </script>
+<% } %>
