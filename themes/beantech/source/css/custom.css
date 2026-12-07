@@ -176,3 +176,18 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   border-color: var(--link);
 }
 #rocket i { display: none; }
+
+/* ---------- code blocks on phones: wrap long lines instead of hiding them off to the side ---------- */
+@media (max-width: 767px) {
+  #pages .table-responsive { border: 0; overflow-x: visible; }
+  #pages .table-responsive > .table { width: 100%; table-layout: fixed; margin-bottom: 0; }
+  #pages td.code { white-space: normal; }
+  #pages pre,
+  #pages pre li,
+  #pages pre code {
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  #pages pre { font-size: 12px; }
+}
