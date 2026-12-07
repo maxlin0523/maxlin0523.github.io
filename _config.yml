@@ -25,9 +25,8 @@ description: 邁向全端的後端工程師
 keyword: 前端,後端,全端,程式開發,後端開發,後端工程師,C#,ASP.NET,.NET Core,.NET Framework
 
 ## Home封面
-# Photo: Otaru Canal by KWON YOUN (@youn98), Unsplash License
-# https://unsplash.com/photos/bYKPRMvp0HQ
-header-img: /img/header-bg.jpg
+# Home (技術筆記) cover. The travel page uses img/header-bg.jpg, see scripts/travel.js
+header-img: /img/header-tech.jpg
 
 # 封面右下角標籤
 signature: true #show signature

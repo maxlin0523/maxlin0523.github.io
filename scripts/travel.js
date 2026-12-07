@@ -51,6 +51,7 @@ hexo.extend.generator.register('travel', function (locals) {
     __travel: true,
     title: 'Travel',
     description: '旅遊紀錄',
+    // Photo: Otaru Canal by KWON YOUN (@youn98), Unsplash License - https://unsplash.com/photos/bYKPRMvp0HQ
     'header-img': 'img/header-bg.jpg'
   });
 });
