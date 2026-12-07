@@ -143,3 +143,36 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 /* Keep jumped-to headings clear of the fixed navbar */
 #pages h1[id], #pages h2[id], #pages h3[id], #pages h4[id] { scroll-margin-top: 70px; }
+
+/* ---------- back-to-top: simple round button instead of the Iron Man sprite ---------- */
+#rocket,
+#rocket:hover,
+#rocket.launch {
+  background: var(--bg-soft) !important;
+  background-image: none !important;
+}
+#rocket {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  color: var(--text-muted);
+}
+#rocket::before {
+  /* chevron pointing up */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 12px;
+  height: 12px;
+  border-left: 2px solid currentColor;
+  border-top: 2px solid currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+#rocket:hover {
+  color: var(--link);
+  border-color: var(--link);
+}
+#rocket i { display: none; }
