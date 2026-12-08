@@ -8,7 +8,7 @@ tags: General
 ---
 # JWT
 
-全名為 JSON Web Token (JWT)，是一種基於 JSON 的開放標準([RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html))，主要用於服務間傳遞信息，並可透過 HMAC、RSA、ECDS 等演算法進行加密驗證，以確保信息完整性與來源的可信度。
+全名為 JSON Web Token (JWT)，是一種基於 JSON 的開放標準([RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html))，主要用於服務間傳遞信息，並可透過 HMAC、RSA、ECDSA 等演算法進行簽章驗證，以確保信息完整性與來源的可信度。
 
 ### 結構
 主要由這三個部分組成：
@@ -18,10 +18,12 @@ tags: General
 
 組合後的格式會像： `<Header>.<Payload>.<Signature>`
 
+注意：Header 與 Payload 只經過 Base64URL 編碼，並未加密，任何人都能解碼讀取，因此不要放入密碼等敏感資料。
+
 ![](../jwt/jwt1.png)
 
 #### Header
-Header 通常由兩部分組成， `alg` 爲 Signature 用的加密演算法，`typ` 基本上是 JWT： 
+Header 通常包含兩個欄位：`alg` 為 Signature 使用的簽章演算法（必填），`typ` 為 token 類型，通常是 `JWT`（選填）：
 ```
 {
   "alg": "RS256",
@@ -31,12 +33,12 @@ Header 通常由兩部分組成， `alg` 爲 Signature 用的加密演算法，`
 
 #### Payload
 Payload 內容通常就是 Claims 的部分，而 Claims 又分三個種類：
-* `Registered claims`： 儲存一些標準公認的訊息，像是：`iss`、`sub`、`exp`...，詳見 [RFC-7591-section-4.1 ](https://www.rfc-editor.org/rfc/rfc7519.html#section-4.1)
-* `Public claims`：可以向官方申請註冊的 claims ( [IANA JSON Web Token](https://www.iana.org/assignments/jwt/jwt.xhtml) )
+* `Registered claims`： 儲存一些標準公認的訊息，像是：`iss`、`sub`、`exp`...，詳見 [RFC-7519-section-4.1](https://www.rfc-editor.org/rfc/rfc7519.html#section-4.1)
+* `Public claims`：可自行定義的公開 claims，為避免名稱衝突，應向 IANA 註冊（[IANA JSON Web Token](https://www.iana.org/assignments/jwt/jwt.xhtml)）或使用不易衝突的名稱（例如 URI）
 * `Private claims`：自定義的資訊，但要避免與上述的 claims 衝突
 
 #### Signature
-主要就是由 Header(Base64) + Payload(Base64) + secret 組合加密出來的一串文字
+將 Base64URL 編碼後的 Header 與 Payload 以 `.` 串接，再用 Header 中指定的演算法簽章：HMAC（如 HS256）使用雙方共用的 secret；RSA、ECDSA（如 RS256）則用私鑰簽章、公鑰驗證，本篇實作即為後者。
 
 ### 實作
 
@@ -49,7 +51,7 @@ openssl rsa -pubout -in cert/test -out cert/test.pub
 ```
 
 main.go
-```go=
+```go
 package main
 
 import (
@@ -101,7 +103,7 @@ func main() {
 
 
 jwt.go
-```go=
+```go
 package token
 
 import (
@@ -142,12 +144,12 @@ func (j JWT) Validate(tokenString string) (jwt.MapClaims, error) {
 		return nil, fmt.Errorf("error parsing public key: %v", err)
 	}
 
-    token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
-        if _, ok := token.Method.(*jwt.SigningMethodRSA); !ok {
-            return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
-        }
-        return key, nil
-    })
+	token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
+		if _, ok := token.Method.(*jwt.SigningMethodRSA); !ok {
+			return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
+		}
+		return key, nil
+	})
 	if err != nil {
 		return nil, fmt.Errorf("error parsing token: %v", err)
 	}
